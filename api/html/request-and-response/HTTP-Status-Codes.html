@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTTP Status Codes | API Communication</title>
+  <meta name="description" content="HTTP Status Codes, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../index.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / Request and Response / HTTP Status Codes</div>
+        <div class="title-row"><h1>HTTP Status Codes</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card intro">
+      <p>Every HTTP (Hypertext Transfer Protocol) response carries a three digit status code. HTTPS (Hypertext Transfer Protocol Secure) uses the same codes, because it is HTTP over an encrypted connection.</p>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
+      <tbody>
+      <tr><td>1xx</td><td>Informational: the request was received, carry on.</td></tr>
+      <tr><td>2xx</td><td>Success: the request worked.</td></tr>
+      <tr><td>3xx</td><td>Redirection: more action is needed, usually at another address.</td></tr>
+      <tr><td>4xx</td><td>Client error: the caller did something wrong.</td></tr>
+      <tr><td>5xx</td><td>Server error: the server failed to handle a valid request.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      </section>
+      <section class="note-card">
+      <h2 id="which-success-code-to-return">Which success code to return</h2>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>You did this</th><th>Return</th><th>Notes</th></tr></thead>
+      <tbody>
+      <tr><td>Read a resource (GET)</td><td>200 OK</td><td>An empty list is still 200, not 404.</td></tr>
+      <tr><td>Created a resource (POST)</td><td>201 Created</td><td>Add a <code>Location</code> header with the new URL (Uniform Resource Locator).</td></tr>
+      <tr><td>Accepted work that will finish later</td><td>202 Accepted</td><td>Give the caller a way to check the status.</td></tr>
+      <tr><td>Updated and returned the result (PUT, PATCH)</td><td>200 OK</td><td>The body holds the new version.</td></tr>
+      <tr><td>Updated or deleted with nothing to return</td><td>204 No Content</td><td>The response must have no body.</td></tr>
+      <tr><td>Returned part of a file</td><td>206 Partial Content</td><td>For resumable downloads and video.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      </section>
+      <section class="note-card">
+      <h2 id="1xx-informational">1xx Informational</h2>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Code</th><th>Name</th><th>Meaning</th></tr></thead>
+      <tbody>
+      <tr><td>100</td><td>Continue</td><td>The headers are fine, send the body.</td></tr>
+      <tr><td>101</td><td>Switching Protocols</td><td>Changing protocol, for example to WebSocket.</td></tr>
+      <tr><td>102</td><td>Processing</td><td>Still working (WebDAV, Web Distributed Authoring and Versioning). Deprecated.</td></tr>
+      <tr><td>103</td><td>Early Hints</td><td>Headers sent early so the browser can start loading files.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      </section>
+      <section class="note-card">
+      <h2 id="2xx-success">2xx Success</h2>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Code</th><th>Name</th><th>Meaning</th></tr></thead>
+      <tbody>
+      <tr><td>200</td><td>OK</td><td>The request succeeded.</td></tr>
+      <tr><td>201</td><td>Created</td><td>A new resource was created.</td></tr>
+      <tr><td>202</td><td>Accepted</td><td>Received, but processing is not finished.</td></tr>
+      <tr><td>203</td><td>Non-Authoritative Information</td><td>The response was modified on the way by a proxy.</td></tr>
+      <tr><td>204</td><td>No Content</td><td>Success, with no body.</td></tr>
+      <tr><td>205</td><td>Reset Content</td><td>Success, the client should clear the form or view.</td></tr>
+      <tr><td>206</td><td>Partial Content</td><td>Only the requested range is returned.</td></tr>
+      <tr><td>207</td><td>Multi-Status</td><td>Several results in one response (WebDAV).</td></tr>
+      <tr><td>208</td><td>Already Reported</td><td>Items already listed are not repeated (WebDAV).</td></tr>
+      <tr><td>226</td><td>IM Used</td><td>The response holds only the changes (IM means instance manipulation).</td></tr>
+      </tbody>
+      </table>
+      </div>
+      </section>
+      <section class="note-card">
+      <h2 id="3xx-redirection">3xx Redirection</h2>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Code</th><th>Name</th><th>Meaning</th></tr></thead>
+      <tbody>
+      <tr><td>300</td><td>Multiple Choices</td><td>Several versions are available.</td></tr>
+      <tr><td>301</td><td>Moved Permanently</td><td>New permanent address. The method may change to GET.</td></tr>
+      <tr><td>302</td><td>Found</td><td>Temporary redirect. The method may change to GET.</td></tr>
+      <tr><td>303</td><td>See Other</td><td>Fetch the result from another address with GET.</td></tr>
+      <tr><td>304</td><td>Not Modified</td><td>Your cached copy is still good.</td></tr>
+      <tr><td>305</td><td>Use Proxy</td><td>Deprecated.</td></tr>
+      <tr><td>306</td><td>(Unused)</td><td>Reserved.</td></tr>
+      <tr><td>307</td><td>Temporary Redirect</td><td>Temporary, and the method must not change.</td></tr>
+      <tr><td>308</td><td>Permanent Redirect</td><td>Permanent, and the method must not change.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      </section>
+      <section class="note-card">
+      <h2 id="4xx-client-errors">4xx Client errors</h2>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Code</th><th>Name</th><th>Meaning</th></tr></thead>
+      <tbody>
+      <tr><td>400</td><td>Bad Request</td><td>The request is malformed or invalid.</td></tr>
+      <tr><td>401</td><td>Unauthorized</td><td>Not authenticated: log in or send a valid token.</td></tr>
+      <tr><td>402</td><td>Payment Required</td><td>Reserved, used by some APIs (Application Programming Interfaces) for billing.</td></tr>
+      <tr><td>403</td><td>Forbidden</td><td>Authenticated or not, you are not allowed to do this.</td></tr>
+      <tr><td>404</td><td>Not Found</td><td>No such resource.</td></tr>
+      <tr><td>405</td><td>Method Not Allowed</td><td>The URL exists but not for this method.</td></tr>
+      <tr><td>406</td><td>Not Acceptable</td><td>Cannot produce a format the client accepts.</td></tr>
+      <tr><td>407</td><td>Proxy Authentication Required</td><td>Authenticate with the proxy first.</td></tr>
+      <tr><td>408</td><td>Request Timeout</td><td>The client took too long to send the request.</td></tr>
+      <tr><td>409</td><td>Conflict</td><td>Clashes with the current state, such as a duplicate email.</td></tr>
+      <tr><td>410</td><td>Gone</td><td>Removed on purpose and not coming back.</td></tr>
+      <tr><td>411</td><td>Length Required</td><td>The <code>Content-Length</code> header is missing.</td></tr>
+      <tr><td>412</td><td>Precondition Failed</td><td>A condition such as <code>If-Match</code> was not met.</td></tr>
+      <tr><td>413</td><td>Content Too Large</td><td>The body is too big.</td></tr>
+      <tr><td>414</td><td>URI Too Long</td><td>The URI (Uniform Resource Identifier) is too long.</td></tr>
+      <tr><td>415</td><td>Unsupported Media Type</td><td>The body format is not supported.</td></tr>
+      <tr><td>416</td><td>Range Not Satisfiable</td><td>The requested range does not exist.</td></tr>
+      <tr><td>417</td><td>Expectation Failed</td><td>The <code>Expect</code> header cannot be met.</td></tr>
+      <tr><td>418</td><td>I'm a teapot</td><td>An April Fools joke, now reserved.</td></tr>
+      <tr><td>421</td><td>Misdirected Request</td><td>Sent to a server that cannot answer for this address.</td></tr>
+      <tr><td>422</td><td>Unprocessable Content</td><td>Well formed, but fails the rules, such as a negative age.</td></tr>
+      <tr><td>423</td><td>Locked</td><td>The resource is locked (WebDAV).</td></tr>
+      <tr><td>424</td><td>Failed Dependency</td><td>An earlier action it relied on failed (WebDAV).</td></tr>
+      <tr><td>425</td><td>Too Early</td><td>Refused because the request might be replayed.</td></tr>
+      <tr><td>426</td><td>Upgrade Required</td><td>Switch to a newer protocol.</td></tr>
+      <tr><td>428</td><td>Precondition Required</td><td>The request must be conditional, to avoid lost updates.</td></tr>
+      <tr><td>429</td><td>Too Many Requests</td><td>Rate limit reached. Send <code>Retry-After</code>.</td></tr>
+      <tr><td>431</td><td>Request Header Fields Too Large</td><td>The headers are too big.</td></tr>
+      <tr><td>451</td><td>Unavailable For Legal Reasons</td><td>Blocked for legal reasons.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      </section>
+      <section class="note-card">
+      <h2 id="5xx-server-errors">5xx Server errors</h2>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Code</th><th>Name</th><th>Meaning</th></tr></thead>
+      <tbody>
+      <tr><td>500</td><td>Internal Server Error</td><td>Something unexpected failed.</td></tr>
+      <tr><td>501</td><td>Not Implemented</td><td>The server does not support this functionality.</td></tr>
+      <tr><td>502</td><td>Bad Gateway</td><td>A gateway got an invalid response from the server behind it.</td></tr>
+      <tr><td>503</td><td>Service Unavailable</td><td>Temporarily overloaded or down for maintenance.</td></tr>
+      <tr><td>504</td><td>Gateway Timeout</td><td>A gateway got no response in time.</td></tr>
+      <tr><td>505</td><td>HTTP Version Not Supported</td><td>The HTTP version is not supported.</td></tr>
+      <tr><td>506</td><td>Variant Also Negotiates</td><td>A content negotiation setup error.</td></tr>
+      <tr><td>507</td><td>Insufficient Storage</td><td>Not enough space to complete the request (WebDAV).</td></tr>
+      <tr><td>508</td><td>Loop Detected</td><td>An endless loop was found (WebDAV).</td></tr>
+      <tr><td>510</td><td>Not Extended</td><td>Obsolete.</td></tr>
+      <tr><td>511</td><td>Network Authentication Required</td><td>Log in to the network first, such as hotel Wi-Fi.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <aside class="tipbox note"><div class="tipbox-label">Note</div><p>Note: Some products add their own codes, such as 499 in nginx (the client closed the connection) and 520 to 526 in Cloudflare. They are not part of the standard.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="commonly-confused-pairs">Commonly confused pairs</h2>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Pair</th><th>Difference</th></tr></thead>
+      <tbody>
+      <tr><td>401 vs 403</td><td>401: I do not know who you are. 403: I will not let you do this.</td></tr>
+      <tr><td>400 vs 422</td><td>400: I cannot read the request. 422: I read it, but the values are not acceptable.</td></tr>
+      <tr><td>404 vs 410</td><td>404: not found. 410: it was here and is permanently gone.</td></tr>
+      <tr><td>409 vs 412</td><td>409: clashes with the current state. 412: a condition you sent was false.</td></tr>
+      <tr><td>301 vs 308</td><td>Both permanent. Only 308 guarantees a POST stays a POST.</td></tr>
+      <tr><td>302 vs 307</td><td>Both temporary. Only 307 guarantees the method stays the same.</td></tr>
+      <tr><td>502 vs 503 vs 504</td><td>Bad answer from upstream, not able to serve now, no answer from upstream in time.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      </section>
+      <section class="note-card">
+      <h2 id="what-to-say-in-an-interview">What to say in an interview</h2>
+      <ul>
+      <li><strong>Never return 200 for a failure</strong>: clients, caches and monitoring rely on the code.
+      </li>
+      <li><strong>Retries</strong>: 408, 429, 502, 503 and 504 are often safe to retry with backoff, if the operation is idempotent.
+      </li>
+      <li><strong>Hiding resources</strong>: you may return 404 instead of 403 so outsiders cannot tell the resource exists.
+      </li>
+      <li><strong>Error body</strong>: send a consistent structure, such as Problem Details (RFC 9457, RFC means Request for Comments).
+      </li></ul>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

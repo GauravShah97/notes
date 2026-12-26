@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gRPC | API Communication</title>
+  <meta name="description" content="gRPC, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../index.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / Request and Response / gRPC</div>
+        <div class="title-row"><h1>gRPC</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card intro">
+      <p>gRPC (gRPC Remote Procedure Calls) is a framework for calling a function on another server as if it were local. It uses Protocol Buffers (Protobuf, a compact binary format) over HTTP/2. Google open sourced it in 2015.</p>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 286" role="img" aria-label="A gRPC call through generated client and server code">
+        <style>
+          .seq-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+          .seq-life { stroke: var(--border, #e2e8f0); stroke-width: 1.5; stroke-dasharray: 5 5; }
+          .seq-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+          .seq-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+          .seq-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+          .seq-back { stroke-dasharray: 7 4; }
+          .seq-head { fill: var(--text-muted, #64748b); }
+        </style>
+        <defs><marker id="grpc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="seq-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+        <line class="seq-life" x1="85" y1="56" x2="85" y2="274"/>
+        <rect class="seq-box" x="10" y="12" width="150" height="44" rx="10"/>
+        <text class="seq-t" x="85" y="39" text-anchor="middle">Service A</text>
+        <line class="seq-life" x1="255" y1="56" x2="255" y2="274"/>
+        <rect class="seq-box" x="180" y="12" width="150" height="44" rx="10"/>
+        <text class="seq-t" x="255" y="39" text-anchor="middle">Client stub</text>
+        <line class="seq-life" x1="425" y1="56" x2="425" y2="274"/>
+        <rect class="seq-box" x="350" y="12" width="150" height="44" rx="10"/>
+        <text class="seq-t" x="425" y="39" text-anchor="middle">Server stub</text>
+        <line class="seq-life" x1="595" y1="56" x2="595" y2="274"/>
+        <rect class="seq-box" x="520" y="12" width="150" height="44" rx="10"/>
+        <text class="seq-t" x="595" y="39" text-anchor="middle">Service B</text>
+        <path class="seq-line" d="M85 100 H253" marker-end="url(#grpc-a)"/>
+        <text class="seq-s" x="170" y="93" text-anchor="middle">GetUser(42)</text>
+        <path class="seq-line" d="M255 144 H423" marker-end="url(#grpc-a)"/>
+        <text class="seq-s" x="340" y="137" text-anchor="middle">Protobuf over HTTP/2</text>
+        <path class="seq-line" d="M425 188 H593" marker-end="url(#grpc-a)"/>
+        <text class="seq-s" x="510" y="181" text-anchor="middle">call method</text>
+        <path class="seq-line seq-back" d="M595 232 H87" marker-end="url(#grpc-a)"/>
+        <text class="seq-s" x="510" y="225" text-anchor="middle">User object returned</text>
+      </svg><figcaption>A gRPC call through generated client and server code</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="why-it-exists">Why it exists</h2>
+      <ul>
+      <li>Text formats such as JSON (JavaScript Object Notation) are wasteful when services call each other very often.
+      </li>
+      <li>Teams using different languages need one contract that generates code for all of them.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="how-it-works">How it works</h2>
+      <ul>
+      <li>You describe services and messages in a <code>.proto</code> file.
+      </li>
+      <li>The compiler generates client and server code.
+      </li>
+      <li>The client calls a method, and the library handles encoding and the network.
+      </li></ul>
+      <pre><code>syntax = "proto3";&#10;&#10;service UserService {&#10;  rpc GetUser (GetUserRequest) returns (User);&#10;}&#10;&#10;message GetUserRequest { int64 id = 1; }&#10;message User {&#10;  int64 id = 1;&#10;  string name = 2;&#10;}</code></pre>
+      </section>
+      <section class="note-card">
+      <h2 id="call-types">Call types</h2>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Type</th><th>Client sends</th><th>Server sends</th><th>Example</th></tr></thead>
+      <tbody>
+      <tr><td>Unary</td><td>One</td><td>One</td><td>Get a user</td></tr>
+      <tr><td>Server streaming</td><td>One</td><td>Many</td><td>Download a large result</td></tr>
+      <tr><td>Client streaming</td><td>Many</td><td>One</td><td>Upload sensor readings</td></tr>
+      <tr><td>Bidirectional streaming</td><td>Many</td><td>Many</td><td>Live chat between services</td></tr>
+      </tbody>
+      </table>
+      </div>
+      </section>
+      <section class="note-card">
+      <h2 id="advantages">Advantages</h2>
+      <ul>
+      <li><strong>Fast</strong>: small binary messages, and many calls share one connection.
+      </li>
+      <li><strong>Strict contract</strong>: types are checked, and code is generated.
+      </li>
+      <li><strong>Streaming</strong>: built in, in both directions.
+      </li>
+      <li><strong>Deadlines</strong>: a caller can set a time limit that is passed down the chain.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="disadvantages">Disadvantages</h2>
+      <ul>
+      <li><strong>Not human readable</strong>: you need tools such as grpcurl to inspect calls.
+      </li>
+      <li><strong>Browser support</strong>: browsers need gRPC-Web and a translating proxy.
+      </li>
+      <li><strong>Load balancing</strong>: connections are long lived, so you need a balancer that works per request (layer 7).
+      </li>
+      <li><strong>Coupling</strong>: both sides must share the <code>.proto</code> files.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="practical-applications">Practical applications</h2>
+      <ul>
+      <li>Communication between microservices.
+      </li>
+      <li>Low latency and high volume systems.
+      </li>
+      <li>Mobile to backend communication where bandwidth is limited.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="when-to-use-it">When to use it</h2>
+      <ul>
+      <li><strong>Use</strong>: you control both ends and performance matters.
+      </li>
+      <li><strong>Avoid</strong>: the API (Application Programming Interface) is public and must be easy to try from a browser.
+      </li></ul>
+      <aside class="tipbox careful"><div class="tipbox-label">Careful</div><p>Never reuse or change a field number in a <code>.proto</code> file. Old clients will read the data wrongly.</p></aside>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>
