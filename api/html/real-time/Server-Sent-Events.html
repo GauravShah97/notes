@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Server-Sent Events | API Communication</title>
+  <meta name="description" content="Server-Sent Events, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../index.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / Real Time / Server-Sent Events</div>
+        <div class="title-row"><h1>Server-Sent Events</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card intro">
+      <p>Server-Sent Events (SSE) is one long lived HTTP (Hypertext Transfer Protocol) response through which the server keeps pushing text events to the client.</p>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 286" role="img" aria-label="A server pushing several events over one response">
+        <style>
+          .seq-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+          .seq-life { stroke: var(--border, #e2e8f0); stroke-width: 1.5; stroke-dasharray: 5 5; }
+          .seq-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+          .seq-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+          .seq-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+          .seq-back { stroke-dasharray: 7 4; }
+          .seq-head { fill: var(--text-muted, #64748b); }
+        </style>
+        <defs><marker id="server-sent-events-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="seq-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+        <line class="seq-life" x1="85" y1="56" x2="85" y2="274"/>
+        <rect class="seq-box" x="10" y="12" width="150" height="44" rx="10"/>
+        <text class="seq-t" x="85" y="39" text-anchor="middle">Client</text>
+        <line class="seq-life" x1="595" y1="56" x2="595" y2="274"/>
+        <rect class="seq-box" x="520" y="12" width="150" height="44" rx="10"/>
+        <text class="seq-t" x="595" y="39" text-anchor="middle">Server</text>
+        <path class="seq-line" d="M85 100 H593" marker-end="url(#server-sent-events-a)"/>
+        <text class="seq-s" x="340" y="93" text-anchor="middle">GET (accept text/event-stream)</text>
+        <path class="seq-line seq-back" d="M595 144 H87" marker-end="url(#server-sent-events-a)"/>
+        <text class="seq-s" x="340" y="137" text-anchor="middle">event 1</text>
+        <path class="seq-line seq-back" d="M595 188 H87" marker-end="url(#server-sent-events-a)"/>
+        <text class="seq-s" x="340" y="181" text-anchor="middle">event 2</text>
+        <path class="seq-line seq-back" d="M595 232 H87" marker-end="url(#server-sent-events-a)"/>
+        <text class="seq-s" x="340" y="225" text-anchor="middle">event 3</text>
+      </svg><figcaption>A server pushing several events over one response</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="why-it-exists">Why it exists</h2>
+      <ul>
+      <li>Many features only need updates from the server to the client, so a two way protocol is more than required.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="how-it-works">How it works</h2>
+      <ul>
+      <li>The client makes a normal GET request, using <code>EventSource</code> in a browser.
+      </li>
+      <li>The server replies with <code>Content-Type: text/event-stream</code> and keeps the response open.
+      </li>
+      <li>Each event is a few lines of text ending with a blank line.
+      </li>
+      <li>After a drop, the browser reconnects and sends <code>Last-Event-ID</code>, so the server can resume.
+      </li></ul>
+      <pre><code>id: 7&#10;event: order-status&#10;data: {"orderId": 901, "status": "shipped"}&#10;</code></pre>
+      <pre><code>const events = new EventSource("/orders/901/events");&#10;events.addEventListener("order-status", (e) =&gt; console.log(JSON.parse(e.data)));</code></pre>
+      </section>
+      <section class="note-card">
+      <h2 id="advantages">Advantages</h2>
+      <ul>
+      <li><strong>Simple</strong>: plain HTTP, with no upgrade.
+      </li>
+      <li><strong>Automatic reconnection</strong>: built into the browser.
+      </li>
+      <li><strong>Resume support</strong>: through event IDs.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="disadvantages">Disadvantages</h2>
+      <ul>
+      <li><strong>One way</strong>: the client sends data with separate requests.
+      </li>
+      <li><strong>Text only</strong>: binary data must be encoded.
+      </li>
+      <li><strong>Connection limit</strong>: browsers allow about six connections per domain on HTTP/1.1. HTTP/2 removes this problem in practice.
+      </li>
+      <li><strong>Custom headers</strong>: <code>EventSource</code> cannot set them.
+      </li>
+      <li><strong>Buffering</strong>: some proxies hold back the data until it is turned off.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="practical-applications">Practical applications</h2>
+      <ul>
+      <li>Notifications and activity feeds.
+      </li>
+      <li>Progress bars for long tasks.
+      </li>
+      <li>Live scores and prices.
+      </li>
+      <li>Streaming replies from AI (Artificial Intelligence) models.
+      </li></ul>
+      <aside class="tipbox note"><div class="tipbox-label">Note</div><p>Careful, SSE vs WebSockets: SSE is server to client only. WebSockets work both ways.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="pubsub-vs-sse">Pub/Sub vs SSE</h2>
+      <p>Both push messages, but they solve different problems. Pub/sub (publish and subscribe) is asynchronous and can still deliver within milliseconds, so the real difference is who talks to whom.</p>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Point</th><th>Pub/sub</th><th>SSE</th></tr></thead>
+      <tbody>
+      <tr><td>Between</td><td>Usually backend services.</td><td>A server and a client, such as a browser.</td></tr>
+      <tr><td>Middleman</td><td>A broker, which receives and routes messages.</td><td>None, it is a direct HTTP connection.</td></tr>
+      <tr><td>Sender knows receivers</td><td>No, it publishes to a topic.</td><td>Yes, it writes to each open connection.</td></tr>
+      <tr><td>Receiver offline</td><td>A durable subscription holds the message. Some systems just drop it.</td><td>It misses the event, unless the server stored it and replays it.</td></tr>
+      <tr><td>Lifetime</td><td>Subscriptions last until removed.</td><td>The connection can stay open indefinitely.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <ul>
+      <li><strong>Broker vs orchestrator</strong>: a broker only routes messages. An orchestrator directs the steps of a workflow.
+      </li>
+      <li><strong>Closing SSE</strong>: <code>EventSource</code> reconnects automatically. To stop it, the client calls <code>close()</code>, or the server answers the reconnect with 204.
+      </li></ul>
+      <p>They are often used together. <a href="../asynchronous/Message-Queues.html">Pub/sub</a> moves the event between services, and SSE covers the last hop to the user.</p>
+      <pre><code>Order service -&gt; broker (pub/sub) -&gt; Notification service -&gt; SSE -&gt; Browser</code></pre>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>
