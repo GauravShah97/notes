@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relational Databases | AWS Certified Cloud Practitioner (CLF-C02)</title>
+  <meta name="description" content="Relational Databases, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../notes.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / Databases / Relational Databases</div>
+        <div class="title-row"><h1>Relational Databases</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card">
+      <h2 id="amazon-relational-database-service-rds">Amazon Relational Database Service (RDS)</h2>
+      <ul>
+      <li>RDS is a managed DB service for databases that use SQL as a query language.
+      </li>
+      <li>It allows you to create databases in the cloud that are managed by AWS.
+      </li>
+      <li><strong>Supported databases</strong>: PostgreSQL, MySQL, MariaDB, Oracle, Microsoft SQL Server, IBM DB2, Aurora (AWS proprietary database).
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="amazon-aurora">Amazon Aurora</h2>
+      <ul>
+      <li>Aurora is a proprietary technology from AWS and supports PostgreSQL and MySQL databases.
+      </li>
+      <li>Aurora is "AWS cloud optimized" and claims:
+      <ul>
+      <li>5x performance improvement over MySQL on RDS.
+      </li>
+      <li>Over 3x the performance of PostgreSQL on RDS.
+      </li></ul>
+      </li>
+      <li>Aurora storage automatically grows in increments of 10 GB, up to 128 TB.
+      </li>
+      <li>Aurora costs more than RDS (~20% more) but is more efficient.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="amazon-aurora-serverless">Amazon Aurora Serverless</h2>
+      <ul>
+      <li>Automated database instantiation and auto-scaling based on actual usage.
+      </li>
+      <li>PostgreSQL and MySQL are both supported as Aurora Serverless DB.
+      </li>
+      <li>No capacity planning needed, hence least management overhead.
+      </li>
+      <li>Pay per second, can be more cost-effective.
+      </li>
+      <li><strong>Use cases</strong>: good for infrequent, intermittent or unpredictable workloads.
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>MySQL or PostgreSQL with the best performance on AWS → <strong>Aurora</strong>. Intermittent or unpredictable load with no capacity planning → <strong>Aurora Serverless</strong>.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="rds-deployment-models">RDS Deployment Models</h2>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Read Replicas</th><th>Multi-AZ</th><th>Multi-Region (Read Replicas)</th></tr></thead>
+      <tbody>
+      <tr><td>Scale the read workload of your DB</td><td>Failover in case of AZ outage (high availability)</td><td>Disaster recovery in case of region issue</td></tr>
+      <tr><td>Can create up to 15 Read Replicas</td><td>Data is only read/written to the main database</td><td>Local performance for global reads</td></tr>
+      <tr><td>Data is only written to the main DB</td><td>Can only have 1 other AZ as failover</td><td>Replication cost</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Scale reads → <strong>Read Replicas</strong>. Survive an AZ outage → <strong>Multi-AZ</strong>. Survive a Region outage → <strong>cross-Region Read Replica</strong>.</p></aside>
+      <h3 id="advantages-of-rds-over-deploying-a-db-on-ec2">Advantages of RDS over Deploying a DB on EC2</h3>
+      <p>RDS is a managed service:</p>
+      <ul>
+      <li><strong>Provisioning and maintenance</strong>: Automated provisioning, OS patching and maintenance windows for upgrades.
+      </li>
+      <li><strong>Backups</strong>: Continuous backups and restore to a specific timestamp (Point in Time Restore).
+      </li>
+      <li><strong>Monitoring</strong>: Monitoring dashboards.
+      </li>
+      <li><strong>Performance and scaling</strong>: Read replicas for improved read performance, and scaling capability (vertical and horizontal).
+      </li>
+      <li><strong>Availability</strong>: Multi-AZ setup for DR (Disaster Recovery).
+      </li>
+      <li><strong>Storage</strong>: Storage backed by EBS.
+      </li></ul>
+      <p><strong>Caveat</strong>: you can't SSH into your instances.</p>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>The question needs SSH or OS access to the database server → run the database on <strong>EC2</strong>, because RDS doesn't allow SSH.</p></aside>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amazon Elastic Compute Cloud | AWS Certified Cloud Practitioner (CLF-C02)</title>
+  <meta name="description" content="Amazon Elastic Compute Cloud, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../notes.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / Elastic Compute Cloud / Amazon Elastic Compute Cloud</div>
+        <div class="title-row"><h1>Amazon Elastic Compute Cloud</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card intro">
+      <ul>
+      <li>EC2 is one of the most popular AWS offerings, providing us Infrastructure as a Service (IaaS).
+      </li>
+      <li>It mainly consists of the capability of:
+      <ul>
+      <li>Renting virtual machines (EC2).
+      </li>
+      <li>Storing data on virtual drives (EBS: Elastic Block Store).
+      </li>
+      <li>Distributing load across machines (ELB: Elastic Load Balancing).
+      </li>
+      <li>Scaling the services using an Auto Scaling Group (ASG).
+      </li></ul>
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="ec2-sizing--configuration-options">EC2 sizing &amp; configuration options</h2>
+      <ul>
+      <li><strong>Operating System (OS)</strong>: Linux, Windows or Mac OS.
+      </li>
+      <li>How much compute power &amp; cores (CPU).
+      </li>
+      <li>How much random-access memory (RAM).
+      </li>
+      <li>How much storage space:
+      <ul>
+      <li>Network-attached (EBS &amp; EFS: Elastic File System).
+      </li>
+      <li>Hardware (EC2 Instance Store).
+      </li></ul>
+      </li>
+      <li><strong>Network card</strong>: speed of the card, Public IP address.
+      </li>
+      <li><strong>Firewall rules</strong>: security group.
+      </li>
+      <li><strong>Bootstrap script (configure at first launch)</strong>: EC2 User Data.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="ec2-user-data">EC2 User Data</h2>
+      <ul>
+      <li>EC2 allows us to bootstrap (launch commands when a machine starts) our instances using an EC2 User Data script.
+      </li>
+      <li>That script is only run once, at the instance's first start, with root user level access.
+      </li>
+      <li>EC2 User Data is used to automate boot tasks such as:
+      <ul>
+      <li>Installing updates or installing software
+      </li>
+      <li>Downloading common files from the internet
+      </li></ul>
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="ec2-instance-naming">EC2 Instance Naming</h2>
+      <ul>
+      <li>There are different types of EC2 instances that are optimized for different use cases. See <a href="https://aws.amazon.com/ec2/instance-types/" target="_blank" rel="noopener">EC2 instance types</a>.
+      </li>
+      <li>AWS has the following naming convention: m5.2xlarge
+      <ul>
+      <li><strong>m</strong>: instance class.
+      </li>
+      <li><strong>5</strong>: generation (AWS improves them over time).
+      </li>
+      <li><strong>2xlarge</strong>: size within the instance class.
+      </li></ul>
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="ec2-instance-types">EC2 Instance Types</h2>
+      <h3 id="general-purpose">General Purpose</h3>
+      <ul>
+      <li>General Purpose instances are great for a diversity of workloads, as they have a good balance between compute, memory and networking.
+      </li>
+      <li><strong>Use case</strong>: web servers or code repositories.
+      </li></ul>
+      <h3 id="compute-memory-and-storage-optimized">Compute, Memory and Storage Optimized</h3>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Type</th><th>Great for</th><th>Use cases</th></tr></thead>
+      <tbody>
+      <tr><td><strong>Compute Optimized</strong></td><td>Compute-intensive tasks that require high-performance processors.</td><td>Batch processing workloads, media transcoding, high-performance web servers, high-performance computing (HPC), scientific modeling &amp; machine learning, dedicated gaming servers.</td></tr>
+      <tr><td><strong>Memory Optimized</strong></td><td>Fast performance for workloads that process large data sets in memory.</td><td>High-performance relational/non-relational databases, distributed web-scale cache stores, in-memory databases optimized for BI (business intelligence), applications performing real-time processing of big unstructured data.</td></tr>
+      <tr><td><strong>Storage Optimized</strong></td><td>Storage-intensive tasks that require high, sequential read and write access to large data sets on local storage.</td><td>High-frequency online transaction processing (OLTP) systems, relational &amp; NoSQL databases, cache for in-memory databases (for example, Redis), data warehousing applications, distributed file systems.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Batch processing, HPC, gaming servers → <strong>Compute Optimized</strong>. In-memory databases or caches → <strong>Memory Optimized</strong>. High-frequency OLTP or data warehousing on local storage → <strong>Storage Optimized</strong>.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="ec2-instance-connect">EC2 Instance Connect</h2>
+      <ul>
+      <li>EC2 Instance Connect allows you to connect to your EC2 instance within your browser.
+      </li>
+      <li>We do not need to provide any SSH key externally. We just need to make sure port 22 is open for connection, as it uses a temporary SSH key uploaded onto EC2 by AWS.
+      </li></ul>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

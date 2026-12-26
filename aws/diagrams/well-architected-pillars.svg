@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" role="img" aria-labelledby="ar-tt ar-dd">
+  <title id="ar-tt">The Well-Architected Framework: six pillars on top of cloud best practices</title>
+  <desc id="ar-dd">The Well-Architected Framework as a building with six pillars: Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization and Sustainability. It stands on AWS cloud best practices: scalability, disposable resources, automation, loose coupling, and services not servers. The Well-Architected Tool reviews an architecture against the six pillars.</desc>
+  <style>
+    .ar-roof { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.8; }
+    .ar-pil { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .ar-base { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.8; }
+    .ar-bdg { fill: var(--accent, #0f766e); }
+    .ar-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .ar-h { font: 700 15px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .ar-t { font: 700 13.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .ar-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .ar-cs { font: 11.5px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+  </style>
+
+  <rect class="ar-roof" x="16" y="30" width="748" height="64" rx="12"/>
+  <text class="ar-h" x="390" y="58" text-anchor="middle">Well-Architected Framework</text>
+  <text class="ar-cs" x="390" y="78" text-anchor="middle">6 pillars. The Well-Architected Tool reviews your architecture against all of them.</text>
+
+  <rect class="ar-pil" x="16" y="106" width="118" height="156" rx="10"/>
+  <circle class="ar-bdg" cx="75" cy="128" r="11"/><text class="ar-bt" x="75" y="132" text-anchor="middle">1</text>
+  <text class="ar-t" x="75" y="160" text-anchor="middle">Operational</text>
+  <text class="ar-t" x="75" y="178" text-anchor="middle">Excellence</text>
+  <text class="ar-cs" x="75" y="210" text-anchor="middle">run workloads</text>
+  <text class="ar-cs" x="75" y="228" text-anchor="middle">well, keep</text>
+  <text class="ar-cs" x="75" y="246" text-anchor="middle">improving</text>
+
+  <rect class="ar-pil" x="142" y="106" width="118" height="156" rx="10"/>
+  <circle class="ar-bdg" cx="201" cy="128" r="11"/><text class="ar-bt" x="201" y="132" text-anchor="middle">2</text>
+  <text class="ar-t" x="201" y="160" text-anchor="middle">Security</text>
+  <text class="ar-cs" x="201" y="192" text-anchor="middle">who can do what,</text>
+  <text class="ar-cs" x="201" y="210" text-anchor="middle">encryption,</text>
+  <text class="ar-cs" x="201" y="228" text-anchor="middle">detect and respond</text>
+
+  <rect class="ar-pil" x="268" y="106" width="118" height="156" rx="10"/>
+  <circle class="ar-bdg" cx="327" cy="128" r="11"/><text class="ar-bt" x="327" y="132" text-anchor="middle">3</text>
+  <text class="ar-t" x="327" y="160" text-anchor="middle">Reliability</text>
+  <text class="ar-cs" x="327" y="192" text-anchor="middle">do the job and</text>
+  <text class="ar-cs" x="327" y="210" text-anchor="middle">recover from</text>
+  <text class="ar-cs" x="327" y="228" text-anchor="middle">failure</text>
+
+  <rect class="ar-pil" x="394" y="106" width="118" height="156" rx="10"/>
+  <circle class="ar-bdg" cx="453" cy="128" r="11"/><text class="ar-bt" x="453" y="132" text-anchor="middle">4</text>
+  <text class="ar-t" x="453" y="160" text-anchor="middle">Performance</text>
+  <text class="ar-t" x="453" y="178" text-anchor="middle">Efficiency</text>
+  <text class="ar-cs" x="453" y="210" text-anchor="middle">right resources,</text>
+  <text class="ar-cs" x="453" y="228" text-anchor="middle">sized correctly</text>
+
+  <rect class="ar-pil" x="520" y="106" width="118" height="156" rx="10"/>
+  <circle class="ar-bdg" cx="579" cy="128" r="11"/><text class="ar-bt" x="579" y="132" text-anchor="middle">5</text>
+  <text class="ar-t" x="579" y="160" text-anchor="middle">Cost</text>
+  <text class="ar-t" x="579" y="178" text-anchor="middle">Optimization</text>
+  <text class="ar-cs" x="579" y="210" text-anchor="middle">lowest price for</text>
+  <text class="ar-cs" x="579" y="228" text-anchor="middle">business value</text>
+
+  <rect class="ar-pil" x="646" y="106" width="118" height="156" rx="10"/>
+  <circle class="ar-bdg" cx="705" cy="128" r="11"/><text class="ar-bt" x="705" y="132" text-anchor="middle">6</text>
+  <text class="ar-t" x="705" y="160" text-anchor="middle">Sustainability</text>
+  <text class="ar-cs" x="705" y="192" text-anchor="middle">reduce the</text>
+  <text class="ar-cs" x="705" y="210" text-anchor="middle">environmental</text>
+  <text class="ar-cs" x="705" y="228" text-anchor="middle">impact</text>
+
+  <rect class="ar-base" x="16" y="274" width="748" height="84" rx="12"/>
+  <text class="ar-h" x="390" y="302" text-anchor="middle">AWS Cloud best practices</text>
+  <text class="ar-s" x="390" y="330" text-anchor="middle">Scalability  ·  Disposable resources  ·  Automation  ·  Loose coupling  ·  Services, not servers</text>
+</svg>

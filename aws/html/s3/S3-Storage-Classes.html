@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S3 Storage Classes | AWS Certified Cloud Practitioner (CLF-C02)</title>
+  <meta name="description" content="S3 Storage Classes, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../notes.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / S3 / S3 Storage Classes</div>
+        <div class="title-row"><h1>S3 Storage Classes</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card">
+      <h2 id="s3-durability-and-availability">S3 Durability and Availability</h2>
+      <h3 id="durability">Durability</h3>
+      <ul>
+      <li>High durability (99.999999999%, 11 9's) of objects across multiple AZs.
+      </li>
+      <li>Same for all storage classes.
+      </li>
+      <li><strong>Meaning</strong>: if you store 10,000,000 objects with Amazon S3, you can on average expect to incur a loss of a single object once every 10,000 years.
+      </li></ul>
+      <h3 id="availability">Availability</h3>
+      <ul>
+      <li>Measures how readily available a service is.
+      </li>
+      <li>Varies depending on the storage class.
+      </li>
+      <li><strong>Example</strong>: S3 Standard has 99.99% availability, which means it is not available for about 53 minutes a year.
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Durability (11 9's) is the <strong>same for every storage class</strong>. Availability is what differs.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="s3-storage-classes">S3 Storage Classes</h2>
+      <ul>
+      <li>S3 provides us a few storage options to choose from.
+      </li>
+      <li>We can move objects between classes manually or by using S3 Lifecycle Configurations.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="s3-standard-general-purpose">S3 Standard: General Purpose</h2>
+      <ul>
+      <li>99.99% availability.
+      </li>
+      <li>Used for frequently accessed data.
+      </li>
+      <li>Low latency and high throughput.
+      </li>
+      <li>Sustains 2 concurrent facility failures.
+      </li>
+      <li><strong>Use cases</strong>: Big Data analytics, mobile &amp; gaming applications, content distribution, ...
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="s3-infrequent-access">S3 Infrequent Access</h2>
+      <ul>
+      <li>For data that is less frequently accessed, but requires rapid access when needed.
+      </li>
+      <li>Lower cost than S3 Standard.
+      </li></ul>
+      <h3 id="amazon-s3-standard-infrequent-access-s3-standard-ia">Amazon S3 Standard-Infrequent Access (S3 Standard-IA)</h3>
+      <ul>
+      <li>99.9% availability.
+      </li>
+      <li><strong>Use cases</strong>: Disaster Recovery, backups.
+      </li></ul>
+      <h3 id="amazon-s3-one-zone-infrequent-access-s3-one-zone-ia">Amazon S3 One Zone-Infrequent Access (S3 One Zone-IA)</h3>
+      <ul>
+      <li>High durability (99.999999999%) in a single AZ. Data is lost when the AZ is destroyed.
+      </li>
+      <li>99.5% availability.
+      </li>
+      <li><strong>Use cases</strong>: storing secondary backup copies of on-premises data, or data you can recreate.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="amazon-s3-glacier-storage-classes">Amazon S3 Glacier Storage Classes</h2>
+      <ul>
+      <li>Low-cost object storage meant for archiving / backup.
+      </li>
+      <li><strong>Pricing</strong>: price for storage + object retrieval cost.
+      </li></ul>
+      <h3 id="amazon-s3-glacier-instant-retrieval">Amazon S3 Glacier Instant Retrieval</h3>
+      <ul>
+      <li>Millisecond retrieval, great for data accessed once a quarter.
+      </li>
+      <li>Minimum storage duration of 90 days.
+      </li></ul>
+      <h3 id="amazon-s3-glacier-flexible-retrieval-formerly-amazon-s3-glacier">Amazon S3 Glacier Flexible Retrieval (formerly Amazon S3 Glacier)</h3>
+      <ul>
+      <li><strong>Retrieval times</strong>: Expedited (1 to 5 minutes), Standard (3 to 5 hours), Bulk (5 to 12 hours, free).
+      </li>
+      <li>Minimum storage duration of 90 days.
+      </li></ul>
+      <h3 id="amazon-s3-glacier-deep-archive">Amazon S3 Glacier Deep Archive</h3>
+      <ul>
+      <li>For long-term storage.
+      </li>
+      <li><strong>Retrieval times</strong>: Standard (12 hours), Bulk (48 hours).
+      </li>
+      <li>Minimum storage duration of 180 days.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="s3-intelligent-tiering">S3 Intelligent-Tiering</h2>
+      <ul>
+      <li>Small monthly monitoring and auto-tiering fee.
+      </li>
+      <li>Moves objects automatically between access tiers based on usage.
+      </li>
+      <li>There are no retrieval charges in S3 Intelligent-Tiering.
+      </li>
+      <li><strong>Frequent Access tier (automatic)</strong>: default tier.
+      </li>
+      <li><strong>Infrequent Access tier (automatic)</strong>: objects not accessed for 30 days.
+      </li>
+      <li><strong>Archive Instant Access tier (automatic)</strong>: objects not accessed for 90 days.
+      </li>
+      <li><strong>Archive Access tier (optional)</strong>: configurable from 90 days to 700+ days.
+      </li>
+      <li><strong>Deep Archive Access tier (optional)</strong>: configurable from 180 days to 700+ days.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="s3-express-one-zone">S3 Express One Zone</h2>
+      <ul>
+      <li>High-performance, single Availability Zone storage class.
+      </li>
+      <li>Objects are stored in a Directory Bucket (a bucket in a single AZ).
+      </li>
+      <li>Handles 100,000s of requests per second with single-digit millisecond latency.
+      </li>
+      <li>Up to 10x better performance than S3 Standard (~50% lower costs).
+      </li>
+      <li>High durability (99.999999999%) and availability (99.95%).
+      </li>
+      <li>Co-locate your storage and compute resources in the same AZ (reduces latency).
+      </li>
+      <li><strong>Use cases</strong>: latency-sensitive apps, data-intensive apps, AI &amp; ML training, financial modeling, media processing, HPC, ...
+      </li>
+      <li><strong>Best integrated with</strong>: SageMaker Model Training, Athena, EMR, Glue, ...
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Frequently accessed → <strong>Standard</strong>. Rarely accessed but needed fast → <strong>Standard-IA</strong>. Data you can recreate → <strong>One Zone-IA</strong>. Archive read about once a quarter, needed in milliseconds → <strong>Glacier Instant Retrieval</strong>. Archive you can wait minutes to hours for → <strong>Glacier Flexible Retrieval</strong>. Cheapest long-term archive, 12 to 48 hours to get it back → <strong>Glacier Deep Archive</strong>. Access pattern unknown or changing → <strong>Intelligent-Tiering</strong>.</p></aside>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

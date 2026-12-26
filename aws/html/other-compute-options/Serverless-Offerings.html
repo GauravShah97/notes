@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serverless Offerings | AWS Certified Cloud Practitioner (CLF-C02)</title>
+  <meta name="description" content="Serverless Offerings, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../notes.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / Other Compute Options / Serverless Offerings</div>
+        <div class="title-row"><h1>Serverless Offerings</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card">
+      <h2 id="serverless">Serverless</h2>
+      <ul>
+      <li>Serverless is a new paradigm in which the developers don't have to manage servers.
+      </li>
+      <li>They just deploy code or functions.
+      </li></ul>
+      <p>Serverless does not mean there are no servers. It means you just don't manage / provision / see them.</p>
+      <ul>
+      <li><strong>A few examples</strong>: Amazon S3, DynamoDB, Fargate, Lambda.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-lambda-function-as-a-service">AWS Lambda (Function as a Service)</h2>
+      <ul>
+      <li>Lambda provides virtual functions in the cloud. Users do not need to manage any servers, hence serverless.
+      </li>
+      <li>Lambda is mainly used for short executions (limited by time).
+      </li>
+      <li>Lambda runs on demand and scaling is automated.
+      </li>
+      <li>Lambda has an invocation time limit of up to 15 minutes.
+      </li>
+      <li><strong>Use cases of Lambda</strong>: Serverless thumbnail creation, serverless cron job.
+      </li></ul>
+      <h3 id="aws-lambda-pricing">AWS Lambda Pricing</h3>
+      <ul>
+      <li>Billed by the number of invocations (requests) and by the duration, which depends on the time run and the RAM provisioned.
+      </li></ul>
+      <h3 id="lambda-container-image">Lambda Container Image</h3>
+      <ul>
+      <li>The container image of Lambda must implement the Lambda Runtime API.
+      </li>
+      <li>But generally, ECS / Fargate is preferred for running arbitrary Docker images.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="amazon-api-gateway">Amazon API Gateway</h2>
+      <ul>
+      <li>Amazon API Gateway is a fully managed service for developers to easily create, publish, maintain, monitor, and secure APIs.
+      </li>
+      <li>Amazon API Gateway is serverless and scalable. It supports RESTful APIs and WebSocket APIs.
+      </li>
+      <li>It has support for security, user authentication, API throttling, API keys, monitoring.
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>A serverless REST API in front of Lambda functions → <strong>API Gateway</strong>.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="batch-vs-lambda">Batch vs Lambda</h2>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Lambda</th><th>Batch</th></tr></thead>
+      <tbody>
+      <tr><td><strong>Time limit</strong>: 15 minutes</td><td>No time limit</td></tr>
+      <tr><td>Limited runtimes</td><td>Any runtime as long as it's packaged as a Docker image</td></tr>
+      <tr><td>Limited temporary disk space</td><td>Rely on EBS / instance store for disk space</td></tr>
+      <tr><td>Serverless</td><td>Relies on EC2 (can be managed by AWS)</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Short, event-driven code (up to 15 minutes) with no servers → <strong>Lambda</strong>. Long-running batch jobs in Docker images → <strong>AWS Batch</strong>.</p></aside>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

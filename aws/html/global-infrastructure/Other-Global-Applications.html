@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Other Global Applications | AWS Certified Cloud Practitioner (CLF-C02)</title>
+  <meta name="description" content="Other Global Applications, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../notes.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / Global Infrastructure / Other Global Applications</div>
+        <div class="title-row"><h1>Other Global Applications</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card">
+      <h2 id="aws-outposts">AWS Outposts</h2>
+      <ul>
+      <li>AWS Outposts are "server racks" that offer the same AWS infrastructure, services, APIs &amp; tools to build your own applications on-premises just as in the cloud.
+      </li>
+      <li>AWS will set up and manage "Outposts Racks" within your on-premises infrastructure and you can start leveraging AWS services on-premises.
+      </li>
+      <li>You are responsible for the Outposts Rack physical security.
+      </li></ul>
+      <h3 id="advantages-of-outposts">Advantages of Outposts</h3>
+      <ul>
+      <li>Low-latency access to on-premises systems.
+      </li>
+      <li>Local data processing.
+      </li>
+      <li>Data residency (for compliance).
+      </li>
+      <li>Easier migration from on-premises to the cloud.
+      </li>
+      <li>Fully managed service.
+      </li>
+      <li><strong>Some services that work on Outposts</strong>: EC2, EBS, S3, EKS, ECS, RDS, EMR.
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Run AWS services in your own data center (data residency, low latency to on-premises systems) → <strong>Outposts</strong>. You're responsible for the rack's physical security.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-wavelength">AWS Wavelength</h2>
+      <ul>
+      <li>Wavelength Zones are infrastructure deployments embedded within the telecommunications providers' datacenters at the edge of the 5G networks.
+      </li></ul>
+      <h3 id="advantages-of-wavelength">Advantages of Wavelength</h3>
+      <ul>
+      <li>Ultra-low latency applications through 5G networks.
+      </li>
+      <li>Traffic doesn't leave the Communication Service Provider's (CSP) network.
+      </li>
+      <li>High-bandwidth and secure connection to the parent AWS Region.
+      </li>
+      <li>No additional charges or service agreements.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-local-zones">AWS Local Zones</h2>
+      <ul>
+      <li>Places AWS compute, storage, database, and other selected AWS services closer to end users to run latency-sensitive applications.
+      </li>
+      <li>Good for latency-sensitive applications.
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Ultra-low latency over 5G networks → <strong>Wavelength</strong>. AWS services closer to users in a specific city → <strong>Local Zones</strong>.</p></aside>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

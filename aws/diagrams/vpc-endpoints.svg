@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 446" role="img" aria-labelledby="vpc-ep-t vpc-ep-d">
+  <title id="vpc-ep-t">VPC endpoints</title>
+  <desc id="vpc-ep-d">An EC2 instance in a private subnet reaches AWS services without the public internet. A gateway endpoint, which is a target in the route table, serves S3 and DynamoDB only. An interface endpoint, which is an elastic network interface in the subnet, serves most other services such as CloudWatch.</desc>
+  <style>
+    .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+    .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+    .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+    .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+    .vpc-gw { fill: var(--accent, #0f766e); }
+    .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+    .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+    .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+    .vpc-mk { fill: var(--text-muted, #546967); }
+    .vpc-mka { fill: var(--accent, #0f766e); }
+    .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+    .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+    .vpc-badge { fill: var(--accent, #0f766e); }
+    .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+    .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+  </style>
+  <defs>
+    <marker id="vpc-ep-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="vpc-ep-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mka" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+
+  <rect class="vpc-vpc" x="20" y="16" width="680" height="296" rx="14"/>
+  <text class="vpc-l" x="38" y="40">VPC</text>
+  <rect class="vpc-priv" x="50" y="56" width="620" height="140" rx="12"/>
+  <text class="vpc-l" x="166" y="184">Private subnet</text>
+  <rect class="vpc-box" x="80" y="86" width="130" height="64" rx="8"/>
+  <text class="vpc-t" x="145.0" y="123.0" text-anchor="middle">EC2 instance</text>
+  <rect class="vpc-pub" x="470" y="86" width="150" height="64" rx="8"/>
+  <text class="vpc-t" x="545.0" y="115.0" text-anchor="middle">Interface endpoint</text>
+  <text class="vpc-s" x="545.0" y="134.0" text-anchor="middle">an ENI in the subnet</text>
+
+  <path class="vpc-line" d="M210 118 H470" marker-start="url(#vpc-ep-a)" marker-end="url(#vpc-ep-a)"/>
+  <rect class="vpc-pub" x="240" y="226" width="190" height="56" rx="8"/>
+  <text class="vpc-t" x="335.0" y="251.0" text-anchor="middle">Gateway endpoint</text>
+  <text class="vpc-s" x="335.0" y="270.0" text-anchor="middle">a route table target</text>
+
+  <path class="vpc-line" d="M145 150 V254 H240" marker-start="url(#vpc-ep-a)" marker-end="url(#vpc-ep-a)"/>
+
+  <path class="vpc-nat" d="M545 150 V372" marker-start="url(#vpc-ep-n)" marker-end="url(#vpc-ep-n)"/>
+  <text class="vpc-s" x="558" y="262">most AWS services</text>
+  <path class="vpc-nat" d="M270 282 V372" marker-start="url(#vpc-ep-n)" marker-end="url(#vpc-ep-n)"/>
+  <path class="vpc-nat" d="M400 282 V372" marker-start="url(#vpc-ep-n)" marker-end="url(#vpc-ep-n)"/>
+  <text class="vpc-s" x="414" y="326">S3, DynamoDB only</text>
+
+  <rect class="vpc-box" x="212" y="372" width="116" height="50" rx="8"/>
+  <text class="vpc-t" x="270.0" y="402.0" text-anchor="middle">S3</text>
+  <rect class="vpc-box" x="344" y="372" width="116" height="50" rx="8"/>
+  <text class="vpc-t" x="402.0" y="402.0" text-anchor="middle">DynamoDB</text>
+  <rect class="vpc-box" x="490" y="372" width="110" height="50" rx="8"/>
+  <text class="vpc-t" x="545.0" y="402.0" text-anchor="middle">CloudWatch</text>
+
+  <text class="vpc-l" x="40" y="404">AWS services</text>
+  <text class="vpc-s" x="40" y="422">over the AWS network</text>
+
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 954 245" role="img" aria-labelledby="me-t me-d">
+  <title id="me-t">AWS Migration Evaluator</title>
+  <desc id="me-d">Install the Agentless Collector, gather data from hypervisors and servers or import data from third-party tools, and Migration Evaluator produces Quick Insights and a business case for migration to AWS.</desc>
+  <style>
+    .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+    .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+    .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+    .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+    .vpc-gw { fill: var(--accent, #0f766e); }
+    .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+    .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+    .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+    .vpc-mk { fill: var(--text-muted, #546967); }
+    .vpc-mka { fill: var(--accent, #0f766e); }
+    .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+    .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+    .vpc-badge { fill: var(--accent, #0f766e); }
+    .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+    .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+  </style>
+  <defs>
+    <marker id="me-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="vpc-box" x="10" y="60" width="160" height="100" rx="8"/>
+  <text class="vpc-t" x="90.0" y="82" text-anchor="middle">Install Collector</text>
+  <text class="vpc-s" x="90.0" y="102" text-anchor="middle">Download the</text>
+  <text class="vpc-s" x="90.0" y="118" text-anchor="middle">Agentless Collector</text>
+  <rect class="vpc-box" x="206" y="10" width="160" height="96" rx="8"/>
+  <text class="vpc-t" x="286.0" y="32" text-anchor="middle">Gather Data</text>
+  <text class="vpc-s" x="286.0" y="52" text-anchor="middle">Connect to hypervisors</text>
+  <text class="vpc-s" x="286.0" y="68" text-anchor="middle">and servers for</text>
+  <text class="vpc-s" x="286.0" y="84" text-anchor="middle">inventory data</text>
+  <rect class="vpc-box" x="206" y="134" width="160" height="100" rx="8"/>
+  <text class="vpc-t" x="286.0" y="156" text-anchor="middle">Import Data</text>
+  <text class="vpc-s" x="286.0" y="176" text-anchor="middle">Upload existing data</text>
+  <text class="vpc-s" x="286.0" y="192" text-anchor="middle">from third-party tools</text>
+  <text class="vpc-s" x="286.0" y="208" text-anchor="middle">or Application</text>
+  <text class="vpc-s" x="286.0" y="224" text-anchor="middle">Discovery Service</text>
+  <rect class="vpc-gw" x="402" y="78" width="150" height="70" rx="8"/>
+  <text class="vpc-gwt" x="477.0" y="100" text-anchor="middle">AWS Migration</text>
+  <text class="vpc-bt" x="477.0" y="120" text-anchor="middle">Evaluator</text>
+  <rect class="vpc-box" x="588" y="58" width="160" height="100" rx="8"/>
+  <text class="vpc-t" x="668.0" y="80" text-anchor="middle">Quick Insights</text>
+  <text class="vpc-s" x="668.0" y="100" text-anchor="middle">Review the report</text>
+  <text class="vpc-s" x="668.0" y="116" text-anchor="middle">for customized</text>
+  <text class="vpc-s" x="668.0" y="132" text-anchor="middle">cost insights</text>
+  <rect class="vpc-box" x="784" y="58" width="160" height="100" rx="8"/>
+  <text class="vpc-t" x="864.0" y="80" text-anchor="middle">Business Case</text>
+  <text class="vpc-s" x="864.0" y="100" text-anchor="middle">Expert guidance to</text>
+  <text class="vpc-s" x="864.0" y="116" text-anchor="middle">build a business case</text>
+  <text class="vpc-s" x="864.0" y="132" text-anchor="middle">for migration to AWS</text>
+  <path class="vpc-line" d="M170 110 H204" marker-end="url(#me-a)"/>
+  <path class="vpc-line" d="M366 58 H384 V113 H400" marker-end="url(#me-a)"/>
+  <path class="vpc-line" d="M366 184 H384 V113" marker-end="url(#me-a)"/>
+  <path class="vpc-line" d="M552 113 H586" marker-end="url(#me-a)"/>
+  <path class="vpc-line" d="M748 108 H782" marker-end="url(#me-a)"/>
+</svg>

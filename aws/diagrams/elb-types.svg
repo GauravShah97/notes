@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 392" role="img" aria-labelledby="lb-tt lb-dd">
+  <title id="lb-tt">The four AWS load balancers by network layer</title>
+  <desc id="lb-dd">The Application Load Balancer works at layer 7 with HTTP, HTTPS and gRPC. The Network Load Balancer works at layer 4 with TCP and UDP. The Gateway Load Balancer works at layer 3 with GENEVE on IP packets and sends traffic to firewalls. The Classic Load Balancer worked at layers 4 and 7 and was retired in 2023.</desc>
+  <style>
+    .lb-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .lb-pick { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.6; }
+    .lb-off { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.4; stroke-dasharray: 6 4; }
+    .lb-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .lb-mk { fill: var(--text-muted, #546967); }
+    .lb-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .lb-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .lb-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+  </style>
+  <defs>
+    <marker id="lb-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="lb-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <text class="lb-h" x="75" y="32" text-anchor="middle">Layer</text>
+  <text class="lb-h" x="235" y="32" text-anchor="middle">Protocols</text>
+  <text class="lb-h" x="450" y="32" text-anchor="middle">Load balancer</text>
+  <text class="lb-h" x="565" y="32">Key features</text>
+
+  <rect class="lb-box" x="20" y="48" width="110" height="72" rx="10"/>
+  <text class="lb-t" x="75" y="89" text-anchor="middle">Layer 7</text>
+  <rect class="lb-box" x="140" y="48" width="190" height="72" rx="10"/>
+  <text class="lb-s" x="235" y="89" text-anchor="middle">HTTP, HTTPS, gRPC</text>
+  <path class="lb-line" d="M330 84 H355" marker-end="url(#lb-a)"/>
+  <rect class="lb-pick" x="355" y="48" width="190" height="72" rx="10"/>
+  <text class="lb-t" x="450" y="82" text-anchor="middle">Application Load</text>
+  <text class="lb-t" x="450" y="100" text-anchor="middle">Balancer (ALB)</text>
+  <text class="lb-s" x="565" y="83">HTTP routing features,</text>
+  <text class="lb-s" x="565" y="101">static DNS (URL)</text>
+
+  <rect class="lb-box" x="20" y="132" width="110" height="72" rx="10"/>
+  <text class="lb-t" x="75" y="173" text-anchor="middle">Layer 4</text>
+  <rect class="lb-box" x="140" y="132" width="190" height="72" rx="10"/>
+  <text class="lb-s" x="235" y="173" text-anchor="middle">TCP, UDP</text>
+  <path class="lb-line" d="M330 168 H355" marker-end="url(#lb-a)"/>
+  <rect class="lb-pick" x="355" y="132" width="190" height="72" rx="10"/>
+  <text class="lb-t" x="450" y="166" text-anchor="middle">Network Load</text>
+  <text class="lb-t" x="450" y="184" text-anchor="middle">Balancer (NLB)</text>
+  <text class="lb-s" x="565" y="167">millions of requests/s,</text>
+  <text class="lb-s" x="565" y="185">static IP (Elastic IP)</text>
+
+  <rect class="lb-box" x="20" y="216" width="110" height="72" rx="10"/>
+  <text class="lb-t" x="75" y="257" text-anchor="middle">Layer 3</text>
+  <rect class="lb-box" x="140" y="216" width="190" height="72" rx="10"/>
+  <text class="lb-s" x="235" y="257" text-anchor="middle">GENEVE on IP packets</text>
+  <path class="lb-line" d="M330 252 H355" marker-end="url(#lb-a)"/>
+  <rect class="lb-pick" x="355" y="216" width="190" height="72" rx="10"/>
+  <text class="lb-t" x="450" y="250" text-anchor="middle">Gateway Load</text>
+  <text class="lb-t" x="450" y="268" text-anchor="middle">Balancer (GWLB)</text>
+  <text class="lb-s" x="565" y="251">routes to your firewalls,</text>
+  <text class="lb-s" x="565" y="269">intrusion detection</text>
+
+  <rect class="lb-off" x="20" y="300" width="110" height="72" rx="10"/>
+  <text class="lb-t" x="75" y="341" text-anchor="middle">Layer 4 + 7</text>
+  <rect class="lb-off" x="140" y="300" width="190" height="72" rx="10"/>
+  <text class="lb-s" x="235" y="341" text-anchor="middle">not applicable</text>
+  <path class="lb-line" d="M330 336 H355" marker-end="url(#lb-a)"/>
+  <rect class="lb-off" x="355" y="300" width="190" height="72" rx="10"/>
+  <text class="lb-t" x="450" y="334" text-anchor="middle">Classic Load</text>
+  <text class="lb-t" x="450" y="352" text-anchor="middle">Balancer</text>
+  <text class="lb-s" x="565" y="341">retired in 2023</text>
+  <text class="lb-s" x="565" y="353"></text>
+</svg>

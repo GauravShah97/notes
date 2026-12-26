@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-labelledby="cc-tt cc-dd">
+  <title id="cc-tt">The three deployment models of the cloud</title>
+  <desc id="cc-dd">A private cloud runs only in your own data center. A public cloud runs only at a cloud provider and is reached over the Internet. A hybrid cloud keeps sensitive assets on premises and extends other capacity to the public cloud, with the two connected.</desc>
+  <style>
+    .cc-on { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.6; }
+    .cc-off { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.4; stroke-dasharray: 6 4; }
+    .cc-hd { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+    .cc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .cc-mk { fill: var(--text-muted, #546967); }
+    .cc-l { font: 700 15px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .cc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .cc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+  </style>
+  <defs>
+    <marker id="cc-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="cc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <rect class="cc-hd" x="190" y="12" width="255" height="36" rx="18"/>
+  <text class="cc-t" x="317.5" y="35" text-anchor="middle">Your data center (on premises)</text>
+  <rect class="cc-hd" x="485" y="12" width="255" height="36" rx="18"/>
+  <text class="cc-t" x="612.5" y="35" text-anchor="middle">Cloud provider (public cloud)</text>
+
+  <text class="cc-l" x="20" y="106">Private cloud</text>
+  <text class="cc-s" x="20" y="124">one organization only</text>
+  <rect class="cc-on" x="190" y="64" width="255" height="88" rx="10"/>
+  <text class="cc-t" x="317.5" y="106" text-anchor="middle">Your servers</text>
+  <text class="cc-s" x="317.5" y="125" text-anchor="middle">complete control, not public</text>
+  <rect class="cc-off" x="485" y="64" width="255" height="88" rx="10"/>
+  <text class="cc-s" x="612.5" y="112" text-anchor="middle">not used</text>
+
+  <text class="cc-l" x="20" y="214">Public cloud</text>
+  <text class="cc-s" x="20" y="232">over the Internet</text>
+  <rect class="cc-off" x="190" y="172" width="255" height="88" rx="10"/>
+  <text class="cc-s" x="317.5" y="220" text-anchor="middle">not used</text>
+  <rect class="cc-on" x="485" y="172" width="255" height="88" rx="10"/>
+  <text class="cc-t" x="612.5" y="214" text-anchor="middle">Provider's resources</text>
+  <text class="cc-s" x="612.5" y="233" text-anchor="middle">pay as you go</text>
+
+  <text class="cc-l" x="20" y="322">Hybrid cloud</text>
+  <text class="cc-s" x="20" y="340">on premises plus cloud</text>
+  <rect class="cc-on" x="190" y="280" width="255" height="88" rx="10"/>
+  <text class="cc-t" x="317.5" y="322" text-anchor="middle">Sensitive assets</text>
+  <text class="cc-s" x="317.5" y="341" text-anchor="middle">stay on premises</text>
+  <rect class="cc-on" x="485" y="280" width="255" height="88" rx="10"/>
+  <text class="cc-t" x="612.5" y="322" text-anchor="middle">Extra capacity</text>
+  <text class="cc-s" x="612.5" y="341" text-anchor="middle">flexibility of the public cloud</text>
+  <path class="cc-line" d="M445 324 H485" marker-start="url(#cc-a)" marker-end="url(#cc-a)"/>
+</svg>

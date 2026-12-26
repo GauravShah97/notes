@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" role="img" aria-labelledby="cm-tt cm-dd">
+  <title id="cm-tt">How monitoring works in AWS</title>
+  <desc id="cm-dd">AWS resources send metrics, servers with the CloudWatch agent send logs, and events and schedules feed EventBridge, all inside Amazon CloudWatch. Alarms are raised from metrics, and EventBridge triggers targets such as Lambda, SQS and SNS. Beyond CloudWatch, CloudTrail answers who made an API call, X-Ray finds bottlenecks across services, and the Health Dashboard shows whether AWS itself has a problem.</desc>
+  <style>
+    .cm-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .cm-pick { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.6; }
+    .cm-plain { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+    .cm-cw { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+    .cm-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .cm-mk { fill: var(--text-muted, #546967); }
+    .cm-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .cm-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .cm-pn { font: 13px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .cm-cs { font: 11.5px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+  </style>
+  <defs>
+    <marker id="cm-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="cm-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <text class="cm-h" x="105" y="32" text-anchor="middle">What you watch</text>
+  <rect class="cm-cw" x="230" y="44" width="270" height="220" rx="14"/>
+  <text class="cm-h" x="365" y="64" text-anchor="middle">Amazon CloudWatch</text>
+  <text class="cm-h" x="650" y="32" text-anchor="middle">What happens next</text>
+
+  <rect class="cm-box" x="20" y="76" width="170" height="56" rx="10"/>
+  <text class="cm-t" x="105" y="102" text-anchor="middle">AWS resources</text>
+  <text class="cm-cs" x="105" y="118" text-anchor="middle">EC2, EBS, S3, billing</text>
+  <path class="cm-line" d="M190 104 H240" marker-end="url(#cm-a)"/>
+  <rect class="cm-pick" x="240" y="76" width="250" height="56" rx="10"/>
+  <text class="cm-t" x="365" y="102" text-anchor="middle">Metrics</text>
+  <text class="cm-cs" x="365" y="118" text-anchor="middle">default every 5 min, custom metrics</text>
+
+  <rect class="cm-box" x="20" y="144" width="170" height="56" rx="10"/>
+  <text class="cm-t" x="105" y="170" text-anchor="middle">Servers</text>
+  <text class="cm-cs" x="105" y="186" text-anchor="middle">needs the CloudWatch agent</text>
+  <path class="cm-line" d="M190 172 H240" marker-end="url(#cm-a)"/>
+  <rect class="cm-pick" x="240" y="144" width="250" height="56" rx="10"/>
+  <text class="cm-t" x="365" y="170" text-anchor="middle">Logs</text>
+  <text class="cm-cs" x="365" y="186" text-anchor="middle">real time, retention adjustable</text>
+
+  <rect class="cm-box" x="20" y="212" width="170" height="56" rx="10"/>
+  <text class="cm-t" x="105" y="238" text-anchor="middle">Events and schedules</text>
+  <text class="cm-cs" x="105" y="254" text-anchor="middle">AWS, SaaS partners, cron</text>
+  <path class="cm-line" d="M190 240 H240" marker-end="url(#cm-a)"/>
+  <rect class="cm-pick" x="240" y="212" width="250" height="56" rx="10"/>
+  <text class="cm-t" x="365" y="238" text-anchor="middle">EventBridge</text>
+  <text class="cm-cs" x="365" y="254" text-anchor="middle">schedule or event pattern</text>
+  <path class="cm-line" d="M490 104 H540" marker-end="url(#cm-a)"/>
+  <rect class="cm-box" x="540" y="76" width="220" height="56" rx="10"/>
+  <text class="cm-t" x="650" y="102" text-anchor="middle">Alarms</text>
+  <text class="cm-cs" x="650" y="118" text-anchor="middle">OK, INSUFFICIENT_DATA, ALARM</text>
+  <path class="cm-line" d="M490 240 H540" marker-end="url(#cm-a)"/>
+  <rect class="cm-box" x="540" y="212" width="220" height="56" rx="10"/>
+  <text class="cm-t" x="650" y="238" text-anchor="middle">Targets</text>
+  <text class="cm-cs" x="650" y="254" text-anchor="middle">Lambda, SQS, SNS</text>
+
+  <rect class="cm-plain" x="20" y="332" width="240" height="68" rx="10"/>
+  <text class="cm-t" x="140" y="354" text-anchor="middle">CloudTrail</text>
+  <text class="cm-pn" x="140" y="372" text-anchor="middle">Who made this API call?</text>
+  <text class="cm-cs" x="140" y="389" text-anchor="middle">console, SDK, CLI, services</text>
+
+  <rect class="cm-plain" x="270" y="332" width="240" height="68" rx="10"/>
+  <text class="cm-t" x="390" y="354" text-anchor="middle">X-Ray</text>
+  <text class="cm-pn" x="390" y="372" text-anchor="middle">Where is the bottleneck?</text>
+  <text class="cm-cs" x="390" y="389" text-anchor="middle">traces requests across services</text>
+
+  <rect class="cm-plain" x="520" y="332" width="240" height="68" rx="10"/>
+  <text class="cm-t" x="640" y="354" text-anchor="middle">Health Dashboard</text>
+  <text class="cm-pn" x="640" y="372" text-anchor="middle">Is AWS having a problem?</text>
+  <text class="cm-cs" x="640" y="389" text-anchor="middle">Service History, Your Account</text>
+
+  <text class="cm-h" x="20" y="320">Beyond CloudWatch</text>
+</svg>

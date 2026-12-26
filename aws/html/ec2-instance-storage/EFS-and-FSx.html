@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EFS and FSx | AWS Certified Cloud Practitioner (CLF-C02)</title>
+  <meta name="description" content="EFS and FSx, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../notes.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / EC2 Instance Storage / EFS and FSx</div>
+        <div class="title-row"><h1>EFS and FSx</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card">
+      <h2 id="efs-elastic-file-system">EFS (Elastic File System)</h2>
+      <ul>
+      <li>EFS is a managed NFS (Network File System) that can be mounted on 100s of EC2 instances.
+      </li>
+      <li>EFS works with Linux EC2 instances in multi-AZ.
+      </li>
+      <li>Highly available, scalable, expensive (3x gp2), pay per use, no capacity planning.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="ebs-vs-efs">EBS vs EFS</h2>
+      <ul>
+      <li>EBS is AZ specific. If you need the data in another AZ, you must snapshot the volume and restore a copy there.
+      </li>
+      <li>EFS is a shared drive: it can be mounted from multiple AZs at the same time, so no copy is needed.
+      </li></ul>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 350" role="img" aria-labelledby="ev-t ev-d">
+        <title id="ev-t">EBS compared with EFS</title>
+        <desc id="ev-d">An EBS volume lives in one Availability Zone. To use the data in another zone you snapshot it and restore it there. EFS is one shared file system with a mount target in each zone.</desc>
+        <style>
+          .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+          .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+          .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+          .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .vpc-gw { fill: var(--accent, #0f766e); }
+          .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+          .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+          .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+          .vpc-mk { fill: var(--text-muted, #546967); }
+          .vpc-mka { fill: var(--accent, #0f766e); }
+          .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+          .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+          .vpc-badge { fill: var(--accent, #0f766e); }
+          .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+          .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+  
+          .st-bad { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.5; stroke-dasharray: 5 4; }
+          .st-hl { fill: var(--accent, #0f766e); fill-opacity: .22; stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+      </style>
+        <defs>
+          <marker id="ev-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+        <text class="vpc-bold" x="200" y="18" text-anchor="middle">EBS</text>
+        <text class="vpc-bold" x="575" y="18" text-anchor="middle">EFS</text>
+        <rect class="vpc-az" x="20" y="30" width="170" height="210" rx="14"/>
+        <text class="vpc-s" x="105" y="52" text-anchor="middle">Availability Zone 1</text>
+        <rect class="vpc-az" x="210" y="30" width="170" height="210" rx="14"/>
+        <text class="vpc-s" x="295" y="52" text-anchor="middle">Availability Zone 2</text>
+        <rect class="vpc-box" x="50" y="70" width="110" height="44" rx="8"/>
+        <text class="vpc-t" x="105.0" y="97.0" text-anchor="middle">EC2</text>
+        <rect class="vpc-pub" x="50" y="160" width="110" height="50" rx="8"/>
+        <text class="vpc-t" x="105.0" y="190.0" text-anchor="middle">EBS</text>
+        <path class="vpc-line" d="M105 116 V158" marker-start="url(#ev-a)" marker-end="url(#ev-a)"/>
+        <rect class="vpc-pub" x="240" y="160" width="110" height="50" rx="8"/>
+        <text class="vpc-t" x="295.0" y="190.0" text-anchor="middle">EBS</text>
+        <rect class="vpc-box" x="130" y="290" width="130" height="44" rx="8"/>
+        <text class="vpc-t" x="195.0" y="317.0" text-anchor="middle">EBS snapshot</text>
+        <path class="vpc-line" d="M105 212 V312 H128" marker-end="url(#ev-a)" stroke-dasharray="5 4"/>
+        <text class="vpc-l" x="98" y="262" text-anchor="end">snapshot</text>
+        <path class="vpc-line" d="M262 312 H295 V212" marker-end="url(#ev-a)" stroke-dasharray="5 4"/>
+        <text class="vpc-l" x="303" y="262" text-anchor="start">restore</text>
+        <rect class="vpc-az" x="400" y="30" width="170" height="210" rx="14"/>
+        <text class="vpc-s" x="485" y="52" text-anchor="middle">Availability Zone 1</text>
+        <rect class="vpc-az" x="580" y="30" width="170" height="210" rx="14"/>
+        <text class="vpc-s" x="665" y="52" text-anchor="middle">Availability Zone 2</text>
+        <rect class="vpc-box" x="430" y="70" width="110" height="44" rx="8"/>
+        <text class="vpc-t" x="485.0" y="97.0" text-anchor="middle">EC2</text>
+        <rect class="vpc-box" x="610" y="70" width="110" height="44" rx="8"/>
+        <text class="vpc-t" x="665.0" y="97.0" text-anchor="middle">EC2</text>
+        <rect class="vpc-pub" x="420" y="160" width="130" height="50" rx="8"/>
+        <text class="vpc-t" x="485.0" y="183.0" text-anchor="middle">EFS mount</text>
+        <text class="vpc-s" x="485.0" y="200.0" text-anchor="middle">target</text>
+        <rect class="vpc-pub" x="600" y="160" width="130" height="50" rx="8"/>
+        <text class="vpc-t" x="665.0" y="183.0" text-anchor="middle">EFS mount</text>
+        <text class="vpc-s" x="665.0" y="200.0" text-anchor="middle">target</text>
+        <path class="vpc-line" d="M485 116 V158" marker-start="url(#ev-a)" marker-end="url(#ev-a)"/>
+        <path class="vpc-line" d="M665 116 V158" marker-start="url(#ev-a)" marker-end="url(#ev-a)"/>
+        <rect class="vpc-gw" x="500" y="290" width="150" height="44" rx="8"/>
+        <text class="vpc-gwt" x="575.0" y="310.0" text-anchor="middle">EFS</text>
+        <text class="vpc-bt" x="575.0" y="327.0" text-anchor="middle">shared</text>
+        <path class="vpc-line" d="M485 212 V312 H498" marker-start="url(#ev-a)" marker-end="url(#ev-a)"/>
+        <path class="vpc-line" d="M665 212 V312 H652" marker-start="url(#ev-a)" marker-end="url(#ev-a)"/>
+      </svg><figcaption>EBS compared with EFS: an EBS volume is restored from a snapshot into another AZ, while EFS is shared through a mount target in each AZ</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="efs-infrequent-access-efs-ia">EFS Infrequent Access (EFS-IA)</h2>
+      <ul>
+      <li>A storage class that is cost-optimized for files not accessed every day.
+      </li>
+      <li>Up to ~92% lower cost compared to EFS Standard.
+      </li>
+      <li>EFS automatically moves your files to EFS-IA based on the last time they were accessed.
+      </li>
+      <li>Enable EFS-IA with a Lifecycle Policy.
+      </li>
+      <li><strong>Example</strong>: move files that are not accessed for 60 days to EFS-IA.
+      </li>
+      <li>Transparent to the applications accessing EFS.
+      </li></ul>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 312" role="img" aria-labelledby="ia-t ia-d">
+        <title id="ia-t">EFS Infrequent Access lifecycle</title>
+        <desc id="ia-d">Files in EFS Standard that have not been accessed for 60 days are moved to EFS IA by a lifecycle policy.</desc>
+        <style>
+          .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+          .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+          .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+          .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .vpc-gw { fill: var(--accent, #0f766e); }
+          .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+          .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+          .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+          .vpc-mk { fill: var(--text-muted, #546967); }
+          .vpc-mka { fill: var(--accent, #0f766e); }
+          .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+          .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+          .vpc-badge { fill: var(--accent, #0f766e); }
+          .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+          .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+  
+          .st-bad { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.5; stroke-dasharray: 5 4; }
+          .st-hl { fill: var(--accent, #0f766e); fill-opacity: .22; stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+      </style>
+        <defs>
+          <marker id="ia-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+        <rect class="vpc-vpc" x="20" y="10" width="520" height="292" rx="14"/>
+        <text class="vpc-l" x="280" y="294" text-anchor="middle">Amazon EFS file system</text>
+        <rect class="vpc-box" x="40" y="36" width="480" height="104" rx="8"/>
+        <text class="vpc-l" x="60" y="60" text-anchor="start">EFS Standard</text>
+        <rect class="vpc-pub" x="60" y="78" width="70" height="36" rx="8"/>
+        <text class="vpc-t" x="95.0" y="101.0" text-anchor="middle">file</text>
+        <rect class="vpc-pub" x="150" y="78" width="70" height="36" rx="8"/>
+        <text class="vpc-t" x="185.0" y="101.0" text-anchor="middle">file</text>
+        <rect class="vpc-pub" x="240" y="78" width="70" height="36" rx="8"/>
+        <text class="vpc-t" x="275.0" y="101.0" text-anchor="middle">file</text>
+        <rect class="st-hl" x="335" y="74" width="170" height="44" rx="8"/>
+        <text class="vpc-t" x="420" y="93" text-anchor="middle">file with</text>
+        <text class="vpc-s" x="420" y="110" text-anchor="middle">no access for 60 days</text>
+        <path class="vpc-line" d="M380 120 V196" marker-end="url(#ia-a)"/>
+        <text class="vpc-l" x="392" y="170" text-anchor="start">move</text>
+        <text class="vpc-s" x="392" y="185" text-anchor="start">(Lifecycle Policy)</text>
+        <rect class="vpc-box" x="40" y="190" width="480" height="74" rx="8"/>
+        <text class="vpc-l" x="60" y="214" text-anchor="start">EFS IA</text>
+        <rect class="st-hl" x="335" y="206" width="170" height="44" rx="8"/>
+        <text class="vpc-t" x="420" y="233" text-anchor="middle">moved file</text>
+      </svg><figcaption>EFS Lifecycle Policy: a file with no access for 60 days moves from EFS Standard to EFS IA</figcaption></figure>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Cut the cost of rarely used files on EFS → <strong>EFS-IA</strong>, turned on with a lifecycle policy.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="amazon-fsx">Amazon FSx</h2>
+      <ul>
+      <li>Amazon FSx is a fully managed service used to launch third-party high-performance file systems on AWS.
+      </li>
+      <li>It comes in multiple flavors, but 2 main examples:
+      <ul>
+      <li>FSx for Windows File Server
+      </li>
+      <li>FSx for Lustre
+      </li></ul>
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="amazon-fsx-for-windows-file-server">Amazon FSx for Windows File Server</h2>
+      <ul>
+      <li>A fully managed, highly reliable and scalable Windows native shared file system.
+      </li>
+      <li>Built on Windows File Server.
+      </li>
+      <li>Supports the SMB (Server Message Block) protocol &amp; Windows NTFS (New Technology File System).
+      </li>
+      <li>Integrated with Microsoft Active Directory.
+      </li>
+      <li>Can be accessed from AWS or your on-premises infrastructure.
+      </li></ul>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 375" role="img" aria-labelledby="fw-t fw-d">
+        <title id="fw-t">FSx for Windows File Server</title>
+        <desc id="fw-d">An EC2 instance in a Region and a Windows client in a corporate data center both reach the FSx for Windows File Server share over SMB. The file server runs in two Availability Zones.</desc>
+        <style>
+          .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+          .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+          .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+          .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .vpc-gw { fill: var(--accent, #0f766e); }
+          .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+          .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+          .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+          .vpc-mk { fill: var(--text-muted, #546967); }
+          .vpc-mka { fill: var(--accent, #0f766e); }
+          .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+          .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+          .vpc-badge { fill: var(--accent, #0f766e); }
+          .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+          .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+  
+          .st-bad { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.5; stroke-dasharray: 5 4; }
+          .st-hl { fill: var(--accent, #0f766e); fill-opacity: .22; stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+      </style>
+        <defs>
+          <marker id="fw-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+        <rect class="vpc-az" x="10" y="10" width="740" height="190" rx="14"/>
+        <text class="vpc-l" x="60" y="32" text-anchor="middle">Region</text>
+        <rect class="vpc-box" x="30" y="70" width="100" height="50" rx="8"/>
+        <text class="vpc-t" x="80.0" y="100.0" text-anchor="middle">EC2 instance</text>
+        <rect class="vpc-box" x="230" y="40" width="200" height="100" rx="8"/>
+        <text class="vpc-s" x="330" y="62" text-anchor="middle">Availability Zone 1</text>
+        <rect class="vpc-pub" x="250" y="72" width="160" height="50" rx="8"/>
+        <text class="vpc-t" x="330.0" y="95.0" text-anchor="middle">FSx for Windows</text>
+        <text class="vpc-s" x="330.0" y="112.0" text-anchor="middle">File Server</text>
+        <rect class="vpc-box" x="450" y="40" width="200" height="100" rx="8"/>
+        <text class="vpc-s" x="550" y="62" text-anchor="middle">Availability Zone 2</text>
+        <rect class="vpc-pub" x="470" y="72" width="160" height="50" rx="8"/>
+        <text class="vpc-t" x="550.0" y="95.0" text-anchor="middle">FSx for Windows</text>
+        <text class="vpc-s" x="550.0" y="112.0" text-anchor="middle">File Server</text>
+        <text class="vpc-m" x="440" y="172" text-anchor="middle">\\fs-0123456789abcdef0.example.com\share</text>
+        <path class="vpc-line" d="M130 112 L270 162" marker-start="url(#fw-a)" marker-end="url(#fw-a)"/>
+        <rect class="vpc-vpc" x="330" y="250" width="260" height="110" rx="10"/>
+        <text class="vpc-l" x="345" y="272" text-anchor="start">Corporate data center</text>
+        <rect class="vpc-box" x="420" y="295" width="160" height="44" rx="8"/>
+        <text class="vpc-t" x="500.0" y="322.0" text-anchor="middle">Windows client</text>
+        <path class="vpc-line" d="M500 295 V182" marker-start="url(#fw-a)" marker-end="url(#fw-a)"/>
+        <text class="vpc-l" x="512" y="235" text-anchor="start">over SMB</text>
+      </svg><figcaption>FSx for Windows File Server: an EC2 instance and a Windows client in a corporate data center access the same share over SMB</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="amazon-fsx-for-lustre">Amazon FSx for Lustre</h2>
+      <ul>
+      <li>A fully managed, high-performance, scalable file storage for High Performance Computing (HPC).
+      </li>
+      <li>The name Lustre is derived from "Linux" and "cluster".
+      </li>
+      <li><strong>Use cases</strong>: Machine Learning, Analytics, Video Processing, Financial Modeling, ...
+      </li>
+      <li>Scales up to 100s of GB/s, millions of IOPS, sub-ms latencies.
+      </li></ul>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 250" role="img" aria-labelledby="fl-t fl-d">
+        <title id="fl-t">FSx for Lustre</title>
+        <desc id="fl-d">Amazon S3 is linked to FSx for Lustre. Compute instances in the Region and a server in a corporate data center access the data through FSx for Lustre.</desc>
+        <style>
+          .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+          .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+          .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+          .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .vpc-gw { fill: var(--accent, #0f766e); }
+          .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+          .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+          .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+          .vpc-mk { fill: var(--text-muted, #546967); }
+          .vpc-mka { fill: var(--accent, #0f766e); }
+          .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+          .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+          .vpc-badge { fill: var(--accent, #0f766e); }
+          .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+          .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+  
+          .st-bad { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.5; stroke-dasharray: 5 4; }
+          .st-hl { fill: var(--accent, #0f766e); fill-opacity: .22; stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+      </style>
+        <defs>
+          <marker id="fl-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+        <rect class="vpc-az" x="10" y="10" width="520" height="230" rx="14"/>
+        <text class="vpc-l" x="60" y="32" text-anchor="middle">Region</text>
+        <rect class="vpc-pub" x="40" y="50" width="110" height="50" rx="8"/>
+        <text class="vpc-t" x="95.0" y="80.0" text-anchor="middle">Amazon S3</text>
+        <rect class="vpc-pub" x="300" y="50" width="150" height="50" rx="8"/>
+        <text class="vpc-t" x="375.0" y="73.0" text-anchor="middle">FSx for</text>
+        <text class="vpc-s" x="375.0" y="90.0" text-anchor="middle">Lustre</text>
+        <path class="vpc-line" d="M150 75 H298" marker-start="url(#fl-a)" marker-end="url(#fl-a)"/>
+        <text class="vpc-l" x="224" y="68" text-anchor="middle">link</text>
+        <rect class="vpc-box" x="40" y="170" width="130" height="50" rx="8"/>
+        <text class="vpc-t" x="105.0" y="193.0" text-anchor="middle">Compute</text>
+        <text class="vpc-s" x="105.0" y="210.0" text-anchor="middle">instances</text>
+        <path class="vpc-line" d="M170 195 H375 V102" marker-end="url(#fl-a)"/>
+        <text class="vpc-s" x="270" y="187" text-anchor="middle">access your data</text>
+        <rect class="vpc-vpc" x="580" y="10" width="230" height="230" rx="12"/>
+        <text class="vpc-l" x="695" y="32" text-anchor="middle">Corporate data center</text>
+        <rect class="vpc-box" x="640" y="50" width="110" height="50" rx="8"/>
+        <text class="vpc-t" x="695.0" y="80.0" text-anchor="middle">Server</text>
+        <path class="vpc-line" d="M640 75 H452" marker-end="url(#fl-a)"/>
+        <text class="vpc-s" x="490" y="64" text-anchor="middle">access</text>
+        <text class="vpc-s" x="490" y="92" text-anchor="middle">your data</text>
+      </svg><figcaption>FSx for Lustre: linked to Amazon S3 and accessed by compute instances and a corporate server</figcaption></figure>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>One instance in one AZ → <strong>EBS</strong>. Many Linux instances across AZs sharing files → <strong>EFS</strong>. Windows shared drive (SMB, Active Directory) → <strong>FSx for Windows File Server</strong>. HPC or machine learning at very high speed → <strong>FSx for Lustre</strong>.</p></aside>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

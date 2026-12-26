@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Networking Basics | AWS Certified Cloud Practitioner (CLF-C02)</title>
+  <meta name="description" content="Networking Basics, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../notes.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / VPC and Networking / Networking Basics</div>
+        <div class="title-row"><h1>Networking Basics</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card">
+      <h2 id="ip-addresses-in-aws">IP Addresses in AWS</h2>
+      <h3 id="ipv4-internet-protocol-version-4-43-billion-addresses">IPv4: Internet Protocol version 4 (4.3 Billion Addresses)</h3>
+      <ul>
+      <li><strong>Public IPv4</strong>: can be used on the Internet.
+      </li>
+      <li>EC2 instance gets a new public IP address every time you stop then start it (default behavior).
+      </li>
+      <li><strong>Private IPv4</strong>: can be used on private networks (LAN) such as internal AWS networking (e.g., 192.168.1.1).
+      </li>
+      <li>Private IPv4 is fixed for EC2 instances even if you start/stop them.
+      </li>
+      <li><strong>Public IPv4 Pricing</strong>: all public IPv4 on AWS will be charged $0.005 per hour (including EIP), about $3.65 a month per address.
+      <ul>
+      <li>EC2 free tier gives 750 hours a month of public IPv4 for 12 months.
+      </li></ul>
+      </li>
+      <li><strong>Elastic IP</strong>: allows you to attach a fixed public IPv4 address to an EC2 instance (see Elastic IP below).
+      </li></ul>
+      <h3 id="ipv6-internet-protocol-version-6-34--1038-addresses">IPv6: Internet Protocol version 6 (3.4 × 10^38 Addresses)</h3>
+      <ul>
+      <li>Every IP address is public in AWS (no private range).
+      </li>
+      <li>IPv6 is free of cost. Example: 2001:db8:3333:4444:cccc:dddd:eeee:ffff
+      <ul>
+      <li>IPv6 "free" refers to the addresses only. Data transfer and other resources are still billed.
+      </li></ul>
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="vpc-and-related-components-overview">VPC and Related Components Overview</h2>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="vpc-ov-t vpc-ov-d">
+        <title id="vpc-ov-t">How a VPC connects to the internet</title>
+        <desc id="vpc-ov-d">A VPC with one Availability Zone holding a public subnet and a private subnet. The Internet Gateway on the VPC edge connects to the internet. The public EC2 instance talks to the Internet Gateway in both directions. The private EC2 instance sends outbound traffic to a NAT Gateway in the public subnet, which forwards it to the Internet Gateway. Each subnet has a route table.</desc>
+        <style>
+          .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+          .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+          .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+          .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .vpc-gw { fill: var(--accent, #0f766e); }
+          .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+          .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+          .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+          .vpc-mk { fill: var(--text-muted, #546967); }
+          .vpc-mka { fill: var(--accent, #0f766e); }
+        </style>
+        <defs>
+          <marker id="vpc-ov-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+          <marker id="vpc-ov-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mka" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+
+        <!-- internet -->
+        <rect class="vpc-box" x="280" y="8" width="160" height="34" rx="17"/>
+        <text class="vpc-t" x="360" y="30" text-anchor="middle">Internet</text>
+        <path class="vpc-line" d="M360 42 V88" marker-start="url(#vpc-ov-a)" marker-end="url(#vpc-ov-a)"/>
+
+        <!-- VPC and zone -->
+        <rect class="vpc-vpc" x="20" y="108" width="680" height="424" rx="14"/>
+        <text class="vpc-l" x="38" y="134">VPC  10.0.0.0/16</text>
+        <rect class="vpc-az" x="40" y="148" width="640" height="368" rx="12"/>
+        <text class="vpc-s" x="56" y="170">Availability Zone A</text>
+
+        <!-- internet gateway on the VPC edge -->
+        <rect class="vpc-gw" x="290" y="88" width="140" height="40" rx="10"/>
+        <text class="vpc-gwt" x="360" y="113" text-anchor="middle">Internet Gateway</text>
+
+        <!-- public subnet -->
+        <rect class="vpc-pub" x="60" y="184" width="600" height="150" rx="12"/>
+        <text class="vpc-l" x="76" y="324">Public subnet  10.0.1.0/24</text>
+        <rect class="vpc-box" x="84" y="226" width="150" height="64" rx="8"/>
+        <text class="vpc-t" x="159" y="255" text-anchor="middle">EC2 instance</text>
+        <text class="vpc-s" x="159" y="275" text-anchor="middle">has a public IP</text>
+        <rect class="vpc-box" x="290" y="226" width="150" height="64" rx="8"/>
+        <text class="vpc-t" x="365" y="255" text-anchor="middle">NAT Gateway</text>
+        <text class="vpc-s" x="365" y="275" text-anchor="middle">has an Elastic IP</text>
+        <rect class="vpc-rt" x="470" y="218" width="172" height="96" rx="8"/>
+        <text class="vpc-s" x="484" y="238">Route table</text>
+        <text class="vpc-m" x="484" y="262">10.0.0.0/16 → local</text>
+        <text class="vpc-m" x="484" y="284">0.0.0.0/0 → IGW</text>
+
+        <!-- private subnet -->
+        <rect class="vpc-priv" x="60" y="368" width="600" height="132" rx="12"/>
+        <text class="vpc-l" x="76" y="490">Private subnet  10.0.2.0/24</text>
+        <rect class="vpc-box" x="84" y="408" width="150" height="64" rx="8"/>
+        <text class="vpc-t" x="159" y="437" text-anchor="middle">EC2 instance</text>
+        <text class="vpc-s" x="159" y="457" text-anchor="middle">private IP only</text>
+        <rect class="vpc-rt" x="470" y="400" width="172" height="84" rx="8"/>
+        <text class="vpc-s" x="484" y="420">Route table</text>
+        <text class="vpc-m" x="484" y="444">10.0.0.0/16 → local</text>
+        <text class="vpc-m" x="484" y="466">0.0.0.0/0 → NAT</text>
+
+        <!-- traffic -->
+        <path class="vpc-line" d="M322 128 L172 226" marker-start="url(#vpc-ov-a)" marker-end="url(#vpc-ov-a)"/>
+        <text class="vpc-s" x="204" y="200" text-anchor="end">in and out</text>
+        <path class="vpc-nat" d="M385 226 L392 130" marker-end="url(#vpc-ov-n)"/>
+        <path class="vpc-nat" d="M234 440 H365 V292" marker-end="url(#vpc-ov-n)"/>
+        <text class="vpc-l" x="250" y="432">outbound only</text>
+      </svg><figcaption>The public instance talks to the Internet Gateway in both directions. The private instance sends outbound traffic to the NAT Gateway, which forwards it through the Internet Gateway. Each subnet's route table sets those next hops.</figcaption></figure>
+      <h3 id="virtual-private-cloud-vpc">Virtual Private Cloud (VPC)</h3>
+      <ul>
+      <li>VPC is a private network to deploy your resources (regional resource).
+      </li></ul>
+      <h4 id="vpc-cidr-range">VPC CIDR Range</h4>
+      <ul>
+      <li>VPC CIDR Range is the range of IP addresses that are allowed within the VPC (e.g., 10.0.0.0/16).
+      </li>
+      <li>10.0.0.0/16 means 65,536 addresses. A smaller number after the slash means a bigger range, and VPC sizes run from /16 to /28.
+      </li></ul>
+      <h3 id="subnets">Subnets</h3>
+      <ul>
+      <li>Subnets allow you to partition your network inside your VPC (Availability Zone resource).
+      </li></ul>
+      <p>Subnets are of 2 types:</p>
+      <h4 id="public-subnet">Public subnet</h4>
+      <ul>
+      <li>Public subnet is a subnet that is accessible from the internet.
+      </li>
+      <li>A subnet is "public" because its route table has a route to the Internet Gateway. Without that route it's private.
+      </li></ul>
+      <h4 id="private-subnet">Private subnet</h4>
+      <ul>
+      <li>A private subnet is a subnet that is not accessible from the internet.
+      </li>
+      <li>Instances in a private subnet might still need to connect to the internet, for example to get updates installed. This is what NAT (Network Address Translation) is used for (see below).
+      </li></ul>
+      <h3 id="internet-gateways">Internet Gateways</h3>
+      <ul>
+      <li>Internet Gateway helps connect the resources in the public subnet with the internet.
+      </li></ul>
+      <h3 id="nat-network-address-translation-gateways-and-nat-instances">NAT (Network Address Translation) Gateways and NAT Instances</h3>
+      <ul>
+      <li>NAT Gateways and NAT Instances allow the instances in your private subnets to access the internet while remaining private.
+      </li>
+      <li>A NAT Gateway is an AWS-managed service whereas a NAT Instance is a self-managed service.
+      </li>
+      <li>A NAT Gateway sits in a public subnet and needs an Elastic IP.
+      </li></ul>
+      <h4 id="internet-access-from-private-subnets">Internet access from private subnets</h4>
+      <p>We create the following routes:</p>
+      <ol>
+      <li>From the private subnet to NAT Gateways and NAT Instances.</li>
+      <li>From NAT Gateways and NAT Instances to Internet Gateways.</li>
+      </ol>
+      <p>Once these 2 routes are set up, the instances in the private subnet can access the internet (outbound only). The internet cannot start a connection to them.</p>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Instances in a private subnet need outbound internet (for updates) but must not be reachable from the internet → <strong>NAT Gateway</strong> in a public subnet. AWS manages a NAT Gateway; you manage a NAT Instance yourself.</p></aside>
+      <h3 id="elastic-ip">Elastic IP</h3>
+      <ul>
+      <li>Elastic IP (EIP) is an AWS service that gives you a fixed public IPv4 address which you can attach to an EC2 instance.
+      </li>
+      <li>Without it, an EC2 instance gets a new public IP address every time you stop then start it.
+      </li>
+      <li>It stays yours until you release it, and you can remap it to another instance.
+      </li>
+      <li>It is charged $0.005 per hour, whether or not it's attached.
+      </li>
+      <li>By default, you can have 5 Elastic IPs per Region (you can ask AWS to increase this).
+      </li>
+      <li>A NAT Gateway needs an Elastic IP.
+      </li>
+      <li>Usually avoided: a better option is a random public IP with a DNS name, or a load balancer.
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>A fixed public IPv4 address that survives stop and start → <strong>Elastic IP</strong>. Every public IPv4 address is billed by the hour, attached or not.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="ways-in-and-out-of-a-vpc">Ways In and Out of a VPC</h2>
+      <ul>
+      <li><strong>Internet</strong>: Internet Gateway (in and out), NAT Gateway (outbound only).
+      </li>
+      <li><strong>AWS services</strong>: Gateway endpoint (S3, DynamoDB), Interface endpoint (most other services).
+      </li>
+      <li><strong>Other VPCs</strong>: VPC Peering (one to one), Transit Gateway (hub for many).
+      </li>
+      <li><strong>On-premises and remote users</strong>: Site-to-Site VPN, Direct Connect, Client VPN.
+      </li></ul>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

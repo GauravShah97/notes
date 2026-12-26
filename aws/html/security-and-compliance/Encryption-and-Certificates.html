@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encryption and Certificates | AWS Certified Cloud Practitioner (CLF-C02)</title>
+  <meta name="description" content="Encryption and Certificates, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../notes.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / Security and Compliance / Encryption and Certificates</div>
+        <div class="title-row"><h1>Encryption and Certificates</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card">
+      <h2 id="aws-key-management-service-kms">AWS Key Management Service (KMS)</h2>
+      <ul>
+      <li>KMS manages the encryption keys for us.
+      </li></ul>
+      <h3 id="encryption-opt-in">Encryption opt-in</h3>
+      <ul>
+      <li><strong>EBS volumes</strong>: encrypt volumes.
+      </li>
+      <li><strong>S3 buckets</strong>: server-side encryption of objects (SSE-S3 enabled by default, SSE-KMS opt in).
+      </li>
+      <li><strong>Redshift database, RDS database, EFS drives</strong>: encryption of data.
+      </li></ul>
+      <h3 id="encryption-automatically-enabled">Encryption automatically enabled</h3>
+      <ul>
+      <li>CloudTrail Logs, S3 Glacier, Storage Gateway.
+      </li></ul>
+      <h3 id="types-of-kms-keys">Types of KMS Keys</h3>
+      <h4 id="customer-managed-key">Customer Managed Key</h4>
+      <ul>
+      <li>Created, managed and used by the customer, can be enabled or disabled.
+      </li>
+      <li>Possibility of a rotation policy (a new key is generated every year, the old key is preserved).
+      </li>
+      <li>Possibility to bring your own key.
+      </li></ul>
+      <h4 id="aws-managed-key">AWS Managed Key</h4>
+      <ul>
+      <li>Created, managed and used on the customer's behalf by AWS.
+      </li>
+      <li>Used by AWS services (aws/s3, aws/ebs, aws/redshift).
+      </li></ul>
+      <h4 id="aws-owned-key">AWS Owned Key</h4>
+      <ul>
+      <li>A collection of CMKs (customer master keys) that an AWS service owns and manages to use in multiple accounts.
+      </li>
+      <li>AWS can use those to protect resources in your account (but you can't view the keys).
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-cloudhsm">AWS CloudHSM</h2>
+      <ul>
+      <li>AWS provisions dedicated hardware (HSM = Hardware Security Module) for encryption.
+      </li>
+      <li>You manage your own encryption keys entirely (not AWS).
+      </li>
+      <li>The HSM device is tamper resistant, FIPS 140-2 Level 3 compliant.
+      </li></ul>
+      <h3 id="cloudhsm-keys-custom-keystore">CloudHSM Keys (custom keystore)</h3>
+      <ul>
+      <li>Keys are generated from your own CloudHSM hardware device.
+      </li>
+      <li>Cryptographic operations are performed within the CloudHSM cluster.
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>AWS manages the encryption keys → <strong>KMS</strong>. Dedicated hardware where only you manage the keys → <strong>CloudHSM</strong>.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-certificate-manager-acm">AWS Certificate Manager (ACM)</h2>
+      <ul>
+      <li>ACM lets you easily provision, manage and deploy SSL/TLS certificates.
+      </li>
+      <li>Used to provide in-flight encryption for websites (HTTPS).
+      </li>
+      <li>Supports both public and private TLS certificates.
+      </li>
+      <li>Free of charge for public TLS certificates.
+      </li>
+      <li>Automatic TLS certificate renewal.
+      </li>
+      <li><strong>Integrations</strong> (load TLS certificates on):
+      <ul>
+      <li>Elastic Load Balancers.
+      </li>
+      <li>CloudFront Distributions.
+      </li>
+      <li>APIs on API Gateway.
+      </li></ul>
+      </li></ul>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" role="img" aria-labelledby="acm-t acm-d">
+        <title id="acm-t">TLS certificates from Certificate Manager on a load balancer</title>
+        <desc id="acm-d">A user connects over HTTPS to a load balancer. AWS Certificate Manager provisions and maintains the TLS certificate on the load balancer, which forwards plain HTTP to the EC2 instances of an Auto Scaling group.</desc>
+        <style>
+          .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+          .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+          .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+          .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .vpc-gw { fill: var(--accent, #0f766e); }
+          .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+          .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+          .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+          .vpc-mk { fill: var(--text-muted, #546967); }
+          .vpc-mka { fill: var(--accent, #0f766e); }
+          .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+          .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+          .vpc-badge { fill: var(--accent, #0f766e); }
+          .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+          .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+        </style>
+        <defs>
+          <marker id="acm-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+        <rect class="vpc-box" x="320" y="14" width="100" height="40" rx="8"/>
+        <text class="vpc-t" x="370" y="39" text-anchor="middle">User</text>
+        <path class="vpc-line" d="M370 56 V104" marker-end="url(#acm-a)"/>
+        <text class="vpc-bold" x="382" y="86">HTTPS</text>
+        <rect class="vpc-pub" x="10" y="110" width="150" height="60" rx="10"/>
+        <text class="vpc-t" x="85" y="146" text-anchor="middle">Certificate Manager</text>
+        <path class="vpc-line" d="M162 140 H296" marker-start="url(#acm-a)" marker-end="url(#acm-a)"/>
+        <text class="vpc-s" x="229" y="128" text-anchor="middle">provision and</text>
+        <text class="vpc-s" x="229" y="162" text-anchor="middle">maintain TLS certs</text>
+        <rect class="vpc-gw" x="300" y="110" width="140" height="60" rx="10"/>
+        <text class="vpc-gwt" x="370" y="146" text-anchor="middle">Load Balancer</text>
+        <path class="vpc-line" d="M370 172 V214" marker-end="url(#acm-a)"/>
+        <text class="vpc-bold" x="382" y="198">HTTP</text>
+        <rect class="vpc-az" x="160" y="218" width="420" height="96" rx="12"/>
+        <text class="vpc-l" x="370" y="238" text-anchor="middle">Auto Scaling group</text>
+        <rect class="vpc-pub" x="200" y="252" width="130" height="46" rx="8"/>
+        <text class="vpc-s" x="265" y="280" text-anchor="middle">EC2 instance</text>
+        <rect class="vpc-pub" x="410" y="252" width="130" height="46" rx="8"/>
+        <text class="vpc-s" x="475" y="280" text-anchor="middle">EC2 instance</text>
+      </svg><figcaption>Certificate Manager provisions TLS certificates on the load balancer: HTTPS from the user, HTTP to the instances</figcaption></figure>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Free public SSL/TLS certificates with automatic renewal, for load balancers, CloudFront or API Gateway → <strong>ACM</strong>.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-secrets-manager">AWS Secrets Manager</h2>
+      <ul>
+      <li>AWS Secrets Manager is meant for storing secrets.
+      </li>
+      <li>Capability to force rotation of secrets every X days.
+      </li>
+      <li>Automates generation of secrets on rotation (uses Lambda).
+      </li>
+      <li>Integration with Amazon RDS (MySQL, PostgreSQL, Aurora).
+      </li>
+      <li>Secrets are encrypted using KMS.
+      </li>
+      <li>Mostly meant for RDS integration.
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Store database credentials with automatic rotation, especially for RDS → <strong>Secrets Manager</strong>.</p></aside>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

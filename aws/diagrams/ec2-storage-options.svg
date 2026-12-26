@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 412" role="img" aria-labelledby="st-tt st-dd">
+  <title id="st-tt">Storage choices for an EC2 instance</title>
+  <desc id="st-dd">An EC2 instance runs on a physical host. The Instance Store is a hardware disk on that host: very fast but lost when the instance stops. Over the network the instance can use an EBS volume locked to one Availability Zone, an EFS shared file system for many Linux instances across AZs, or an FSx managed file system such as Windows File Server or Lustre.</desc>
+  <style>
+    .st-host { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.8; }
+    .st-box { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .st-tmp { fill: var(--surface, #f8fcfb); stroke: var(--danger, #b91c1c); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .st-net { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.6; }
+    .st-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .st-mk { fill: var(--text-muted, #546967); }
+    .st-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .st-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .st-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+  </style>
+  <defs>
+    <marker id="st-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="st-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <text class="st-h" x="160" y="32" text-anchor="middle">On the host</text>
+  <text class="st-h" x="570" y="32" text-anchor="middle">Over the network</text>
+
+  <rect class="st-host" x="20" y="48" width="280" height="348" rx="14"/>
+  <text class="st-s" x="36" y="70">Physical host</text>
+  <rect class="st-box" x="60" y="100" width="200" height="70" rx="10"/>
+  <text class="st-t" x="160" y="140" text-anchor="middle">EC2 instance</text>
+  <path class="st-line" d="M160 170 V250" marker-start="url(#st-a)" marker-end="url(#st-a)"/>
+  <rect class="st-tmp" x="60" y="250" width="200" height="110" rx="10"/>
+  <text class="st-t" x="160" y="290" text-anchor="middle">Instance Store</text>
+  <text class="st-s" x="160" y="310" text-anchor="middle">hardware disk, best I/O</text>
+  <text class="st-s" x="160" y="328" text-anchor="middle">lost when the instance stops</text>
+  <text class="st-s" x="160" y="346" text-anchor="middle">cache, scratch, temporary data</text>
+
+  <path class="st-line" d="M260 135 L400 98" marker-end="url(#st-a)"/>
+  <rect class="st-net" x="400" y="48" width="340" height="100" rx="10"/>
+  <text class="st-t" x="570" y="88" text-anchor="middle">EBS volume</text>
+  <text class="st-s" x="570" y="107" text-anchor="middle">network drive for one instance</text>
+  <text class="st-s" x="570" y="125" text-anchor="middle">locked to one AZ, keeps data after a stop</text>
+
+  <path class="st-line" d="M260 135 L400 214" marker-end="url(#st-a)"/>
+  <rect class="st-net" x="400" y="164" width="340" height="100" rx="10"/>
+  <text class="st-t" x="570" y="204" text-anchor="middle">EFS</text>
+  <text class="st-s" x="570" y="223" text-anchor="middle">shared file system, mounted by many</text>
+  <text class="st-s" x="570" y="241" text-anchor="middle">Linux instances, across AZs</text>
+
+  <path class="st-line" d="M260 135 L400 330" marker-end="url(#st-a)"/>
+  <rect class="st-net" x="400" y="280" width="340" height="100" rx="10"/>
+  <text class="st-t" x="570" y="320" text-anchor="middle">FSx</text>
+  <text class="st-s" x="570" y="339" text-anchor="middle">managed third-party file systems</text>
+  <text class="st-s" x="570" y="357" text-anchor="middle">Windows File Server or Lustre (HPC)</text>
+</svg>

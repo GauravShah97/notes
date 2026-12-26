@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scalability and Elasticity | AWS Certified Cloud Practitioner (CLF-C02)</title>
+  <meta name="description" content="Scalability and Elasticity, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../notes.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / ELB and ASG / Scalability and Elasticity</div>
+        <div class="title-row"><h1>Scalability and Elasticity</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card">
+      <h2 id="scalability">Scalability</h2>
+      <ul>
+      <li>Scalability is the ability to accommodate a larger load by making the hardware stronger (scale up) or by adding nodes (scale out).
+      </li>
+      <li>Scalability is linked to, but different from, High Availability.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="elasticity">Elasticity</h2>
+      <ul>
+      <li>Once a system is scalable, elasticity means that there will be some "auto-scaling" so that the system can scale based on the load. This is "cloud-friendly": pay-per-use, match demand, optimize costs.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="agility">Agility</h2>
+      <ul>
+      <li>Not related to scalability: it is a distractor.
+      </li>
+      <li>Agility implies new IT resources are only a click away, which means that you reduce the time to make those resources available to your developers from weeks to just minutes.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="types-of-scalability">Types of Scalability</h2>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th></th><th>Vertical Scalability (scale up)</th><th>Horizontal Scalability (scale out)</th></tr></thead>
+      <tbody>
+      <tr><td><strong>What it means</strong></td><td>Increasing the size of the instance.</td><td>Increasing the number of instances / systems for your application.</td></tr>
+      <tr><td><strong>Typical use</strong></td><td>Very common for non-distributed systems, such as a database.</td><td>Implies distributed systems. Very common for web applications / modern applications.</td></tr>
+      <tr><td><strong>Note</strong></td><td>There's usually a limit to how much you can vertically scale (hardware limit).</td><td>It's easy to horizontally scale thanks to cloud offerings such as Amazon EC2.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Bigger instance → <strong>vertical scaling</strong> (scale up), common for databases. More instances → <strong>horizontal scaling</strong> (scale out).</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="high-availability">High Availability</h2>
+      <ul>
+      <li>High availability usually goes hand in hand with horizontal scaling.
+      </li>
+      <li>High availability means running your application / system in at least 2 Availability Zones.
+      </li>
+      <li>The goal of high availability is to survive a data center loss (disaster).
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>"Survive the loss of a data center" → <strong>high availability</strong> (at least 2 AZs). "Add and remove capacity automatically with load" → <strong>elasticity</strong> (Auto Scaling Group).</p></aside>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

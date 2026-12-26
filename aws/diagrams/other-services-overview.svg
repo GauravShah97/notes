@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 316" role="img" aria-labelledby="os-tt os-dd">
+  <title id="os-tt">AWS services in the Other Services chapter by what you want to do</title>
+  <desc id="os-dd">To give users a desktop or an application: WorkSpaces for a full virtual desktop, AppStream 2.0 to stream one app to a browser. To connect things: IoT Core for IoT devices and Ground Station for satellite data. To build and test an app: Amplify for full-stack apps, AppSync for GraphQL with real-time sync, Device Farm to test on real devices. To message customers: Pinpoint, whose support ended on 30 October 2026.</desc>
+  <style>
+    .os-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .os-pick { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.6; }
+    .os-old { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.4; stroke-dasharray: 6 4; }
+    .os-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .os-mk { fill: var(--text-muted, #546967); }
+    .os-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .os-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .os-pn { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .os-cs { font: 11.5px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+  </style>
+  <defs>
+    <marker id="os-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="os-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <text class="os-h" x="20" y="32">What you want to do</text>
+  <text class="os-h" x="235" y="32">AWS service</text>
+
+  <rect class="os-box" x="20" y="44" width="190" height="56" rx="10"/>
+  <text class="os-t" x="115" y="70" text-anchor="middle">Give users a desktop</text>
+  <text class="os-cs" x="115" y="86" text-anchor="middle">or an application</text>
+  <path class="os-line" d="M210 72 H235" marker-end="url(#os-a)"/>
+  <rect class="os-pick" x="235" y="44" width="124" height="56" rx="10"/>
+  <text class="os-pn" x="297" y="70" text-anchor="middle">WorkSpaces</text>
+  <text class="os-cs" x="297" y="86" text-anchor="middle">full virtual desktop</text>
+  <rect class="os-pick" x="372" y="44" width="124" height="56" rx="10"/>
+  <text class="os-pn" x="434" y="70" text-anchor="middle">AppStream 2.0</text>
+  <text class="os-cs" x="434" y="86" text-anchor="middle">one app in browser</text>
+
+  <rect class="os-box" x="20" y="108" width="190" height="56" rx="10"/>
+  <text class="os-t" x="115" y="134" text-anchor="middle">Connect things</text>
+  <text class="os-cs" x="115" y="150" text-anchor="middle">devices and satellites</text>
+  <path class="os-line" d="M210 136 H235" marker-end="url(#os-a)"/>
+  <rect class="os-pick" x="235" y="108" width="124" height="56" rx="10"/>
+  <text class="os-pn" x="297" y="134" text-anchor="middle">IoT Core</text>
+  <text class="os-cs" x="297" y="150" text-anchor="middle">IoT devices to AWS</text>
+  <rect class="os-pick" x="372" y="108" width="124" height="56" rx="10"/>
+  <text class="os-pn" x="434" y="134" text-anchor="middle">Ground Station</text>
+  <text class="os-cs" x="434" y="150" text-anchor="middle">satellite data</text>
+
+  <rect class="os-box" x="20" y="172" width="190" height="56" rx="10"/>
+  <text class="os-t" x="115" y="198" text-anchor="middle">Build and test an app</text>
+  <text class="os-cs" x="115" y="214" text-anchor="middle">web and mobile</text>
+  <path class="os-line" d="M210 200 H235" marker-end="url(#os-a)"/>
+  <rect class="os-pick" x="235" y="172" width="124" height="56" rx="10"/>
+  <text class="os-pn" x="297" y="198" text-anchor="middle">Amplify</text>
+  <text class="os-cs" x="297" y="214" text-anchor="middle">full-stack apps</text>
+  <rect class="os-pick" x="372" y="172" width="124" height="56" rx="10"/>
+  <text class="os-pn" x="434" y="198" text-anchor="middle">AppSync</text>
+  <text class="os-cs" x="434" y="214" text-anchor="middle">GraphQL, real-time</text>
+  <rect class="os-pick" x="509" y="172" width="124" height="56" rx="10"/>
+  <text class="os-pn" x="571" y="198" text-anchor="middle">Device Farm</text>
+  <text class="os-cs" x="571" y="214" text-anchor="middle">test on real devices</text>
+
+  <rect class="os-box" x="20" y="236" width="190" height="56" rx="10"/>
+  <text class="os-t" x="115" y="262" text-anchor="middle">Message customers</text>
+  <text class="os-cs" x="115" y="278" text-anchor="middle">email, SMS, push</text>
+  <path class="os-line" d="M210 264 H235" marker-end="url(#os-a)"/>
+  <rect class="os-old" x="235" y="236" width="124" height="56" rx="10"/>
+  <text class="os-pn" x="297" y="262" text-anchor="middle">Pinpoint</text>
+  <text class="os-cs" x="297" y="278" text-anchor="middle">marketing messages</text>
+  <text class="os-cs" x="372" y="268">support ended 30 Oct 2026</text>
+</svg>

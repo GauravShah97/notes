@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 235" role="img" aria-labelledby="mh-t mh-d">
+  <title id="mh-t">AWS Migration Hub</title>
+  <desc id="mh-d">AWS Migration Hub is a central location to discover, assess, plan and track your migration and modernization. It helps you discover and group servers into apps, right-size workloads, orchestrate migrations across tools, and incrementally refactor applications.</desc>
+  <style>
+    .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+    .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+    .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+    .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+    .vpc-gw { fill: var(--accent, #0f766e); }
+    .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+    .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+    .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+    .vpc-mk { fill: var(--text-muted, #546967); }
+    .vpc-mka { fill: var(--accent, #0f766e); }
+    .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+    .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+    .vpc-badge { fill: var(--accent, #0f766e); }
+    .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+    .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+  </style>
+  <defs>
+    <marker id="mh-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="vpc-gw" x="180" y="10" width="400" height="70" rx="8"/>
+  <text class="vpc-gwt" x="380" y="38" text-anchor="middle">AWS Migration Hub</text>
+  <text class="vpc-bt" x="380" y="56" text-anchor="middle">central location to discover, assess, plan and track</text>
+  <text class="vpc-bt" x="380" y="72" text-anchor="middle">your migration &amp; modernization</text>
+  <rect class="vpc-pub" x="10" y="130" width="170" height="90" rx="8"/>
+  <text class="vpc-s" x="95" y="158" text-anchor="middle">Discover, analyze, and</text>
+  <text class="vpc-s" x="95" y="176" text-anchor="middle">group servers into</text>
+  <text class="vpc-s" x="95" y="194" text-anchor="middle">apps</text>
+  <path class="vpc-line" d="M380 82 L95 128" stroke-dasharray="5 4" marker-end="url(#mh-a)"/>
+  <rect class="vpc-pub" x="196" y="130" width="170" height="90" rx="8"/>
+  <text class="vpc-s" x="281" y="158" text-anchor="middle">Right size your</text>
+  <text class="vpc-s" x="281" y="176" text-anchor="middle">workloads and strategy</text>
+  <text class="vpc-s" x="281" y="194" text-anchor="middle">recommendations</text>
+  <path class="vpc-line" d="M380 82 L281 128" stroke-dasharray="5 4" marker-end="url(#mh-a)"/>
+  <rect class="vpc-pub" x="382" y="130" width="170" height="90" rx="8"/>
+  <text class="vpc-s" x="467" y="158" text-anchor="middle">Orchestrate migrations</text>
+  <text class="vpc-s" x="467" y="176" text-anchor="middle">across multiple tools</text>
+  <path class="vpc-line" d="M380 82 L467 128" stroke-dasharray="5 4" marker-end="url(#mh-a)"/>
+  <rect class="vpc-pub" x="568" y="130" width="170" height="90" rx="8"/>
+  <text class="vpc-s" x="653" y="158" text-anchor="middle">Incrementally refactor</text>
+  <text class="vpc-s" x="653" y="176" text-anchor="middle">application in AWS</text>
+  <path class="vpc-line" d="M380 82 L653 128" stroke-dasharray="5 4" marker-end="url(#mh-a)"/>
+</svg>

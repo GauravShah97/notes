@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing and Costing | AWS Certified Cloud Practitioner (CLF-C02)</title>
+  <meta name="description" content="Billing and Costing, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../notes.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / Account, Billing and Support / Billing and Costing</div>
+        <div class="title-row"><h1>Billing and Costing</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card">
+      <h2 id="consolidated-billing">Consolidated Billing</h2>
+      <ul>
+      <li>When enabled, it provides you with:
+      <ul>
+      <li><strong>Combined Usage</strong>: combine the usage across all AWS accounts in the AWS Organization to share the volume pricing, Reserved Instances and Savings Plans discounts.
+      </li>
+      <li><strong>One Bill</strong>: get one bill for all AWS accounts in the AWS Organization.
+      </li></ul>
+      </li>
+      <li>The management account can turn off Reserved Instances discount sharing for any account in the AWS Organization, including itself.
+      </li></ul>
+      <h3 id="tags">Tags</h3>
+      <ul>
+      <li>Tags are used for organizing resources, for example EC2 instances, images, load balancers, security groups, RDS, VPC resources, Route 53 and IAM users.
+      </li>
+      <li>Resources created by CloudFormation are all tagged the same way.
+      </li>
+      <li>Tags provide free naming. Common tags are: Name, Environment, Team, etc.
+      </li>
+      <li><strong>AWS generated tags</strong>: automatically applied to the resources you create. They start with the prefix <code>aws:</code> (e.g., <code>aws:createdBy</code>).
+      </li>
+      <li><strong>User-defined tags</strong>: defined by the user. They start with the prefix <code>user:</code> (e.g., <code>user:product</code>).
+      </li></ul>
+      <h3 id="resource-groups">Resource Groups</h3>
+      <ul>
+      <li>Tags can be used to create Resource Groups:
+      <ul>
+      <li>Create, maintain, and view a collection of resources that share common tags.
+      </li>
+      <li>Manage these tags using the Tag Editor.
+      </li></ul>
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="billing-and-costing-tools">Billing and Costing Tools</h2>
+      <h3 id="estimating-costs-in-the-cloud">Estimating costs in the cloud</h3>
+      <h4 id="pricing-calculator">Pricing Calculator</h4>
+      <ul>
+      <li>Estimate the cost for your solution architecture.
+      </li>
+      <li>Available at <a href="https://calculator.aws/" target="_blank" rel="noopener">calculator.aws</a>.
+      </li></ul>
+      <h3 id="tracking-costs-in-the-cloud">Tracking costs in the cloud</h3>
+      <h4 id="1-billing-dashboard">1. Billing Dashboard</h4>
+      <ul>
+      <li>A high-level overview of your AWS costs, in the Billing and Cost Management console.
+      </li>
+      <li>It shows your spend so far this month, a forecast and your top services, and it is where you view your bills and pay invoices.
+      </li></ul>
+      <h4 id="2-cost-allocation-tags">2. Cost Allocation Tags</h4>
+      <ul>
+      <li>Use cost allocation tags to track your AWS costs on a detailed level.
+      </li>
+      <li>Tags have to be activated before they appear in your cost reports.
+      </li></ul>
+      <h4 id="3-cost-and-usage-reports">3. Cost and Usage Reports</h4>
+      <ul>
+      <li>The AWS Cost &amp; Usage Report contains the most comprehensive set of AWS cost and usage data available, including additional metadata about AWS services, pricing, and reservations (e.g., Amazon EC2 Reserved Instances (RIs)).
+      </li>
+      <li>It lists AWS usage for each service category used by an account and its IAM users in hourly or daily line items, as well as any tags that you have activated for cost allocation purposes.
+      </li>
+      <li>It can be integrated with Athena, Redshift or QuickSight.
+      </li></ul>
+      <h4 id="4-cost-explorer">4. Cost Explorer</h4>
+      <ul>
+      <li>Cost Explorer helps you visualize, understand, and manage your AWS costs and usage over time.
+      </li>
+      <li>Create custom reports that analyze cost and usage data.
+      </li>
+      <li>Analyze your data at a high level (total costs and usage across all accounts), or at monthly, hourly or resource-level granularity.
+      </li>
+      <li>Choose an optimal Savings Plan (to lower prices on your bill).
+      </li>
+      <li><strong>Forecast usage</strong>: predicts your future usage and costs based on your previous usage, up to 12 months ahead.
+      </li></ul>
+      <h3 id="monitoring-against-cost-plans">Monitoring against cost plans</h3>
+      <h4 id="1-billing-alarms-in-cloudwatch">1. Billing Alarms in CloudWatch</h4>
+      <ul>
+      <li>The billing data metric is stored in CloudWatch us-east-1.
+      </li>
+      <li>Billing data is for overall worldwide AWS costs.
+      </li>
+      <li>It is for actual cost, not for projected costs.
+      </li>
+      <li>Intended as a simple alarm (not as powerful as AWS Budgets).
+      </li></ul>
+      <h4 id="2-budgets">2. Budgets</h4>
+      <ul>
+      <li>Create a budget and send alarms when costs exceed the budget.
+      </li>
+      <li>4 types of budgets: Usage, Cost, Reservation, Savings Plans.
+      </li>
+      <li>For Reserved Instances (RI), you can track utilization. It supports EC2, ElastiCache, RDS, Redshift.
+      </li>
+      <li>Up to 5 SNS notifications per budget.
+      </li>
+      <li><strong>Can filter by</strong>: Service, Linked Account, Tag, Purchase Option, Instance Type, Region, Availability Zone, API Operation, etc.
+      </li>
+      <li>Same options as AWS Cost Explorer!
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Estimate costs before you build → <strong>Pricing Calculator</strong>. Analyse and forecast past costs → <strong>Cost Explorer</strong>. The most detailed cost data → <strong>Cost and Usage Report</strong>. Get alerted when cost or usage passes a limit → <strong>Budgets</strong>.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-cost-anomaly-detection">AWS Cost Anomaly Detection</h2>
+      <ul>
+      <li>Continuously monitors your cost and usage using ML (Machine Learning) to detect unusual spending.
+      </li>
+      <li>It learns your unique, historical spend patterns to detect one-time cost spikes and/or continuous cost increases (you don't need to define thresholds).
+      </li>
+      <li>Monitors AWS services, member accounts, cost allocation tags, or cost categories.
+      </li>
+      <li>Sends you an anomaly detection report with root-cause analysis.
+      </li>
+      <li>Get notified with individual alerts or daily/weekly summaries (using SNS).
+      </li>
+      <li><strong>Cost</strong>: the service is free to use. Unlike AWS Shield Standard, it is not switched on for you automatically: you create a cost monitor and set up the alerts.
+      </li></ul>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 170" role="img" aria-labelledby="ca-t ca-d">
+        <title id="ca-t">AWS Cost Anomaly Detection</title>
+        <desc id="ca-d">Create a cost monitor, get alerted when unusual spend is detected, then analyze the root cause behind the anomaly and its impact on your costs.</desc>
+        <style>
+          .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+          .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+          .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+          .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .vpc-gw { fill: var(--accent, #0f766e); }
+          .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+          .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+          .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+          .vpc-mk { fill: var(--text-muted, #546967); }
+          .vpc-mka { fill: var(--accent, #0f766e); }
+          .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+          .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+          .vpc-badge { fill: var(--accent, #0f766e); }
+          .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+          .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+        </style>
+        <defs>
+          <marker id="ca-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+        <rect class="vpc-gw" x="10" y="30" width="200" height="110" rx="8"/>
+        <text class="vpc-gwt" x="110.0" y="52" text-anchor="middle">Cost Anomaly Detection</text>
+        <text class="vpc-bt" x="110.0" y="72" text-anchor="middle">Reduce cost surprises</text>
+        <text class="vpc-bt" x="110.0" y="88" text-anchor="middle">with Machine Learning</text>
+        <rect class="vpc-box" x="250" y="30" width="200" height="110" rx="8"/>
+        <text class="vpc-t" x="350.0" y="52" text-anchor="middle">Create Cost Monitor</text>
+        <text class="vpc-s" x="350.0" y="72" text-anchor="middle">Identify unusual spend at</text>
+        <text class="vpc-s" x="350.0" y="88" text-anchor="middle">the granularity you specify</text>
+        <rect class="vpc-box" x="490" y="30" width="200" height="110" rx="8"/>
+        <text class="vpc-t" x="590.0" y="52" text-anchor="middle">Get Alerted</text>
+        <text class="vpc-s" x="590.0" y="72" text-anchor="middle">Receive alerts when</text>
+        <text class="vpc-s" x="590.0" y="88" text-anchor="middle">unusual spend is detected</text>
+        <rect class="vpc-box" x="730" y="30" width="200" height="110" rx="8"/>
+        <text class="vpc-t" x="830.0" y="52" text-anchor="middle">Analyze Root Cause</text>
+        <text class="vpc-s" x="830.0" y="72" text-anchor="middle">Analyze the root cause</text>
+        <text class="vpc-s" x="830.0" y="88" text-anchor="middle">and the impact on costs</text>
+        <path class="vpc-line" d="M210 85 H248" marker-end="url(#ca-a)"/>
+        <path class="vpc-line" d="M450 85 H488" marker-end="url(#ca-a)"/>
+        <path class="vpc-line" d="M690 85 H728" marker-end="url(#ca-a)"/>
+      </svg><figcaption>AWS Cost Anomaly Detection: create a cost monitor, get alerted when unusual spend is detected, and analyze the root cause</figcaption></figure>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Unusual spending spotted by machine learning, with no thresholds to set → <strong>Cost Anomaly Detection</strong>.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-service-quotas">AWS Service Quotas</h2>
+      <ul>
+      <li>Notifies you when you're close to a service quota value threshold.
+      </li>
+      <li>Create CloudWatch Alarms on the Service Quotas console.
+      </li>
+      <li>Request a quota increase from AWS Service Quotas, or shut down resources before the limit is reached.
+      </li>
+      <li><strong>Example</strong>: Lambda concurrent executions.
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Get alerted before you hit a service limit → <strong>Service Quotas</strong>.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-trusted-advisor">AWS Trusted Advisor</h2>
+      <ul>
+      <li>No need to install anything: it is a high-level AWS account assessment.
+      </li>
+      <li>It analyzes your AWS accounts and provides recommendations in 6 categories: cost optimization, performance, security, fault tolerance, service limits, and operational excellence.
+      </li>
+      <li><strong>Business &amp; Enterprise Support plans</strong>: full set of checks, and programmatic access using the AWS Support API.
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Account-wide recommendations on cost, performance, security, fault tolerance and service limits → <strong>Trusted Advisor</strong>. The full set of checks needs <strong>Business Support+</strong> or higher.</p></aside>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

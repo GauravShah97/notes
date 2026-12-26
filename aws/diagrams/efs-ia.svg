@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 312" role="img" aria-labelledby="ia-t ia-d">
+  <title id="ia-t">EFS Infrequent Access lifecycle</title>
+  <desc id="ia-d">Files in EFS Standard that have not been accessed for 60 days are moved to EFS IA by a lifecycle policy.</desc>
+  <style>
+    .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+    .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+    .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+    .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+    .vpc-gw { fill: var(--accent, #0f766e); }
+    .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+    .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+    .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+    .vpc-mk { fill: var(--text-muted, #546967); }
+    .vpc-mka { fill: var(--accent, #0f766e); }
+    .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+    .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+    .vpc-badge { fill: var(--accent, #0f766e); }
+    .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+    .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+  
+    .st-bad { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .st-hl { fill: var(--accent, #0f766e); fill-opacity: .22; stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+</style>
+  <defs>
+    <marker id="ia-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="vpc-vpc" x="20" y="10" width="520" height="292" rx="14"/>
+  <text class="vpc-l" x="280" y="294" text-anchor="middle">Amazon EFS file system</text>
+  <rect class="vpc-box" x="40" y="36" width="480" height="104" rx="8"/>
+  <text class="vpc-l" x="60" y="60" text-anchor="start">EFS Standard</text>
+  <rect class="vpc-pub" x="60" y="78" width="70" height="36" rx="8"/>
+  <text class="vpc-t" x="95.0" y="101.0" text-anchor="middle">file</text>
+  <rect class="vpc-pub" x="150" y="78" width="70" height="36" rx="8"/>
+  <text class="vpc-t" x="185.0" y="101.0" text-anchor="middle">file</text>
+  <rect class="vpc-pub" x="240" y="78" width="70" height="36" rx="8"/>
+  <text class="vpc-t" x="275.0" y="101.0" text-anchor="middle">file</text>
+  <rect class="st-hl" x="335" y="74" width="170" height="44" rx="8"/>
+  <text class="vpc-t" x="420" y="93" text-anchor="middle">file with</text>
+  <text class="vpc-s" x="420" y="110" text-anchor="middle">no access for 60 days</text>
+  <path class="vpc-line" d="M380 120 V196" marker-end="url(#ia-a)"/>
+  <text class="vpc-l" x="392" y="170" text-anchor="start">move</text>
+  <text class="vpc-s" x="392" y="185" text-anchor="start">(Lifecycle Policy)</text>
+  <rect class="vpc-box" x="40" y="190" width="480" height="74" rx="8"/>
+  <text class="vpc-l" x="60" y="214" text-anchor="start">EFS IA</text>
+  <rect class="st-hl" x="335" y="206" width="170" height="44" rx="8"/>
+  <text class="vpc-t" x="420" y="233" text-anchor="middle">moved file</text>
+</svg>

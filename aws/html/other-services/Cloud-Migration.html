@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Migration | AWS Certified Cloud Practitioner (CLF-C02)</title>
+  <meta name="description" content="Cloud Migration, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../notes.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / Other Services / Cloud Migration</div>
+        <div class="title-row"><h1>Cloud Migration</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card">
+      <h2 id="cloud-migration-strategies-the-7rs">Cloud Migration Strategies: The 7Rs</h2>
+      <h3 id="retire">Retire</h3>
+      <ul>
+      <li>Turn off things you don't need (maybe as a result of re-architecting).
+      </li>
+      <li>Helps with reducing the surface area for attacks (more security).
+      </li>
+      <li>Save cost, maybe up to ~10% to ~20%.
+      </li>
+      <li>Focus your attention on resources that must be maintained.
+      </li></ul>
+      <h3 id="retain">Retain</h3>
+      <ul>
+      <li>Do nothing for now (it's still a decision to make in a cloud migration).
+      </li>
+      <li>Security, data compliance, performance, unresolved dependencies
+      </li>
+      <li>No business value to migrate, mainframe or mid-range and non-x86 Unix apps.
+      </li></ul>
+      <h3 id="relocate">Relocate</h3>
+      <ul>
+      <li>Move apps from on-premises to its cloud version.
+      </li>
+      <li>Move EC2 instances to a different VPC, AWS account or AWS Region.
+      </li>
+      <li><strong>Example</strong>: transfer servers from VMware Software-Defined Data Center (SDDC) to VMware Cloud on AWS.
+      </li></ul>
+      <h3 id="rehost-lift-and-shift">Rehost ("lift and shift")</h3>
+      <ul>
+      <li>Simple migrations by re-hosting on AWS (applications, databases, data, ...).
+      </li>
+      <li>Migrate machines (physical, virtual, another cloud) to the AWS Cloud.
+      </li>
+      <li>No cloud optimizations are done, the application is migrated as is.
+      </li>
+      <li>Could save as much as ~30% on cost.
+      </li>
+      <li><strong>Example</strong>: migrate using AWS Application Migration Service.
+      </li></ul>
+      <h3 id="replatform-lift-and-reshape">Replatform ("lift and reshape")</h3>
+      <ul>
+      <li><strong>Example</strong>: migrate your database to RDS.
+      </li>
+      <li><strong>Example</strong>: migrate your application to Elastic Beanstalk.
+      </li>
+      <li>Not changing the core architecture, but leveraging some cloud optimizations.
+      </li>
+      <li>Save time and money by moving to a fully managed service or Serverless.
+      </li></ul>
+      <h3 id="repurchase-drop-and-shop">Repurchase ("drop and shop")</h3>
+      <ul>
+      <li>Moving to a different product while moving to the cloud.
+      </li>
+      <li>Often you move to a SaaS platform.
+      </li>
+      <li>Expensive in the short term, but quick to deploy.
+      </li>
+      <li><strong>Example</strong>: CRM to Salesforce.com, HR to Workday, CMS to Drupal.
+      </li></ul>
+      <h3 id="refactor--re-architect">Refactor / Re-architect</h3>
+      <ul>
+      <li>Reimagining how the application is architected using cloud-native features.
+      </li>
+      <li>Driven by the need of the business to add features and improve scalability, performance, security, and agility.
+      </li>
+      <li>Move from a monolithic application to microservices.
+      </li>
+      <li><strong>Example</strong>: move an application to Serverless architectures, use AWS S3.
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Move as is → <strong>Rehost</strong>. Move with small cloud optimisations, such as a database to RDS → <strong>Replatform</strong>. Switch to a SaaS product → <strong>Repurchase</strong>. Redesign as cloud-native → <strong>Refactor</strong>. Move VMware to VMware Cloud on AWS → <strong>Relocate</strong>. Keep for now → <strong>Retain</strong>. Switch it off → <strong>Retire</strong>.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-application-migration-service-mgn">AWS Application Migration Service (MGN)</h2>
+      <ul>
+      <li>A lift-and-shift (rehost) solution that simplifies migrating applications to AWS.
+      </li>
+      <li>Converts your physical, virtual, and cloud-based servers to run natively on AWS.
+      </li>
+      <li>Supports a wide range of platforms, operating systems, and databases.
+      </li>
+      <li>Minimal downtime, reduced costs.
+      </li></ul>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 245" role="img" aria-labelledby="mg-t mg-d">
+        <title id="mg-t">AWS Application Migration Service</title>
+        <desc id="mg-d">An AWS Replication Agent on the corporate data center or another cloud continuously replicates OS, apps and database disks to low-cost staging EC2 instances and EBS volumes. At cutover the target production instances take over.</desc>
+        <style>
+          .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+          .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+          .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+          .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .vpc-gw { fill: var(--accent, #0f766e); }
+          .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+          .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+          .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+          .vpc-mk { fill: var(--text-muted, #546967); }
+          .vpc-mka { fill: var(--accent, #0f766e); }
+          .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+          .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+          .vpc-badge { fill: var(--accent, #0f766e); }
+          .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+          .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+        </style>
+        <defs>
+          <marker id="mg-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+        <rect class="vpc-vpc" x="10" y="30" width="300" height="200" rx="12"/>
+        <text class="vpc-l" x="30" y="52" text-anchor="start">Corporate data center / any cloud</text>
+        <rect class="vpc-box" x="30" y="70" width="60" height="28" rx="8"/>
+        <text class="vpc-s" x="60" y="89" text-anchor="middle">OS</text>
+        <rect class="vpc-box" x="30" y="106" width="60" height="28" rx="8"/>
+        <text class="vpc-s" x="60" y="125" text-anchor="middle">Apps</text>
+        <rect class="vpc-box" x="30" y="142" width="60" height="28" rx="8"/>
+        <text class="vpc-s" x="60" y="161" text-anchor="middle">DB</text>
+        <text class="vpc-s" x="60" y="196" text-anchor="middle">Disks</text>
+        <rect class="vpc-box" x="160" y="100" width="130" height="60" rx="8"/>
+        <text class="vpc-t" x="225.0" y="122" text-anchor="middle">AWS Replication</text>
+        <text class="vpc-s" x="225.0" y="142" text-anchor="middle">Agent</text>
+        <path class="vpc-line" d="M92 120 H158" marker-end="url(#mg-a)"/>
+        <rect class="vpc-vpc" x="390" y="30" width="500" height="200" rx="12"/>
+        <text class="vpc-l" x="410" y="52" text-anchor="start">AWS Cloud: Application Migration Service</text>
+        <rect class="vpc-pub" x="410" y="80" width="210" height="120" rx="8"/>
+        <text class="vpc-t" x="515.0" y="102" text-anchor="middle">Staging</text>
+        <text class="vpc-s" x="515.0" y="122" text-anchor="middle">Low-cost EC2 instances</text>
+        <text class="vpc-s" x="515.0" y="138" text-anchor="middle">&amp; EBS volumes</text>
+        <rect class="vpc-pub" x="680" y="80" width="190" height="120" rx="8"/>
+        <text class="vpc-t" x="775.0" y="102" text-anchor="middle">Production</text>
+        <text class="vpc-s" x="775.0" y="122" text-anchor="middle">Target EC2 instances</text>
+        <text class="vpc-s" x="775.0" y="138" text-anchor="middle">&amp; EBS volumes</text>
+        <path class="vpc-line" d="M292 130 H408" marker-end="url(#mg-a)"/>
+        <text class="vpc-l" x="350" y="112" text-anchor="middle">continuous</text>
+        <text class="vpc-l" x="350" y="126" text-anchor="middle">replication</text>
+        <path class="vpc-line" d="M622 140 H678" marker-end="url(#mg-a)"/>
+        <text class="vpc-l" x="650" y="128" text-anchor="middle">cutover</text>
+      </svg><figcaption>AWS Application Migration Service: continuous replication from a data center to low-cost staging instances, then cutover to production instances</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-migration-evaluator">AWS Migration Evaluator</h2>
+      <ul>
+      <li>Helps you build a data-driven business case for migration to AWS.
+      </li>
+      <li>Provides a clear baseline of what your organization is running today.
+      </li>
+      <li>Install the Agentless Collector to conduct broad-based discovery.
+      </li>
+      <li>Take a snapshot of the on-premises footprint, server dependencies, ...
+      </li>
+      <li>Analyze the current state, define the target state, then develop a migration plan.
+      </li></ul>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 954 245" role="img" aria-labelledby="me-t me-d">
+        <title id="me-t">AWS Migration Evaluator</title>
+        <desc id="me-d">Install the Agentless Collector, gather data from hypervisors and servers or import data from third-party tools, and Migration Evaluator produces Quick Insights and a business case for migration to AWS.</desc>
+        <style>
+          .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+          .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+          .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+          .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .vpc-gw { fill: var(--accent, #0f766e); }
+          .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+          .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+          .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+          .vpc-mk { fill: var(--text-muted, #546967); }
+          .vpc-mka { fill: var(--accent, #0f766e); }
+          .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+          .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+          .vpc-badge { fill: var(--accent, #0f766e); }
+          .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+          .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+        </style>
+        <defs>
+          <marker id="me-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+        <rect class="vpc-box" x="10" y="60" width="160" height="100" rx="8"/>
+        <text class="vpc-t" x="90.0" y="82" text-anchor="middle">Install Collector</text>
+        <text class="vpc-s" x="90.0" y="102" text-anchor="middle">Download the</text>
+        <text class="vpc-s" x="90.0" y="118" text-anchor="middle">Agentless Collector</text>
+        <rect class="vpc-box" x="206" y="10" width="160" height="96" rx="8"/>
+        <text class="vpc-t" x="286.0" y="32" text-anchor="middle">Gather Data</text>
+        <text class="vpc-s" x="286.0" y="52" text-anchor="middle">Connect to hypervisors</text>
+        <text class="vpc-s" x="286.0" y="68" text-anchor="middle">and servers for</text>
+        <text class="vpc-s" x="286.0" y="84" text-anchor="middle">inventory data</text>
+        <rect class="vpc-box" x="206" y="134" width="160" height="100" rx="8"/>
+        <text class="vpc-t" x="286.0" y="156" text-anchor="middle">Import Data</text>
+        <text class="vpc-s" x="286.0" y="176" text-anchor="middle">Upload existing data</text>
+        <text class="vpc-s" x="286.0" y="192" text-anchor="middle">from third-party tools</text>
+        <text class="vpc-s" x="286.0" y="208" text-anchor="middle">or Application</text>
+        <text class="vpc-s" x="286.0" y="224" text-anchor="middle">Discovery Service</text>
+        <rect class="vpc-gw" x="402" y="78" width="150" height="70" rx="8"/>
+        <text class="vpc-gwt" x="477.0" y="100" text-anchor="middle">AWS Migration</text>
+        <text class="vpc-bt" x="477.0" y="120" text-anchor="middle">Evaluator</text>
+        <rect class="vpc-box" x="588" y="58" width="160" height="100" rx="8"/>
+        <text class="vpc-t" x="668.0" y="80" text-anchor="middle">Quick Insights</text>
+        <text class="vpc-s" x="668.0" y="100" text-anchor="middle">Review the report</text>
+        <text class="vpc-s" x="668.0" y="116" text-anchor="middle">for customized</text>
+        <text class="vpc-s" x="668.0" y="132" text-anchor="middle">cost insights</text>
+        <rect class="vpc-box" x="784" y="58" width="160" height="100" rx="8"/>
+        <text class="vpc-t" x="864.0" y="80" text-anchor="middle">Business Case</text>
+        <text class="vpc-s" x="864.0" y="100" text-anchor="middle">Expert guidance to</text>
+        <text class="vpc-s" x="864.0" y="116" text-anchor="middle">build a business case</text>
+        <text class="vpc-s" x="864.0" y="132" text-anchor="middle">for migration to AWS</text>
+        <path class="vpc-line" d="M170 110 H204" marker-end="url(#me-a)"/>
+        <path class="vpc-line" d="M366 58 H384 V113 H400" marker-end="url(#me-a)"/>
+        <path class="vpc-line" d="M366 184 H384 V113" marker-end="url(#me-a)"/>
+        <path class="vpc-line" d="M552 113 H586" marker-end="url(#me-a)"/>
+        <path class="vpc-line" d="M748 108 H782" marker-end="url(#me-a)"/>
+      </svg><figcaption>AWS Migration Evaluator: install the collector, gather or import data, review Quick Insights, and get a business case</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-migration-hub">AWS Migration Hub</h2>
+      <ul>
+      <li>A central location to collect servers and applications inventory data for the assessment, planning, and tracking of migrations to AWS.
+      </li>
+      <li>Helps accelerate your migration to AWS, automate lift-and-shift.
+      </li>
+      <li><strong>AWS Migration Hub Orchestrator</strong>: provides pre-built templates to save time and effort migrating enterprise apps (e.g., SAP, Microsoft SQL Server, ...).
+      </li>
+      <li>Supports migration status updates from Application Migration Service (MGN) and Database Migration Service (DMS).
+      </li></ul>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 235" role="img" aria-labelledby="mh-t mh-d">
+        <title id="mh-t">AWS Migration Hub</title>
+        <desc id="mh-d">AWS Migration Hub is a central location to discover, assess, plan and track your migration and modernization. It helps you discover and group servers into apps, right-size workloads, orchestrate migrations across tools, and incrementally refactor applications.</desc>
+        <style>
+          .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+          .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+          .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+          .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .vpc-gw { fill: var(--accent, #0f766e); }
+          .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+          .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+          .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+          .vpc-mk { fill: var(--text-muted, #546967); }
+          .vpc-mka { fill: var(--accent, #0f766e); }
+          .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+          .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+          .vpc-badge { fill: var(--accent, #0f766e); }
+          .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+          .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+        </style>
+        <defs>
+          <marker id="mh-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+        <rect class="vpc-gw" x="180" y="10" width="400" height="70" rx="8"/>
+        <text class="vpc-gwt" x="380" y="38" text-anchor="middle">AWS Migration Hub</text>
+        <text class="vpc-bt" x="380" y="56" text-anchor="middle">central location to discover, assess, plan and track</text>
+        <text class="vpc-bt" x="380" y="72" text-anchor="middle">your migration &amp; modernization</text>
+        <rect class="vpc-pub" x="10" y="130" width="170" height="90" rx="8"/>
+        <text class="vpc-s" x="95" y="158" text-anchor="middle">Discover, analyze, and</text>
+        <text class="vpc-s" x="95" y="176" text-anchor="middle">group servers into</text>
+        <text class="vpc-s" x="95" y="194" text-anchor="middle">apps</text>
+        <path class="vpc-line" d="M380 82 L95 128" stroke-dasharray="5 4" marker-end="url(#mh-a)"/>
+        <rect class="vpc-pub" x="196" y="130" width="170" height="90" rx="8"/>
+        <text class="vpc-s" x="281" y="158" text-anchor="middle">Right size your</text>
+        <text class="vpc-s" x="281" y="176" text-anchor="middle">workloads and strategy</text>
+        <text class="vpc-s" x="281" y="194" text-anchor="middle">recommendations</text>
+        <path class="vpc-line" d="M380 82 L281 128" stroke-dasharray="5 4" marker-end="url(#mh-a)"/>
+        <rect class="vpc-pub" x="382" y="130" width="170" height="90" rx="8"/>
+        <text class="vpc-s" x="467" y="158" text-anchor="middle">Orchestrate migrations</text>
+        <text class="vpc-s" x="467" y="176" text-anchor="middle">across multiple tools</text>
+        <path class="vpc-line" d="M380 82 L467 128" stroke-dasharray="5 4" marker-end="url(#mh-a)"/>
+        <rect class="vpc-pub" x="568" y="130" width="170" height="90" rx="8"/>
+        <text class="vpc-s" x="653" y="158" text-anchor="middle">Incrementally refactor</text>
+        <text class="vpc-s" x="653" y="176" text-anchor="middle">application in AWS</text>
+        <path class="vpc-line" d="M380 82 L653 128" stroke-dasharray="5 4" marker-end="url(#mh-a)"/>
+      </svg><figcaption>AWS Migration Hub: discover and group servers, right-size workloads, orchestrate migrations and incrementally refactor applications</figcaption></figure>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Lift-and-shift servers → <strong>MGN</strong>. Build the business case for migrating → <strong>Migration Evaluator</strong>. Track all migrations in one place → <strong>Migration Hub</strong>.</p></aside>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

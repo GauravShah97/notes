@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-labelledby="vc-t vc-d">
+  <title id="vc-t">Ways in and out of a VPC</title>
+  <desc id="vc-d">A VPC with a public and a private subnet connects to four places. To the internet through an Internet Gateway or a NAT Gateway. To AWS services through gateway or interface endpoints. To other VPCs through VPC Peering or a Transit Gateway. To on-premises networks and remote users through Site-to-Site VPN, Direct Connect or Client VPN.</desc>
+  <style>
+    .vc-vpc { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.8; }
+    .vc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+    .vc-dest { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.6; }
+    .vc-pill { fill: var(--surface, #f8fcfb); stroke: var(--accent, #0f766e); stroke-width: 1.4; }
+    .vc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .vc-mk { fill: var(--text-muted, #546967); }
+    .vc-l { font: 700 15px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .vc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .vc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+    .vc-pn { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .vc-ps { font: 11px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+  </style>
+  <defs>
+    <marker id="vc-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <!-- VPC -->
+  <rect class="vc-vpc" x="20" y="24" width="170" height="392" rx="14"/>
+  <text class="vc-l" x="105" y="52" text-anchor="middle">VPC</text>
+  <text class="vc-s" x="105" y="70" text-anchor="middle">10.0.0.0/16</text>
+  <rect class="vc-box" x="38" y="130" width="134" height="64" rx="8"/>
+  <text class="vc-t" x="105" y="158" text-anchor="middle">Public subnet</text>
+  <text class="vc-s" x="105" y="176" text-anchor="middle">route to the IGW</text>
+  <rect class="vc-box" x="38" y="234" width="134" height="64" rx="8"/>
+  <text class="vc-t" x="105" y="262" text-anchor="middle">Private subnet</text>
+  <text class="vc-s" x="105" y="280" text-anchor="middle">no direct route in</text>
+
+  <!-- Internet -->
+  <path class="vc-line" d="M190 64 H580" marker-start="url(#vc-a)" marker-end="url(#vc-a)"/>
+  <rect class="vc-dest" x="580" y="24" width="160" height="80" rx="10"/>
+  <text class="vc-t" x="660" y="61" text-anchor="middle">Internet</text>
+  <text class="vc-s" x="660" y="80" text-anchor="middle">traffic from anywhere</text>
+  <rect class="vc-pill" x="256.0" y="42" width="124" height="44" rx="8"/>
+  <text class="vc-pn" x="318.0" y="61" text-anchor="middle">Internet Gateway</text>
+  <text class="vc-ps" x="318.0" y="77" text-anchor="middle">in and out</text>
+  <rect class="vc-pill" x="390.0" y="42" width="124" height="44" rx="8"/>
+  <text class="vc-pn" x="452.0" y="61" text-anchor="middle">NAT Gateway</text>
+  <text class="vc-ps" x="452.0" y="77" text-anchor="middle">outbound only</text>
+
+  <!-- AWS services -->
+  <path class="vc-line" d="M190 168 H580" marker-start="url(#vc-a)" marker-end="url(#vc-a)"/>
+  <rect class="vc-dest" x="580" y="128" width="160" height="80" rx="10"/>
+  <text class="vc-t" x="660" y="165" text-anchor="middle">AWS services</text>
+  <text class="vc-s" x="660" y="184" text-anchor="middle">over the AWS network</text>
+  <rect class="vc-pill" x="256.0" y="146" width="124" height="44" rx="8"/>
+  <text class="vc-pn" x="318.0" y="165" text-anchor="middle">Gateway endpoint</text>
+  <text class="vc-ps" x="318.0" y="181" text-anchor="middle">S3, DynamoDB</text>
+  <rect class="vc-pill" x="390.0" y="146" width="124" height="44" rx="8"/>
+  <text class="vc-pn" x="452.0" y="165" text-anchor="middle">Interface endpoint</text>
+  <text class="vc-ps" x="452.0" y="181" text-anchor="middle">most other services</text>
+
+  <!-- Other VPCs -->
+  <path class="vc-line" d="M190 272 H580" marker-start="url(#vc-a)" marker-end="url(#vc-a)"/>
+  <rect class="vc-dest" x="580" y="232" width="160" height="80" rx="10"/>
+  <text class="vc-t" x="660" y="269" text-anchor="middle">Other VPCs</text>
+  <text class="vc-s" x="660" y="288" text-anchor="middle">private IP traffic</text>
+  <rect class="vc-pill" x="256.0" y="250" width="124" height="44" rx="8"/>
+  <text class="vc-pn" x="318.0" y="269" text-anchor="middle">VPC Peering</text>
+  <text class="vc-ps" x="318.0" y="285" text-anchor="middle">one to one</text>
+  <rect class="vc-pill" x="390.0" y="250" width="124" height="44" rx="8"/>
+  <text class="vc-pn" x="452.0" y="269" text-anchor="middle">Transit Gateway</text>
+  <text class="vc-ps" x="452.0" y="285" text-anchor="middle">hub for many</text>
+
+  <!-- On-premises -->
+  <path class="vc-line" d="M190 376 H580" marker-start="url(#vc-a)" marker-end="url(#vc-a)"/>
+  <rect class="vc-dest" x="580" y="336" width="160" height="80" rx="10"/>
+  <text class="vc-t" x="660" y="373" text-anchor="middle">On-premises</text>
+  <text class="vc-s" x="660" y="392" text-anchor="middle">data center, remote users</text>
+  <rect class="vc-pill" x="209" y="354" width="112" height="44" rx="8"/>
+  <text class="vc-pn" x="265" y="373" text-anchor="middle">Site-to-Site VPN</text>
+  <text class="vc-ps" x="265" y="389" text-anchor="middle">encrypted, internet</text>
+  <rect class="vc-pill" x="329" y="354" width="112" height="44" rx="8"/>
+  <text class="vc-pn" x="385" y="373" text-anchor="middle">Direct Connect</text>
+  <text class="vc-ps" x="385" y="389" text-anchor="middle">dedicated line</text>
+  <rect class="vc-pill" x="449" y="354" width="112" height="44" rx="8"/>
+  <text class="vc-pn" x="505" y="373" text-anchor="middle">Client VPN</text>
+  <text class="vc-ps" x="505" y="389" text-anchor="middle">remote laptops</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img" aria-labelledby="vpc-pl-t vpc-pl-d">
+  <title id="vpc-pl-t">AWS PrivateLink</title>
+  <desc id="vpc-pl-d">An application service in the service VPC sits behind a Network Load Balancer. AWS PrivateLink connects the load balancer privately to an Elastic Network Interface in the customer VPC, which the consumer application uses. No peering, internet gateway, NAT or route tables are needed.</desc>
+  <style>
+    .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+    .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+    .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+    .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+    .vpc-gw { fill: var(--accent, #0f766e); }
+    .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+    .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+    .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+    .vpc-mk { fill: var(--text-muted, #546967); }
+    .vpc-mka { fill: var(--accent, #0f766e); }
+    .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+    .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+    .vpc-badge { fill: var(--accent, #0f766e); }
+    .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+    .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+  </style>
+  <defs>
+    <marker id="vpc-pl-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="vpc-pl-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mka" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+
+  <rect class="vpc-vpc" x="20" y="36" width="300" height="196" rx="14"/>
+  <text class="vpc-l" x="38" y="62">Service VPC</text>
+  <rect class="vpc-box" x="36" y="100" width="120" height="70" rx="8"/>
+  <text class="vpc-t" x="96.0" y="132.0" text-anchor="middle">Application</text>
+  <text class="vpc-s" x="96.0" y="151.0" text-anchor="middle">service</text>
+  <rect class="vpc-box" x="184" y="100" width="120" height="70" rx="8"/>
+  <text class="vpc-t" x="244.0" y="132.0" text-anchor="middle">Network</text>
+  <text class="vpc-s" x="244.0" y="151.0" text-anchor="middle">Load Balancer</text>
+
+  <path class="vpc-line" d="M156 135 H184" marker-start="url(#vpc-pl-a)" marker-end="url(#vpc-pl-a)"/>
+  <rect class="vpc-vpc" x="400" y="36" width="300" height="196" rx="14"/>
+  <text class="vpc-l" x="418" y="62">Customer VPC</text>
+  <rect class="vpc-box" x="410" y="100" width="134" height="70" rx="8"/>
+  <text class="vpc-t" x="477.0" y="132.0" text-anchor="middle">Elastic Network</text>
+  <text class="vpc-s" x="477.0" y="151.0" text-anchor="middle">Interface (ENI)</text>
+  <rect class="vpc-box" x="562" y="100" width="124" height="70" rx="8"/>
+  <text class="vpc-t" x="624.0" y="132.0" text-anchor="middle">Consumer</text>
+  <text class="vpc-s" x="624.0" y="151.0" text-anchor="middle">application</text>
+
+  <path class="vpc-line" d="M544 135 H562" marker-start="url(#vpc-pl-a)" marker-end="url(#vpc-pl-a)"/>
+  <path class="vpc-nat" d="M304 135 H410" marker-start="url(#vpc-pl-n)" marker-end="url(#vpc-pl-n)"/>
+  <text class="vpc-l" x="360" y="124" text-anchor="middle">PrivateLink</text>
+  <text class="vpc-s" x="360" y="156" text-anchor="middle">private</text>
+  <text class="vpc-s" x="360" y="268" text-anchor="middle">No VPC peering, internet gateway, NAT or route tables needed.</text>
+
+</svg>

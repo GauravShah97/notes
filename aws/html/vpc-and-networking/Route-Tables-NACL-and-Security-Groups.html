@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Route Tables, NACL and Security Groups | AWS Certified Cloud Practitioner (CLF-C02)</title>
+  <meta name="description" content="Route Tables, NACL and Security Groups, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../notes.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / VPC and Networking / Route Tables, NACL and Security Groups</div>
+        <div class="title-row"><h1>Route Tables, NACL and Security Groups</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card">
+      <h2 id="route-tables">Route Tables</h2>
+      <ul>
+      <li>Route tables are used to define access to the internet and between subnets. They are a set of rules that tell network traffic leaving a subnet where to go next. Think of it as a signpost: it never blocks traffic, it only chooses the direction.
+      </li>
+      <li>Each rule (a "route") has two parts, a destination and a target (the next hop):
+      </li></ul>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Destination</th><th>Target</th><th>Meaning</th></tr></thead>
+      <tbody>
+      <tr><td>10.0.0.0/16</td><td>local</td><td>Traffic for an address inside the VPC stays inside the VPC.</td></tr>
+      <tr><td>0.0.0.0/0</td><td>igw-…</td><td>Everything else (the whole internet) goes to the Internet Gateway.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <ul>
+      <li>0.0.0.0/0 means "any address not matched by a more specific rule". It is the default route.
+      </li></ul>
+      <h3 id="route-table-detailed-working">Route Table detailed working</h3>
+      <ul>
+      <li><strong>Where traffic can go</strong>: a route table decides where traffic leaving a subnet goes next, and the destination can be:
+      <ul>
+      <li>Other subnets in the VPC, through the local route.
+      </li>
+      <li>The internet, through an Internet Gateway or NAT Gateway.
+      </li>
+      <li>Your office or data center, through a VPN or Direct Connect.
+      </li>
+      <li>Another VPC, through peering or Transit Gateway.
+      </li>
+      <li>So internet-bound traffic does use the route table. The route just points at a gateway.
+      </li></ul>
+      </li>
+      <li><strong>Incoming traffic</strong>: a route table only applies to traffic leaving a subnet. It does not decide what is let in. Security Groups and NACLs do that.
+      <ul>
+      <li>Incoming traffic from the internet arrives at the Internet Gateway, which hands it to the instance (the instance needs a public IP).
+      </li>
+      <li>The instance's reply leaves the subnet, so it follows the route table, and it needs the 0.0.0.0/0 → Internet Gateway route to get back out.
+      </li>
+      <li>That is why a subnet without the Internet Gateway route can't be used from the internet in practice. Remember it as: the route table doesn't let traffic in, but it provides the way back out.
+      </li></ul>
+      </li>
+      <li><strong>Outgoing traffic</strong>: a subnet never sends traffic straight out of the VPC. It always sends it to a target, and the target does the rest:
+      <ul>
+      <li><strong>Public subnet</strong>: 0.0.0.0/0 → Internet Gateway.
+      </li>
+      <li><strong>Private subnet</strong>: 0.0.0.0/0 → NAT Gateway, which then uses the Internet Gateway from its public subnet.
+      </li></ul>
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="nacl-network-acl">NACL (Network ACL)</h2>
+      <ul>
+      <li>A firewall which controls traffic from and to a subnet.
+      </li>
+      <li>Can have ALLOW and DENY rules.
+      </li>
+      <li>Are attached at the subnet level.
+      </li>
+      <li>Rules only include IP addresses.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="security-groups">Security Groups</h2>
+      <ul>
+      <li>The full notes on Security Groups are on the <a href="../elastic-compute-cloud/EC2-Security.html">EC2 Security</a> page.
+      </li></ul>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" role="img" aria-labelledby="vpc-fw-t vpc-fw-d">
+        <title id="vpc-fw-t">Where a Network ACL and a Security Group sit</title>
+        <desc id="vpc-fw-d">Traffic from the internet enters the VPC and first meets the Network ACL at the edge of the subnet, then the Security Group around the EC2 instance. The Network ACL covers the whole subnet, each Security Group covers its own instance.</desc>
+        <style>
+          .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+          .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+          .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+          .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .vpc-gw { fill: var(--accent, #0f766e); }
+          .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+          .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+          .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+          .vpc-mk { fill: var(--text-muted, #546967); }
+          .vpc-mka { fill: var(--accent, #0f766e); }
+          .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+          .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+          .vpc-badge { fill: var(--accent, #0f766e); }
+          .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+          .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+        </style>
+        <defs>
+          <marker id="vpc-fw-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+          <marker id="vpc-fw-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mka" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+
+
+        <rect class="vpc-box" x="20" y="162" width="100" height="36" rx="18"/>
+        <text class="vpc-t" x="70" y="185" text-anchor="middle">Internet</text>
+
+        <rect class="vpc-vpc" x="150" y="16" width="550" height="336" rx="14"/>
+        <text class="vpc-l" x="166" y="40">VPC</text>
+        <rect class="vpc-pub" x="182" y="62" width="488" height="264" rx="12"/>
+        <rect class="vpc-az" x="176" y="56" width="500" height="276" rx="14"/>
+        <text class="vpc-l" x="196" y="82">Network ACL</text>
+        <text class="vpc-s" x="300" y="82">firewall at the subnet</text>
+        <text class="vpc-s" x="196" y="316">Subnet</text>
+
+        <rect class="vpc-sg" x="210" y="112" width="190" height="168" rx="12"/>
+        <rect class="vpc-box" x="235" y="142" width="140" height="70" rx="8"/>
+        <text class="vpc-t" x="305.0" y="182.0" text-anchor="middle">EC2 instance</text>
+
+        <text class="vpc-ok" x="305" y="262" text-anchor="middle">Security Group 1</text>
+        <rect class="vpc-sg" x="450" y="112" width="190" height="168" rx="12"/>
+        <rect class="vpc-box" x="475" y="142" width="140" height="70" rx="8"/>
+        <text class="vpc-t" x="545.0" y="182.0" text-anchor="middle">EC2 instance</text>
+
+        <text class="vpc-ok" x="545" y="262" text-anchor="middle">Security Group 2</text>
+
+        <path class="vpc-nat" d="M120 180 H233" marker-end="url(#vpc-fw-n)"/>
+        <circle class="vpc-badge" cx="176" cy="180" r="11"/><text class="vpc-bt" x="176" y="184" text-anchor="middle">1</text>
+        <circle class="vpc-badge" cx="210" cy="180" r="11"/><text class="vpc-bt" x="210" y="184" text-anchor="middle">2</text>
+
+        <text class="vpc-s" x="150" y="376">1  Network ACL: checks traffic at the edge of the subnet, for every instance in it.</text>
+        <text class="vpc-s" x="150" y="396">2  Security Group: checks traffic at the instance itself.</text>
+
+      </svg><figcaption>A Network ACL sits at the edge of the subnet and covers every instance in it. A Security Group sits around each instance.</figcaption></figure>
+      <h3 id="difference-between-nacl-and-sg">Difference Between NACL and SG</h3>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Security Group</th><th>Network ACL</th></tr></thead>
+      <tbody>
+      <tr><td>Operates at the instance level</td><td>Operates at the subnet level</td></tr>
+      <tr><td>Supports allow rules only</td><td>Supports allow rules and deny rules</td></tr>
+      <tr><td><strong>Is stateful</strong>: Return traffic is automatically allowed, regardless of any rules</td><td><strong>Is stateless</strong>: Return traffic must be explicitly allowed by rules</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="vpc-st-t vpc-st-d">
+        <title id="vpc-st-t">Stateful Security Group compared with stateless Network ACL</title>
+        <desc id="vpc-st-d">A Security Group is stateful: once an inbound rule allows a request, the reply is allowed automatically. A Network ACL is stateless: an inbound rule must allow the request and an outbound rule must also allow the reply.</desc>
+        <style>
+          .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+          .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+          .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+          .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .vpc-gw { fill: var(--accent, #0f766e); }
+          .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+          .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+          .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+          .vpc-mk { fill: var(--text-muted, #546967); }
+          .vpc-mka { fill: var(--accent, #0f766e); }
+          .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+          .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+          .vpc-badge { fill: var(--accent, #0f766e); }
+          .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+          .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+        </style>
+        <defs>
+          <marker id="vpc-st-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+          <marker id="vpc-st-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mka" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+
+
+        <rect class="vpc-panel" x="10" y="10" width="700" height="160" rx="12"/>
+        <text class="vpc-l" x="30" y="36">Security Group: stateful</text>
+        <rect class="vpc-box" x="30" y="56" width="110" height="70" rx="8"/>
+        <text class="vpc-t" x="85.0" y="96.0" text-anchor="middle">Client</text>
+        <rect class="vpc-box" x="570" y="56" width="120" height="70" rx="8"/>
+        <text class="vpc-t" x="630.0" y="96.0" text-anchor="middle">EC2 instance</text>
+
+        <rect class="vpc-pub" x="220" y="50" width="280" height="84" rx="10"/>
+        <text class="vpc-s" x="360" y="72" text-anchor="middle">Inbound rule allows the request</text>
+        <text class="vpc-bold" x="360" y="108" text-anchor="middle">Reply is allowed automatically</text>
+        <path class="vpc-nat" d="M140 76 H218" marker-end="url(#vpc-st-n)"/>
+        <path class="vpc-nat" d="M502 76 H568" marker-end="url(#vpc-st-n)"/>
+        <path class="vpc-line" d="M568 112 H502" marker-end="url(#vpc-st-a)"/>
+        <path class="vpc-line" d="M218 112 H142" marker-end="url(#vpc-st-a)"/>
+        <text class="vpc-s" x="184" y="68" text-anchor="middle">request</text>
+        <text class="vpc-s" x="184" y="130" text-anchor="middle">reply</text>
+        <rect class="vpc-panel" x="10" y="190" width="700" height="160" rx="12"/>
+        <text class="vpc-l" x="30" y="216">Network ACL: stateless</text>
+        <rect class="vpc-box" x="30" y="236" width="110" height="70" rx="8"/>
+        <text class="vpc-t" x="85.0" y="276.0" text-anchor="middle">Client</text>
+        <rect class="vpc-box" x="570" y="236" width="120" height="70" rx="8"/>
+        <text class="vpc-t" x="630.0" y="276.0" text-anchor="middle">EC2 instance</text>
+
+        <rect class="vpc-pub" x="220" y="230" width="280" height="84" rx="10"/>
+        <text class="vpc-s" x="360" y="252" text-anchor="middle">Inbound rule allows the request</text>
+        <text class="vpc-bold" x="360" y="288" text-anchor="middle">Outbound rule must also allow the reply</text>
+        <path class="vpc-nat" d="M140 256 H218" marker-end="url(#vpc-st-n)"/>
+        <path class="vpc-nat" d="M502 256 H568" marker-end="url(#vpc-st-n)"/>
+        <path class="vpc-line" d="M568 292 H502" marker-end="url(#vpc-st-a)"/>
+        <path class="vpc-line" d="M218 292 H142" marker-end="url(#vpc-st-a)"/>
+        <text class="vpc-s" x="184" y="248" text-anchor="middle">request</text>
+        <text class="vpc-s" x="184" y="310" text-anchor="middle">reply</text>
+
+      </svg><figcaption>With a Security Group the reply is allowed automatically. With a Network ACL an outbound rule must also allow the reply.</figcaption></figure>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Block one specific IP address → <strong>NACL</strong>, because Security Groups only have allow rules. Return traffic allowed automatically → <strong>Security Group</strong> (stateful). A NACL is stateless.</p></aside>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="vpc-st-t vpc-st-d">
+  <title id="vpc-st-t">Stateful Security Group compared with stateless Network ACL</title>
+  <desc id="vpc-st-d">A Security Group is stateful: once an inbound rule allows a request, the reply is allowed automatically. A Network ACL is stateless: an inbound rule must allow the request and an outbound rule must also allow the reply.</desc>
+  <style>
+    .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+    .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+    .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+    .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+    .vpc-gw { fill: var(--accent, #0f766e); }
+    .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+    .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+    .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+    .vpc-mk { fill: var(--text-muted, #546967); }
+    .vpc-mka { fill: var(--accent, #0f766e); }
+    .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+    .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+    .vpc-badge { fill: var(--accent, #0f766e); }
+    .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+    .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+  </style>
+  <defs>
+    <marker id="vpc-st-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="vpc-st-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mka" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+
+  <rect class="vpc-panel" x="10" y="10" width="700" height="160" rx="12"/>
+  <text class="vpc-l" x="30" y="36">Security Group: stateful</text>
+  <rect class="vpc-box" x="30" y="56" width="110" height="70" rx="8"/>
+  <text class="vpc-t" x="85.0" y="96.0" text-anchor="middle">Client</text>
+  <rect class="vpc-box" x="570" y="56" width="120" height="70" rx="8"/>
+  <text class="vpc-t" x="630.0" y="96.0" text-anchor="middle">EC2 instance</text>
+
+  <rect class="vpc-pub" x="220" y="50" width="280" height="84" rx="10"/>
+  <text class="vpc-s" x="360" y="72" text-anchor="middle">Inbound rule allows the request</text>
+  <text class="vpc-bold" x="360" y="108" text-anchor="middle">Reply is allowed automatically</text>
+  <path class="vpc-nat" d="M140 76 H218" marker-end="url(#vpc-st-n)"/>
+  <path class="vpc-nat" d="M502 76 H568" marker-end="url(#vpc-st-n)"/>
+  <path class="vpc-line" d="M568 112 H502" marker-end="url(#vpc-st-a)"/>
+  <path class="vpc-line" d="M218 112 H142" marker-end="url(#vpc-st-a)"/>
+  <text class="vpc-s" x="184" y="68" text-anchor="middle">request</text>
+  <text class="vpc-s" x="184" y="130" text-anchor="middle">reply</text>
+  <rect class="vpc-panel" x="10" y="190" width="700" height="160" rx="12"/>
+  <text class="vpc-l" x="30" y="216">Network ACL: stateless</text>
+  <rect class="vpc-box" x="30" y="236" width="110" height="70" rx="8"/>
+  <text class="vpc-t" x="85.0" y="276.0" text-anchor="middle">Client</text>
+  <rect class="vpc-box" x="570" y="236" width="120" height="70" rx="8"/>
+  <text class="vpc-t" x="630.0" y="276.0" text-anchor="middle">EC2 instance</text>
+
+  <rect class="vpc-pub" x="220" y="230" width="280" height="84" rx="10"/>
+  <text class="vpc-s" x="360" y="252" text-anchor="middle">Inbound rule allows the request</text>
+  <text class="vpc-bold" x="360" y="288" text-anchor="middle">Outbound rule must also allow the reply</text>
+  <path class="vpc-nat" d="M140 256 H218" marker-end="url(#vpc-st-n)"/>
+  <path class="vpc-nat" d="M502 256 H568" marker-end="url(#vpc-st-n)"/>
+  <path class="vpc-line" d="M568 292 H502" marker-end="url(#vpc-st-a)"/>
+  <path class="vpc-line" d="M218 292 H142" marker-end="url(#vpc-st-a)"/>
+  <text class="vpc-s" x="184" y="248" text-anchor="middle">request</text>
+  <text class="vpc-s" x="184" y="310" text-anchor="middle">reply</text>
+
+</svg>

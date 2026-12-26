@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 392" role="img" aria-labelledby="ia-tt ia-dd">
+  <title id="ia-tt">How a request is checked in IAM</title>
+  <desc id="ia-dd">An IAM user signs in to the Management Console with a password and MFA. A user or code calls the CLI or SDK with access keys. An AWS service uses an IAM role. Every request is checked against IAM policies, which allow or deny it, and only then reaches the AWS resources. The root user has full access and should not be used or shared.</desc>
+  <style>
+    .ia-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .ia-how { fill: var(--surface, #f8fcfb); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+    .ia-pol { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.8; }
+    .ia-root { fill: none; stroke: var(--danger, #b91c1c); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .ia-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .ia-mk { fill: var(--text-muted, #546967); }
+    .ia-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .ia-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .ia-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+    .ia-w { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--danger, #b91c1c); }
+  </style>
+  <defs>
+    <marker id="ia-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ia-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <text class="ia-h" x="100" y="32" text-anchor="middle">Who</text>
+  <text class="ia-h" x="310" y="32" text-anchor="middle">How they sign in</text>
+  <text class="ia-h" x="515" y="32" text-anchor="middle">What is allowed</text>
+  <text class="ia-h" x="682" y="32" text-anchor="middle">What they reach</text>
+
+  <rect class="ia-box" x="20" y="48" width="160" height="80" rx="10"/>
+  <text class="ia-t" x="100" y="85" text-anchor="middle">IAM user</text>
+  <text class="ia-s" x="100" y="104" text-anchor="middle">a person, in groups or not</text>
+  <path class="ia-line" d="M180 88 H215" marker-end="url(#ia-a)"/>
+  <rect class="ia-how" x="215" y="48" width="190" height="80" rx="10"/>
+  <text class="ia-t" x="310" y="85" text-anchor="middle">Management Console</text>
+  <text class="ia-s" x="310" y="104" text-anchor="middle">password + MFA</text>
+  <path class="ia-line" d="M405 88 H440" marker-end="url(#ia-a)"/>
+
+  <rect class="ia-box" x="20" y="140" width="160" height="80" rx="10"/>
+  <text class="ia-t" x="100" y="177" text-anchor="middle">IAM user or code</text>
+  <text class="ia-s" x="100" y="196" text-anchor="middle">scripts and applications</text>
+  <path class="ia-line" d="M180 180 H215" marker-end="url(#ia-a)"/>
+  <rect class="ia-how" x="215" y="140" width="190" height="80" rx="10"/>
+  <text class="ia-t" x="310" y="177" text-anchor="middle">AWS CLI and SDK</text>
+  <text class="ia-s" x="310" y="196" text-anchor="middle">access keys</text>
+  <path class="ia-line" d="M405 180 H440" marker-end="url(#ia-a)"/>
+
+  <rect class="ia-box" x="20" y="232" width="160" height="80" rx="10"/>
+  <text class="ia-t" x="100" y="269" text-anchor="middle">AWS service</text>
+  <text class="ia-s" x="100" y="288" text-anchor="middle">EC2, Lambda</text>
+  <path class="ia-line" d="M180 272 H215" marker-end="url(#ia-a)"/>
+  <rect class="ia-how" x="215" y="232" width="190" height="80" rx="10"/>
+  <text class="ia-t" x="310" y="269" text-anchor="middle">IAM role</text>
+  <text class="ia-s" x="310" y="288" text-anchor="middle">no keys stored</text>
+  <path class="ia-line" d="M405 272 H440" marker-end="url(#ia-a)"/>
+
+  <rect class="ia-pol" x="440" y="48" width="150" height="260" rx="10"/>
+  <text class="ia-t" x="515" y="150" text-anchor="middle">IAM policies</text>
+  <text class="ia-s" x="515" y="172" text-anchor="middle">JSON documents</text>
+  <text class="ia-s" x="515" y="190" text-anchor="middle">allow or deny</text>
+  <text class="ia-s" x="515" y="208" text-anchor="middle">least privilege</text>
+  <path class="ia-line" d="M590 178 H625" marker-end="url(#ia-a)"/>
+  <rect class="ia-box" x="625" y="48" width="115" height="260" rx="10"/>
+  <text class="ia-t" x="682" y="170" text-anchor="middle">AWS</text>
+  <text class="ia-t" x="682" y="190" text-anchor="middle">resources</text>
+
+  <rect class="ia-root" x="20" y="332" width="720" height="44" rx="10"/>
+  <text class="ia-w" x="380" y="359" text-anchor="middle">Root user: full access to the account, do not use or share it</text>
+</svg>

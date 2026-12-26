@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 428" role="img" aria-labelledby="ec-tt ec-dd">
+  <title id="ec-tt">Which EC2 purchasing option fits which need</title>
+  <desc id="ec-dd">Short-term unpredictable usage fits On-Demand. Steady usage for one or three years fits Reserved Instances or Savings Plans, up to about 72 percent off. Work that can be interrupted fits Spot Instances, up to about 90 percent off. Complex licences or strict compliance fit Dedicated Hosts, the most expensive option. Hardware dedicated to your account fits Dedicated Instances. Guaranteed capacity in one Availability Zone fits Capacity Reservations.</desc>
+  <style>
+    .ec-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .ec-pick { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.6; }
+    .ec-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .ec-mk { fill: var(--text-muted, #546967); }
+    .ec-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .ec-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .ec-s { font: 13px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .ec-c { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+  </style>
+  <defs>
+    <marker id="ec-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ec-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <text class="ec-h" x="36" y="32">If you need</text>
+  <text class="ec-h" x="452.5" y="32" text-anchor="middle">Choose</text>
+  <text class="ec-h" x="575" y="32">Cost</text>
+
+  <rect class="ec-box" x="20" y="48" width="290" height="50" rx="10"/>
+  <text class="ec-s" x="36" y="78">Short-term, unpredictable usage</text>
+  <path class="ec-line" d="M310 73 H345" marker-end="url(#ec-a)"/>
+  <rect class="ec-pick" x="345" y="48" width="215" height="50" rx="10"/>
+  <text class="ec-t" x="452.5" y="78" text-anchor="middle">On-Demand</text>
+  <text class="ec-c" x="575" y="78">no upfront, no commitment</text>
+
+  <rect class="ec-box" x="20" y="110" width="290" height="50" rx="10"/>
+  <text class="ec-s" x="36" y="140">Steady usage for 1 or 3 years</text>
+  <path class="ec-line" d="M310 135 H345" marker-end="url(#ec-a)"/>
+  <rect class="ec-pick" x="345" y="110" width="215" height="50" rx="10"/>
+  <text class="ec-t" x="452.5" y="140" text-anchor="middle">Reserved / Savings Plans</text>
+  <text class="ec-c" x="575" y="140">up to ~72% off</text>
+
+  <rect class="ec-box" x="20" y="172" width="290" height="50" rx="10"/>
+  <text class="ec-s" x="36" y="202">Work that can be interrupted</text>
+  <path class="ec-line" d="M310 197 H345" marker-end="url(#ec-a)"/>
+  <rect class="ec-pick" x="345" y="172" width="215" height="50" rx="10"/>
+  <text class="ec-t" x="452.5" y="202" text-anchor="middle">Spot Instances</text>
+  <text class="ec-c" x="575" y="202">up to ~90% off</text>
+
+  <rect class="ec-box" x="20" y="234" width="290" height="50" rx="10"/>
+  <text class="ec-s" x="36" y="264">Complex licences or strict compliance</text>
+  <path class="ec-line" d="M310 259 H345" marker-end="url(#ec-a)"/>
+  <rect class="ec-pick" x="345" y="234" width="215" height="50" rx="10"/>
+  <text class="ec-t" x="452.5" y="264" text-anchor="middle">Dedicated Hosts</text>
+  <text class="ec-c" x="575" y="264">most expensive</text>
+
+  <rect class="ec-box" x="20" y="296" width="290" height="50" rx="10"/>
+  <text class="ec-s" x="36" y="326">Hardware dedicated to your account</text>
+  <path class="ec-line" d="M310 321 H345" marker-end="url(#ec-a)"/>
+  <rect class="ec-pick" x="345" y="296" width="215" height="50" rx="10"/>
+  <text class="ec-t" x="452.5" y="326" text-anchor="middle">Dedicated Instances</text>
+  <text class="ec-c" x="575" y="326">On-Demand plus a fee</text>
+
+  <rect class="ec-box" x="20" y="358" width="290" height="50" rx="10"/>
+  <text class="ec-s" x="36" y="388">Capacity guaranteed in one AZ</text>
+  <path class="ec-line" d="M310 383 H345" marker-end="url(#ec-a)"/>
+  <rect class="ec-pick" x="345" y="358" width="215" height="50" rx="10"/>
+  <text class="ec-t" x="452.5" y="388" text-anchor="middle">Capacity Reservations</text>
+  <text class="ec-c" x="575" y="388">On-Demand rate, no discount</text>
+</svg>

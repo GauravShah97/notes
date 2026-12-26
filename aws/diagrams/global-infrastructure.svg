@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-labelledby="gi-tt gi-dd">
+  <title id="gi-tt">AWS global infrastructure: Regions, Availability Zones and ways to get closer to users</title>
+  <desc id="gi-dd">An AWS Region contains several Availability Zones, and each Availability Zone is made of several data centers. Applications are deployed in a Region. Edge Locations, Local Zones, Wavelength Zones and Outposts extend AWS closer to users and connect back to the Region.</desc>
+  <style>
+    .gi-reg { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.8; }
+    .gi-az { fill: var(--bg, #eaf3f2); stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+    .gi-dc { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+    .gi-ext { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.6; }
+    .gi-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .gi-mk { fill: var(--text-muted, #546967); }
+    .gi-l { font: 700 15px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .gi-t { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .gi-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+    .gi-pn { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+  </style>
+  <defs>
+    <marker id="gi-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gi-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <!-- Region -->
+  <rect class="gi-reg" x="20" y="20" width="420" height="400" rx="14"/>
+  <text class="gi-l" x="36" y="46">AWS Region</text>
+  <text class="gi-s" x="36" y="64">where you deploy applications and infrastructure</text>
+  <rect class="gi-az" x="36" y="84" width="120" height="256" rx="10"/>
+  <text class="gi-t" x="96" y="108" text-anchor="middle">AZ A</text>
+  <rect class="gi-dc" x="48" y="130" width="96" height="52" rx="8"/>
+  <text class="gi-pn" x="96" y="161" text-anchor="middle">Data center</text>
+  <rect class="gi-dc" x="48" y="198" width="96" height="52" rx="8"/>
+  <text class="gi-pn" x="96" y="229" text-anchor="middle">Data center</text>
+  <rect class="gi-dc" x="48" y="266" width="96" height="52" rx="8"/>
+  <text class="gi-pn" x="96" y="297" text-anchor="middle">Data center</text>
+  <rect class="gi-az" x="170" y="84" width="120" height="256" rx="10"/>
+  <text class="gi-t" x="230" y="108" text-anchor="middle">AZ B</text>
+  <rect class="gi-dc" x="182" y="130" width="96" height="52" rx="8"/>
+  <text class="gi-pn" x="230" y="161" text-anchor="middle">Data center</text>
+  <rect class="gi-dc" x="182" y="198" width="96" height="52" rx="8"/>
+  <text class="gi-pn" x="230" y="229" text-anchor="middle">Data center</text>
+  <rect class="gi-dc" x="182" y="266" width="96" height="52" rx="8"/>
+  <text class="gi-pn" x="230" y="297" text-anchor="middle">Data center</text>
+  <rect class="gi-az" x="304" y="84" width="120" height="256" rx="10"/>
+  <text class="gi-t" x="364" y="108" text-anchor="middle">AZ C</text>
+  <rect class="gi-dc" x="316" y="130" width="96" height="52" rx="8"/>
+  <text class="gi-pn" x="364" y="161" text-anchor="middle">Data center</text>
+  <rect class="gi-dc" x="316" y="198" width="96" height="52" rx="8"/>
+  <text class="gi-pn" x="364" y="229" text-anchor="middle">Data center</text>
+  <rect class="gi-dc" x="316" y="266" width="96" height="52" rx="8"/>
+  <text class="gi-pn" x="364" y="297" text-anchor="middle">Data center</text>
+
+  <path class="gi-line" d="M440 80 H540" marker-start="url(#gi-a)" marker-end="url(#gi-a)"/>
+  <rect class="gi-ext" x="540" y="40" width="200" height="80" rx="10"/>
+  <text class="gi-t" x="640" y="77" text-anchor="middle">Edge Locations</text>
+  <text class="gi-s" x="640" y="96" text-anchor="middle">content delivered near users</text>
+
+  <path class="gi-line" d="M440 180 H540" marker-start="url(#gi-a)" marker-end="url(#gi-a)"/>
+  <rect class="gi-ext" x="540" y="140" width="200" height="80" rx="10"/>
+  <text class="gi-t" x="640" y="177" text-anchor="middle">Local Zones</text>
+  <text class="gi-s" x="640" y="196" text-anchor="middle">selected services in a city</text>
+
+  <path class="gi-line" d="M440 280 H540" marker-start="url(#gi-a)" marker-end="url(#gi-a)"/>
+  <rect class="gi-ext" x="540" y="240" width="200" height="80" rx="10"/>
+  <text class="gi-t" x="640" y="277" text-anchor="middle">Wavelength Zones</text>
+  <text class="gi-s" x="640" y="296" text-anchor="middle">inside 5G provider networks</text>
+
+  <path class="gi-line" d="M440 380 H540" marker-start="url(#gi-a)" marker-end="url(#gi-a)"/>
+  <rect class="gi-ext" x="540" y="340" width="200" height="80" rx="10"/>
+  <text class="gi-t" x="640" y="377" text-anchor="middle">Outposts</text>
+  <text class="gi-s" x="640" y="396" text-anchor="middle">AWS racks in your data center</text>
+
+  <text class="gi-s" x="230" y="368" text-anchor="middle">Spread across AZs: high availability</text>
+  <text class="gi-s" x="230" y="390" text-anchor="middle">Spread across Regions: lower latency, disaster recovery</text>
+</svg>

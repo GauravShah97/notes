@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img" aria-labelledby="cg-t cg-d">
+  <title id="cg-t">Amazon Cognito</title>
+  <desc id="cg-d">Mobile and web applications log in through Amazon Cognito. Cognito keeps a database of users and can also accept logins from social identity providers such as Google and Facebook.</desc>
+  <style>
+    .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+    .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+    .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+    .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+    .vpc-gw { fill: var(--accent, #0f766e); }
+    .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+    .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+    .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+    .vpc-mk { fill: var(--text-muted, #546967); }
+    .vpc-mka { fill: var(--accent, #0f766e); }
+    .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+    .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+    .vpc-badge { fill: var(--accent, #0f766e); }
+    .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+    .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+  </style>
+  <defs>
+    <marker id="cg-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="vpc-box" x="20" y="30" width="150" height="60" rx="8"/>
+  <text class="vpc-t" x="95.0" y="57.0" text-anchor="middle">Mobile</text>
+  <text class="vpc-s" x="95.0" y="76.0" text-anchor="middle">applications</text>
+  <rect class="vpc-box" x="20" y="170" width="150" height="60" rx="8"/>
+  <text class="vpc-t" x="95.0" y="197.0" text-anchor="middle">Web</text>
+  <text class="vpc-s" x="95.0" y="216.0" text-anchor="middle">applications</text>
+  <rect class="vpc-gw" x="290" y="80" width="150" height="80" rx="8"/>
+  <text class="vpc-gwt" x="365.0" y="117.0" text-anchor="middle">Amazon</text>
+  <text class="vpc-bt" x="365.0" y="136.0" text-anchor="middle">Cognito</text>
+  <path class="vpc-line" d="M170 62 L290 108" marker-start="url(#cg-a)" marker-end="url(#cg-a)"/>
+  <path class="vpc-line" d="M170 200 L290 134" marker-start="url(#cg-a)" marker-end="url(#cg-a)"/>
+  <text class="vpc-l" x="190" y="150" text-anchor="middle">login</text>
+  <path class="vpc-line" d="M440 120 H520" marker-start="url(#cg-a)" marker-end="url(#cg-a)"/>
+  <rect class="vpc-vpc" x="520" y="70" width="180" height="100" rx="12"/>
+  <text class="vpc-t" x="610" y="108" text-anchor="middle">Social identity provider</text>
+  <text class="vpc-s" x="610" y="130" text-anchor="middle">Google, Facebook, Twitter...</text>
+  <text class="vpc-s" x="610" y="196" text-anchor="middle">Login with a social account</text>
+  <path class="vpc-line" d="M365 160 V210" marker-start="url(#cg-a)" marker-end="url(#cg-a)"/>
+  <rect class="vpc-box" x="290" y="210" width="150" height="60" rx="8"/>
+  <text class="vpc-t" x="365.0" y="237.0" text-anchor="middle">Database</text>
+  <text class="vpc-s" x="365.0" y="256.0" text-anchor="middle">of users</text>
+
+</svg>

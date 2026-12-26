@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VPC Services | AWS Certified Cloud Practitioner (CLF-C02)</title>
+  <meta name="description" content="VPC Services, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../notes.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / VPC and Networking / VPC Services</div>
+        <div class="title-row"><h1>VPC Services</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card">
+      <h2 id="vpc-flow-logs">VPC Flow Logs</h2>
+      <ul>
+      <li>VPC Flow Logs capture information about all the IP traffic going into your interfaces/services, at 3 levels:
+      <ul>
+      <li>VPC Flow Logs
+      </li>
+      <li>Subnet Flow Logs
+      </li>
+      <li>Elastic Network Interface Flow Logs
+      </li></ul>
+      </li>
+      <li>VPC Flow Logs help to monitor &amp; troubleshoot connectivity issues. Example:
+      <ul>
+      <li>Subnets to internet
+      </li>
+      <li>Subnets to subnets
+      </li>
+      <li>Internet to subnets
+      </li></ul>
+      </li>
+      <li>They capture network information from AWS managed interfaces too: ElastiCache, ELB, RDS, Aurora, etc…
+      </li>
+      <li>VPC Flow Logs data can go to S3, CloudWatch Logs, and Amazon Data Firehose (Kinesis).
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Troubleshoot connectivity, or see which traffic was accepted or rejected → <strong>VPC Flow Logs</strong>.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="vpc-peering">VPC Peering</h2>
+      <ul>
+      <li>VPC Peering helps connect two VPCs privately using the AWS network.
+      </li>
+      <li>VPC Peering makes them behave as if they were in the same network.
+      </li>
+      <li>Must not have overlapping CIDR (IP address range).
+      </li>
+      <li>We can peer VPCs in the same account or different accounts, in the same region or different regions.
+      </li>
+      <li>A VPC Peering connection is not transitive (must be established for each pair of VPCs that need to communicate with one another).
+      </li></ul>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 386" role="img" aria-labelledby="vpc-pr-t vpc-pr-d">
+        <title id="vpc-pr-t">VPC peering between three VPCs</title>
+        <desc id="vpc-pr-d">VPC A, VPC B and VPC C each have a different, non-overlapping CIDR range. Each pair is connected by its own peering connection: A to B, A to C and B to C.</desc>
+        <style>
+          .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+          .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+          .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+          .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .vpc-gw { fill: var(--accent, #0f766e); }
+          .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+          .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+          .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+          .vpc-mk { fill: var(--text-muted, #546967); }
+          .vpc-mka { fill: var(--accent, #0f766e); }
+          .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+          .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+          .vpc-badge { fill: var(--accent, #0f766e); }
+          .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+          .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+        </style>
+        <defs>
+          <marker id="vpc-pr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+          <marker id="vpc-pr-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mka" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+
+
+        <rect class="vpc-pub" x="40" y="30" width="170" height="86" rx="8"/>
+        <text class="vpc-t" x="125.0" y="70.0" text-anchor="middle">VPC A</text>
+        <text class="vpc-s" x="125.0" y="89.0" text-anchor="middle">10.0.0.0/16</text>
+        <rect class="vpc-pub" x="510" y="30" width="170" height="86" rx="8"/>
+        <text class="vpc-t" x="595.0" y="70.0" text-anchor="middle">VPC B</text>
+        <text class="vpc-s" x="595.0" y="89.0" text-anchor="middle">172.16.0.0/16</text>
+        <rect class="vpc-pub" x="275" y="250" width="170" height="86" rx="8"/>
+        <text class="vpc-t" x="360.0" y="290.0" text-anchor="middle">VPC C</text>
+        <text class="vpc-s" x="360.0" y="309.0" text-anchor="middle">192.168.0.0/16</text>
+
+        <path class="vpc-nat" d="M210 73 H510" marker-start="url(#vpc-pr-n)" marker-end="url(#vpc-pr-n)"/>
+        <text class="vpc-l" x="360" y="62" text-anchor="middle">peering A to B</text>
+        <path class="vpc-nat" d="M110 116 L275 280" marker-start="url(#vpc-pr-n)" marker-end="url(#vpc-pr-n)"/>
+        <text class="vpc-l" x="104" y="210" text-anchor="end">peering A to C</text>
+        <path class="vpc-nat" d="M610 116 L445 280" marker-start="url(#vpc-pr-n)" marker-end="url(#vpc-pr-n)"/>
+        <text class="vpc-l" x="616" y="210">peering B to C</text>
+        <text class="vpc-s" x="360" y="368" text-anchor="middle">The CIDR ranges do not overlap, and every pair that must talk needs its own peering.</text>
+
+      </svg><figcaption>Three VPCs with different CIDR ranges, each pair connected by its own peering connection.</figcaption></figure>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Connect two VPCs privately → <strong>VPC Peering</strong>. Their CIDR ranges must not overlap, and peering is <strong>not transitive</strong>.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="vpc-endpoints">VPC Endpoints</h2>
+      <ul>
+      <li>VPC Endpoints allow you to connect to AWS services using a private network instead of the public www network.
+      </li>
+      <li>This gives you enhanced security and lower latency to access AWS services.
+      </li></ul>
+      <p>VPC Endpoints have 2 types:</p>
+      <ol>
+      <li><strong>Gateway endpoint</strong>: Supports S3 &amp; DynamoDB only.</li>
+      <li><strong>Interface endpoint</strong>: Supports most of the services (including S3 &amp; DynamoDB).</li>
+      </ol>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 446" role="img" aria-labelledby="vpc-ep-t vpc-ep-d">
+        <title id="vpc-ep-t">VPC endpoints</title>
+        <desc id="vpc-ep-d">An EC2 instance in a private subnet reaches AWS services without the public internet. A gateway endpoint, which is a target in the route table, serves S3 and DynamoDB only. An interface endpoint, which is an elastic network interface in the subnet, serves most other services such as CloudWatch.</desc>
+        <style>
+          .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+          .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+          .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+          .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .vpc-gw { fill: var(--accent, #0f766e); }
+          .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+          .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+          .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+          .vpc-mk { fill: var(--text-muted, #546967); }
+          .vpc-mka { fill: var(--accent, #0f766e); }
+          .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+          .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+          .vpc-badge { fill: var(--accent, #0f766e); }
+          .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+          .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+        </style>
+        <defs>
+          <marker id="vpc-ep-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+          <marker id="vpc-ep-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mka" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+
+
+        <rect class="vpc-vpc" x="20" y="16" width="680" height="296" rx="14"/>
+        <text class="vpc-l" x="38" y="40">VPC</text>
+        <rect class="vpc-priv" x="50" y="56" width="620" height="140" rx="12"/>
+        <text class="vpc-l" x="166" y="184">Private subnet</text>
+        <rect class="vpc-box" x="80" y="86" width="130" height="64" rx="8"/>
+        <text class="vpc-t" x="145.0" y="123.0" text-anchor="middle">EC2 instance</text>
+        <rect class="vpc-pub" x="470" y="86" width="150" height="64" rx="8"/>
+        <text class="vpc-t" x="545.0" y="115.0" text-anchor="middle">Interface endpoint</text>
+        <text class="vpc-s" x="545.0" y="134.0" text-anchor="middle">an ENI in the subnet</text>
+
+        <path class="vpc-line" d="M210 118 H470" marker-start="url(#vpc-ep-a)" marker-end="url(#vpc-ep-a)"/>
+        <rect class="vpc-pub" x="240" y="226" width="190" height="56" rx="8"/>
+        <text class="vpc-t" x="335.0" y="251.0" text-anchor="middle">Gateway endpoint</text>
+        <text class="vpc-s" x="335.0" y="270.0" text-anchor="middle">a route table target</text>
+
+        <path class="vpc-line" d="M145 150 V254 H240" marker-start="url(#vpc-ep-a)" marker-end="url(#vpc-ep-a)"/>
+
+        <path class="vpc-nat" d="M545 150 V372" marker-start="url(#vpc-ep-n)" marker-end="url(#vpc-ep-n)"/>
+        <text class="vpc-s" x="558" y="262">most AWS services</text>
+        <path class="vpc-nat" d="M270 282 V372" marker-start="url(#vpc-ep-n)" marker-end="url(#vpc-ep-n)"/>
+        <path class="vpc-nat" d="M400 282 V372" marker-start="url(#vpc-ep-n)" marker-end="url(#vpc-ep-n)"/>
+        <text class="vpc-s" x="414" y="326">S3, DynamoDB only</text>
+
+        <rect class="vpc-box" x="212" y="372" width="116" height="50" rx="8"/>
+        <text class="vpc-t" x="270.0" y="402.0" text-anchor="middle">S3</text>
+        <rect class="vpc-box" x="344" y="372" width="116" height="50" rx="8"/>
+        <text class="vpc-t" x="402.0" y="402.0" text-anchor="middle">DynamoDB</text>
+        <rect class="vpc-box" x="490" y="372" width="110" height="50" rx="8"/>
+        <text class="vpc-t" x="545.0" y="402.0" text-anchor="middle">CloudWatch</text>
+
+        <text class="vpc-l" x="40" y="404">AWS services</text>
+        <text class="vpc-s" x="40" y="422">over the AWS network</text>
+
+      </svg><figcaption>A gateway endpoint serves S3 and DynamoDB, and an interface endpoint serves most other AWS services, all over the AWS private network.</figcaption></figure>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Reach S3 or DynamoDB from a private subnet without going over the internet → <strong>Gateway endpoint</strong>. Most other AWS services → <strong>Interface endpoint</strong>.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-privatelink-vpc-endpoint-services">AWS PrivateLink (VPC Endpoint Services)</h2>
+      <ul>
+      <li>PrivateLink allows you to connect a service running within your VPC to other VPCs directly and privately.
+      </li>
+      <li>Does not require VPC peering, internet gateway, NAT, route tables, etc.
+      </li>
+      <li>AWS PrivateLink is the most secure &amp; scalable way to expose a service to 1000s of VPCs.
+      </li>
+      <li>It requires a Network Load Balancer (service VPC) and an Elastic Network Interface (customer VPC).
+      </li></ul>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img" aria-labelledby="vpc-pl-t vpc-pl-d">
+        <title id="vpc-pl-t">AWS PrivateLink</title>
+        <desc id="vpc-pl-d">An application service in the service VPC sits behind a Network Load Balancer. AWS PrivateLink connects the load balancer privately to an Elastic Network Interface in the customer VPC, which the consumer application uses. No peering, internet gateway, NAT or route tables are needed.</desc>
+        <style>
+          .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+          .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+          .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+          .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .vpc-gw { fill: var(--accent, #0f766e); }
+          .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+          .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+          .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+          .vpc-mk { fill: var(--text-muted, #546967); }
+          .vpc-mka { fill: var(--accent, #0f766e); }
+          .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+          .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+          .vpc-badge { fill: var(--accent, #0f766e); }
+          .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+          .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+        </style>
+        <defs>
+          <marker id="vpc-pl-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+          <marker id="vpc-pl-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mka" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+
+
+        <rect class="vpc-vpc" x="20" y="36" width="300" height="196" rx="14"/>
+        <text class="vpc-l" x="38" y="62">Service VPC</text>
+        <rect class="vpc-box" x="36" y="100" width="120" height="70" rx="8"/>
+        <text class="vpc-t" x="96.0" y="132.0" text-anchor="middle">Application</text>
+        <text class="vpc-s" x="96.0" y="151.0" text-anchor="middle">service</text>
+        <rect class="vpc-box" x="184" y="100" width="120" height="70" rx="8"/>
+        <text class="vpc-t" x="244.0" y="132.0" text-anchor="middle">Network</text>
+        <text class="vpc-s" x="244.0" y="151.0" text-anchor="middle">Load Balancer</text>
+
+        <path class="vpc-line" d="M156 135 H184" marker-start="url(#vpc-pl-a)" marker-end="url(#vpc-pl-a)"/>
+        <rect class="vpc-vpc" x="400" y="36" width="300" height="196" rx="14"/>
+        <text class="vpc-l" x="418" y="62">Customer VPC</text>
+        <rect class="vpc-box" x="410" y="100" width="134" height="70" rx="8"/>
+        <text class="vpc-t" x="477.0" y="132.0" text-anchor="middle">Elastic Network</text>
+        <text class="vpc-s" x="477.0" y="151.0" text-anchor="middle">Interface (ENI)</text>
+        <rect class="vpc-box" x="562" y="100" width="124" height="70" rx="8"/>
+        <text class="vpc-t" x="624.0" y="132.0" text-anchor="middle">Consumer</text>
+        <text class="vpc-s" x="624.0" y="151.0" text-anchor="middle">application</text>
+
+        <path class="vpc-line" d="M544 135 H562" marker-start="url(#vpc-pl-a)" marker-end="url(#vpc-pl-a)"/>
+        <path class="vpc-nat" d="M304 135 H410" marker-start="url(#vpc-pl-n)" marker-end="url(#vpc-pl-n)"/>
+        <text class="vpc-l" x="360" y="124" text-anchor="middle">PrivateLink</text>
+        <text class="vpc-s" x="360" y="156" text-anchor="middle">private</text>
+        <text class="vpc-s" x="360" y="268" text-anchor="middle">No VPC peering, internet gateway, NAT or route tables needed.</text>
+
+      </svg><figcaption>A Network Load Balancer in the service VPC is linked privately to an Elastic Network Interface in the customer VPC.</figcaption></figure>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Expose your own service privately to thousands of other VPCs → <strong>PrivateLink</strong>.</p></aside>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 304" role="img" aria-labelledby="asg-t asg-d">
+  <title id="asg-t">Auto Scaling Group with a load balancer</title>
+  <desc id="asg-d">Web traffic reaches a load balancer, which forwards it to the EC2 instances of an Auto Scaling Group. Three instances are running and three more can be added or removed as the load changes.</desc>
+  <style>
+    .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+    .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+    .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+    .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+    .vpc-gw { fill: var(--accent, #0f766e); }
+    .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+    .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+    .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+    .vpc-mk { fill: var(--text-muted, #546967); }
+    .vpc-mka { fill: var(--accent, #0f766e); }
+    .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+    .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+    .vpc-badge { fill: var(--accent, #0f766e); }
+    .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+    .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+  </style>
+  <defs>
+    <marker id="asg-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <text class="vpc-l" x="390" y="22" text-anchor="middle">Web traffic</text>
+  <path class="vpc-line" d="M390 30 V64" marker-end="url(#asg-a)"/>
+  <rect class="vpc-gw" x="320" y="70" width="140" height="52" rx="10"/>
+  <text class="vpc-gwt" x="390" y="102" text-anchor="middle">Load Balancer</text>
+  <rect class="vpc-az" x="20" y="190" width="720" height="104" rx="12"/>
+  <path class="vpc-line" d="M390 124 L105 214" marker-end="url(#asg-a)"/>
+  <path class="vpc-line" d="M390 124 L215 214" marker-end="url(#asg-a)"/>
+  <path class="vpc-line" d="M390 124 L325 214" marker-end="url(#asg-a)"/>
+  <path class="vpc-line" d="M390 124 L475 214" stroke-dasharray="5 4" marker-end="url(#asg-a)"/>
+  <path class="vpc-line" d="M390 124 L585 214" stroke-dasharray="5 4" marker-end="url(#asg-a)"/>
+  <path class="vpc-line" d="M390 124 L695 214" stroke-dasharray="5 4" marker-end="url(#asg-a)"/>
+  <rect class="vpc-pub" x="60" y="216" width="90" height="46" rx="8"/>
+  <text class="vpc-s" x="105" y="244" text-anchor="middle">EC2 instance</text>
+  <rect class="vpc-pub" x="170" y="216" width="90" height="46" rx="8"/>
+  <text class="vpc-s" x="215" y="244" text-anchor="middle">EC2 instance</text>
+  <rect class="vpc-pub" x="280" y="216" width="90" height="46" rx="8"/>
+  <text class="vpc-s" x="325" y="244" text-anchor="middle">EC2 instance</text>
+  <rect x="430" y="216" width="90" height="46" rx="8" fill="none" stroke="var(--text-muted, #546967)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text class="vpc-s" x="475" y="244" text-anchor="middle">EC2 instance</text>
+  <rect x="540" y="216" width="90" height="46" rx="8" fill="none" stroke="var(--text-muted, #546967)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text class="vpc-s" x="585" y="244" text-anchor="middle">EC2 instance</text>
+  <rect x="650" y="216" width="90" height="46" rx="8" fill="none" stroke="var(--text-muted, #546967)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text class="vpc-s" x="695" y="244" text-anchor="middle">EC2 instance</text>
+  <text class="vpc-l" x="380" y="284" text-anchor="middle">Auto Scaling Group: scale out (add instances) or scale in (remove instances)</text>
+</svg>

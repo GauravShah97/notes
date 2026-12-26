@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-labelledby="se-t se-d">
+  <title id="se-t">S3 server-side and client-side encryption</title>
+  <desc id="se-d">With server-side encryption, which is the default, the user uploads a file and S3 encrypts it after receiving it. With client-side encryption, the user encrypts the file before uploading it to the bucket.</desc>
+  <style>
+    .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+    .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+    .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+    .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+    .vpc-gw { fill: var(--accent, #0f766e); }
+    .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+    .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+    .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+    .vpc-mk { fill: var(--text-muted, #546967); }
+    .vpc-mka { fill: var(--accent, #0f766e); }
+    .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+    .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+    .vpc-badge { fill: var(--accent, #0f766e); }
+    .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+    .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+  </style>
+  <defs>
+    <marker id="se-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <text class="vpc-l" x="180" y="22" text-anchor="middle">Server-side encryption (default)</text>
+  <rect class="vpc-box" x="120" y="40" width="120" height="44" rx="8"/>
+  <text class="vpc-t" x="180" y="67" text-anchor="middle">User</text>
+  <path class="vpc-line" d="M180 86 V162" marker-end="url(#se-a)"/>
+  <text class="vpc-s" x="170" y="128" text-anchor="end">upload</text>
+  <text class="vpc-s" x="192" y="112" text-anchor="start">Server encrypts the file</text>
+  <text class="vpc-s" x="192" y="128" text-anchor="start">after receiving it</text>
+  <rect class="vpc-az" x="40" y="166" width="280" height="130" rx="12"/>
+  <text class="vpc-l" x="180" y="188" text-anchor="middle">Amazon S3</text>
+  <rect class="vpc-pub" x="120" y="208" width="120" height="44" rx="8"/>
+  <text class="vpc-t" x="180" y="235" text-anchor="middle">Bucket</text>
+  <text class="vpc-s" x="180" y="276" text-anchor="middle">file is stored encrypted</text>
+  <text class="vpc-l" x="580" y="22" text-anchor="middle">Client-side encryption</text>
+  <rect class="vpc-box" x="520" y="40" width="120" height="44" rx="8"/>
+  <text class="vpc-t" x="580" y="67" text-anchor="middle">User</text>
+  <path class="vpc-line" d="M580 86 V162" marker-end="url(#se-a)"/>
+  <text class="vpc-s" x="570" y="128" text-anchor="end">upload</text>
+  <text class="vpc-s" x="592" y="112" text-anchor="start">User encrypts the file</text>
+  <text class="vpc-s" x="592" y="128" text-anchor="start">before uploading it</text>
+  <rect class="vpc-az" x="440" y="166" width="280" height="130" rx="12"/>
+  <text class="vpc-l" x="580" y="188" text-anchor="middle">Amazon S3</text>
+  <rect class="vpc-pub" x="520" y="208" width="120" height="44" rx="8"/>
+  <text class="vpc-t" x="580" y="235" text-anchor="middle">Bucket</text>
+  <text class="vpc-s" x="580" y="276" text-anchor="middle">file is stored encrypted</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 472" role="img" aria-labelledby="sec-t sec-d">
+  <title id="sec-t">What protects each layer: account, VPC, subnet and EC2 instance</title>
+  <desc id="sec-d">Four nested layers. The AWS account is protected by IAM, Organizations SCPs, CloudTrail and GuardDuty. Inside it the VPC is protected by Network Firewall, VPC Endpoints and VPC Flow Logs. Inside the VPC the subnet is protected by a Network ACL and its route table. Inside the subnet the EC2 instance is protected by a Security Group, an IAM role, Inspector and EBS encryption.</desc>
+  <style>
+    .sec-acc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+    .sec-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+    .sec-sub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+    .sec-ec2 { fill: var(--bg, #eaf3f2); stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+    .sec-chip { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.4; }
+    .sec-l { font: 700 14px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .sec-lg { font: 700 14px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+    .sec-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+    .sec-cn { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .sec-cs { font: 11px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+  </style>
+
+  <!-- account -->
+  <rect class="sec-acc" x="10" y="10" width="740" height="450" rx="14"/>
+  <text class="sec-l" x="26" y="32">AWS account</text>
+  <text class="sec-s" x="734" y="32" text-anchor="end">who can do what, and the audit trail</text>
+  <rect class="sec-chip" x="26" y="42" width="168" height="44" rx="8"/>
+  <text class="sec-cn" x="110.0" y="61" text-anchor="middle">IAM</text>
+  <text class="sec-cs" x="110.0" y="77" text-anchor="middle">users, roles, policies</text>
+  <rect class="sec-chip" x="206" y="42" width="168" height="44" rx="8"/>
+  <text class="sec-cn" x="290.0" y="61" text-anchor="middle">Organizations SCPs</text>
+  <text class="sec-cs" x="290.0" y="77" text-anchor="middle">limit whole accounts</text>
+  <rect class="sec-chip" x="386" y="42" width="168" height="44" rx="8"/>
+  <text class="sec-cn" x="470.0" y="61" text-anchor="middle">CloudTrail</text>
+  <text class="sec-cs" x="470.0" y="77" text-anchor="middle">logs every API call</text>
+  <rect class="sec-chip" x="566" y="42" width="168" height="44" rx="8"/>
+  <text class="sec-cn" x="650.0" y="61" text-anchor="middle">GuardDuty</text>
+  <text class="sec-cs" x="650.0" y="77" text-anchor="middle">detects threats</text>
+
+  <!-- VPC -->
+  <rect class="sec-vpc" x="30" y="104" width="700" height="332" rx="12"/>
+  <text class="sec-l" x="46" y="126">VPC</text>
+  <text class="sec-s" x="714" y="126" text-anchor="end">what enters, leaves and travels inside the network</text>
+  <rect class="sec-chip" x="46" y="136" width="214" height="44" rx="8"/>
+  <text class="sec-cn" x="153.0" y="155" text-anchor="middle">Network Firewall</text>
+  <text class="sec-cs" x="153.0" y="171" text-anchor="middle">inspects traffic in and out</text>
+  <rect class="sec-chip" x="273" y="136" width="214" height="44" rx="8"/>
+  <text class="sec-cn" x="380.0" y="155" text-anchor="middle">VPC Endpoints</text>
+  <text class="sec-cs" x="380.0" y="171" text-anchor="middle">reach AWS services privately</text>
+  <rect class="sec-chip" x="500" y="136" width="214" height="44" rx="8"/>
+  <text class="sec-cn" x="607.0" y="155" text-anchor="middle">VPC Flow Logs</text>
+  <text class="sec-cs" x="607.0" y="171" text-anchor="middle">records IP traffic</text>
+
+  <!-- subnet -->
+  <rect class="sec-sub" x="50" y="198" width="660" height="214" rx="12"/>
+  <text class="sec-l" x="66" y="220">Subnet</text>
+  <text class="sec-s" x="694" y="220" text-anchor="end">every instance in the subnet</text>
+  <rect class="sec-chip" x="66" y="230" width="308" height="44" rx="8"/>
+  <text class="sec-cn" x="220.0" y="249" text-anchor="middle">Network ACL</text>
+  <text class="sec-cs" x="220.0" y="265" text-anchor="middle">stateless, allow and deny rules</text>
+  <rect class="sec-chip" x="386" y="230" width="308" height="44" rx="8"/>
+  <text class="sec-cn" x="540.0" y="249" text-anchor="middle">Route table</text>
+  <text class="sec-cs" x="540.0" y="265" text-anchor="middle">controls where traffic can go</text>
+
+  <!-- EC2 -->
+  <rect class="sec-ec2" x="70" y="292" width="620" height="96" rx="12"/>
+  <text class="sec-lg" x="86" y="314">EC2 instance</text>
+  <text class="sec-s" x="674" y="314" text-anchor="end">one instance and its data</text>
+  <rect class="sec-chip" x="86" y="324" width="138" height="44" rx="8"/>
+  <text class="sec-cn" x="155.0" y="343" text-anchor="middle">Security Group</text>
+  <text class="sec-cs" x="155.0" y="359" text-anchor="middle">stateful firewall</text>
+  <rect class="sec-chip" x="236" y="324" width="138" height="44" rx="8"/>
+  <text class="sec-cn" x="305.0" y="343" text-anchor="middle">IAM role</text>
+  <text class="sec-cs" x="305.0" y="359" text-anchor="middle">AWS access without keys</text>
+  <rect class="sec-chip" x="386" y="324" width="138" height="44" rx="8"/>
+  <text class="sec-cn" x="455.0" y="343" text-anchor="middle">Inspector</text>
+  <text class="sec-cs" x="455.0" y="359" text-anchor="middle">scans for vulnerabilities</text>
+  <rect class="sec-chip" x="536" y="324" width="138" height="44" rx="8"/>
+  <text class="sec-cn" x="605.0" y="343" text-anchor="middle">EBS encryption</text>
+  <text class="sec-cs" x="605.0" y="359" text-anchor="middle">data at rest, KMS</text>
+</svg>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 460" role="img" aria-labelledby="ci-tt ci-dd">
+  <title id="ci-tt">How applications talk to each other in AWS</title>
+  <desc id="ci-dd">A direct synchronous call can be overloaded by traffic spikes. To decouple, a producer sends messages to an SQS queue and consumers pull them. SNS publishes one message to a topic and every subscriber gets it. Kinesis Data Streams carries real-time data and Data Firehose loads it into S3, Redshift or OpenSearch. Amazon MQ replaces RabbitMQ or ActiveMQ brokers. Step Functions orchestrates a visual workflow across services.</desc>
+  <style>
+    .ci-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .ci-pick { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.6; }
+    .ci-plain { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+    .ci-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .ci-mk { fill: var(--text-muted, #546967); }
+    .ci-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .ci-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .ci-pn { font: 600 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .ci-cs { font: 11.5px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+  </style>
+  <defs>
+    <marker id="ci-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ci-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <text class="ci-h" x="110" y="32" text-anchor="middle">What you need</text>
+  <text class="ci-h" x="225" y="32">How the message flows (highlighted: the AWS service)</text>
+
+  <rect class="ci-box" x="20" y="44" width="180" height="56" rx="10"/>
+  <text class="ci-t" x="110" y="70" text-anchor="middle">Direct call</text>
+  <text class="ci-cs" x="110" y="86" text-anchor="middle">synchronous</text>
+  <path class="ci-line" d="M200 72 H225" marker-end="url(#ci-a)"/>
+  <rect class="ci-plain" x="225" y="47" width="140" height="50" rx="10"/>
+  <text class="ci-pn" x="295" y="69" text-anchor="middle">Application</text>
+  <text class="ci-cs" x="295" y="86" text-anchor="middle">sender</text>
+  <path class="ci-line" d="M365 72 H391" marker-end="url(#ci-a)"/>
+  <rect class="ci-plain" x="391" y="47" width="140" height="50" rx="10"/>
+  <text class="ci-pn" x="461" y="69" text-anchor="middle">Application</text>
+  <text class="ci-cs" x="461" y="86" text-anchor="middle">receiver</text>
+  <text class="ci-cs" x="557" y="76">traffic spikes can overload the receiver</text>
+
+  <rect class="ci-box" x="20" y="112" width="180" height="56" rx="10"/>
+  <text class="ci-t" x="110" y="138" text-anchor="middle">Decouple</text>
+  <text class="ci-cs" x="110" y="154" text-anchor="middle">queue, consumers pull</text>
+  <path class="ci-line" d="M200 140 H225" marker-end="url(#ci-a)"/>
+  <rect class="ci-plain" x="225" y="115" width="140" height="50" rx="10"/>
+  <text class="ci-pn" x="295" y="137" text-anchor="middle">Producer</text>
+  <text class="ci-cs" x="295" y="154" text-anchor="middle">sends messages</text>
+  <path class="ci-line" d="M365 140 H391" marker-end="url(#ci-a)"/>
+  <rect class="ci-pick" x="391" y="115" width="140" height="50" rx="10"/>
+  <text class="ci-pn" x="461" y="137" text-anchor="middle">SQS queue</text>
+  <text class="ci-cs" x="461" y="154" text-anchor="middle">4 days, up to 14</text>
+  <path class="ci-line" d="M531 140 H557" marker-end="url(#ci-a)"/>
+  <rect class="ci-plain" x="557" y="115" width="140" height="50" rx="10"/>
+  <text class="ci-pn" x="627" y="137" text-anchor="middle">Consumers</text>
+  <text class="ci-cs" x="627" y="154" text-anchor="middle">read, then delete</text>
+
+  <rect class="ci-box" x="20" y="180" width="180" height="56" rx="10"/>
+  <text class="ci-t" x="110" y="206" text-anchor="middle">One to many</text>
+  <text class="ci-cs" x="110" y="222" text-anchor="middle">pub/sub, push</text>
+  <path class="ci-line" d="M200 208 H225" marker-end="url(#ci-a)"/>
+  <rect class="ci-plain" x="225" y="183" width="150" height="50" rx="10"/>
+  <text class="ci-pn" x="300" y="205" text-anchor="middle">Publisher</text>
+  <text class="ci-cs" x="300" y="222" text-anchor="middle">sends to one topic</text>
+  <path class="ci-line" d="M375 208 H401" marker-end="url(#ci-a)"/>
+  <rect class="ci-pick" x="401" y="183" width="140" height="50" rx="10"/>
+  <text class="ci-pn" x="471" y="205" text-anchor="middle">SNS topic</text>
+  <text class="ci-cs" x="471" y="222" text-anchor="middle">pub/sub</text>
+  <path class="ci-line" d="M541 208 H567" marker-end="url(#ci-a)"/>
+  <rect class="ci-plain" x="567" y="183" width="170" height="50" rx="10"/>
+  <text class="ci-pn" x="652" y="205" text-anchor="middle">Subscribers</text>
+  <text class="ci-cs" x="652" y="222" text-anchor="middle">each gets every message</text>
+
+  <rect class="ci-box" x="20" y="248" width="180" height="56" rx="10"/>
+  <text class="ci-t" x="110" y="274" text-anchor="middle">Streaming data</text>
+  <text class="ci-cs" x="110" y="290" text-anchor="middle">real time</text>
+  <path class="ci-line" d="M200 276 H225" marker-end="url(#ci-a)"/>
+  <rect class="ci-pick" x="225" y="251" width="140" height="50" rx="10"/>
+  <text class="ci-pn" x="295" y="273" text-anchor="middle">Data Streams</text>
+  <text class="ci-cs" x="295" y="290" text-anchor="middle">real-time stream</text>
+  <path class="ci-line" d="M365 276 H391" marker-end="url(#ci-a)"/>
+  <rect class="ci-pick" x="391" y="251" width="140" height="50" rx="10"/>
+  <text class="ci-pn" x="461" y="273" text-anchor="middle">Data Firehose</text>
+  <text class="ci-cs" x="461" y="290" text-anchor="middle">loads the data</text>
+  <path class="ci-line" d="M531 276 H557" marker-end="url(#ci-a)"/>
+  <rect class="ci-plain" x="557" y="251" width="180" height="50" rx="10"/>
+  <text class="ci-pn" x="647" y="273" text-anchor="middle">S3, Redshift, OpenSearch</text>
+  <text class="ci-cs" x="647" y="290" text-anchor="middle">destinations</text>
+
+  <rect class="ci-box" x="20" y="316" width="180" height="56" rx="10"/>
+  <text class="ci-t" x="110" y="342" text-anchor="middle">RabbitMQ / ActiveMQ</text>
+  <text class="ci-cs" x="110" y="358" text-anchor="middle">move on-premises apps</text>
+  <path class="ci-line" d="M200 344 H225" marker-end="url(#ci-a)"/>
+  <rect class="ci-plain" x="225" y="319" width="140" height="50" rx="10"/>
+  <text class="ci-pn" x="295" y="341" text-anchor="middle">On-premises app</text>
+  <text class="ci-cs" x="295" y="358" text-anchor="middle">uses a broker</text>
+  <path class="ci-line" d="M365 344 H391" marker-end="url(#ci-a)"/>
+  <rect class="ci-pick" x="391" y="319" width="170" height="50" rx="10"/>
+  <text class="ci-pn" x="476" y="341" text-anchor="middle">Amazon MQ</text>
+  <text class="ci-cs" x="476" y="358" text-anchor="middle">managed message broker</text>
+  <text class="ci-cs" x="587" y="348">queue and topic features</text>
+
+  <rect class="ci-box" x="20" y="384" width="180" height="56" rx="10"/>
+  <text class="ci-t" x="110" y="410" text-anchor="middle">Workflow</text>
+  <text class="ci-cs" x="110" y="426" text-anchor="middle">orchestrate steps</text>
+  <path class="ci-line" d="M200 412 H225" marker-end="url(#ci-a)"/>
+  <rect class="ci-pick" x="225" y="387" width="140" height="50" rx="10"/>
+  <text class="ci-pn" x="295" y="409" text-anchor="middle">Step Functions</text>
+  <text class="ci-cs" x="295" y="426" text-anchor="middle">visual workflow</text>
+  <path class="ci-line" d="M365 412 H391" marker-end="url(#ci-a)"/>
+  <rect class="ci-plain" x="391" y="387" width="170" height="50" rx="10"/>
+  <text class="ci-pn" x="476" y="409" text-anchor="middle">Your services</text>
+  <text class="ci-cs" x="476" y="426" text-anchor="middle">Lambda, EC2, ECS, SQS...</text>
+  <text class="ci-cs" x="587" y="416">human approval possible</text>
+</svg>

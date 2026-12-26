@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 245" role="img" aria-labelledby="mg-t mg-d">
+  <title id="mg-t">AWS Application Migration Service</title>
+  <desc id="mg-d">An AWS Replication Agent on the corporate data center or another cloud continuously replicates OS, apps and database disks to low-cost staging EC2 instances and EBS volumes. At cutover the target production instances take over.</desc>
+  <style>
+    .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+    .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+    .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+    .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+    .vpc-gw { fill: var(--accent, #0f766e); }
+    .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+    .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+    .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+    .vpc-mk { fill: var(--text-muted, #546967); }
+    .vpc-mka { fill: var(--accent, #0f766e); }
+    .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+    .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+    .vpc-badge { fill: var(--accent, #0f766e); }
+    .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+    .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+  </style>
+  <defs>
+    <marker id="mg-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="vpc-vpc" x="10" y="30" width="300" height="200" rx="12"/>
+  <text class="vpc-l" x="30" y="52" text-anchor="start">Corporate data center / any cloud</text>
+  <rect class="vpc-box" x="30" y="70" width="60" height="28" rx="8"/>
+  <text class="vpc-s" x="60" y="89" text-anchor="middle">OS</text>
+  <rect class="vpc-box" x="30" y="106" width="60" height="28" rx="8"/>
+  <text class="vpc-s" x="60" y="125" text-anchor="middle">Apps</text>
+  <rect class="vpc-box" x="30" y="142" width="60" height="28" rx="8"/>
+  <text class="vpc-s" x="60" y="161" text-anchor="middle">DB</text>
+  <text class="vpc-s" x="60" y="196" text-anchor="middle">Disks</text>
+  <rect class="vpc-box" x="160" y="100" width="130" height="60" rx="8"/>
+  <text class="vpc-t" x="225.0" y="122" text-anchor="middle">AWS Replication</text>
+  <text class="vpc-s" x="225.0" y="142" text-anchor="middle">Agent</text>
+  <path class="vpc-line" d="M92 120 H158" marker-end="url(#mg-a)"/>
+  <rect class="vpc-vpc" x="390" y="30" width="500" height="200" rx="12"/>
+  <text class="vpc-l" x="410" y="52" text-anchor="start">AWS Cloud: Application Migration Service</text>
+  <rect class="vpc-pub" x="410" y="80" width="210" height="120" rx="8"/>
+  <text class="vpc-t" x="515.0" y="102" text-anchor="middle">Staging</text>
+  <text class="vpc-s" x="515.0" y="122" text-anchor="middle">Low-cost EC2 instances</text>
+  <text class="vpc-s" x="515.0" y="138" text-anchor="middle">&amp; EBS volumes</text>
+  <rect class="vpc-pub" x="680" y="80" width="190" height="120" rx="8"/>
+  <text class="vpc-t" x="775.0" y="102" text-anchor="middle">Production</text>
+  <text class="vpc-s" x="775.0" y="122" text-anchor="middle">Target EC2 instances</text>
+  <text class="vpc-s" x="775.0" y="138" text-anchor="middle">&amp; EBS volumes</text>
+  <path class="vpc-line" d="M292 130 H408" marker-end="url(#mg-a)"/>
+  <text class="vpc-l" x="350" y="112" text-anchor="middle">continuous</text>
+  <text class="vpc-l" x="350" y="126" text-anchor="middle">replication</text>
+  <path class="vpc-line" d="M622 140 H678" marker-end="url(#mg-a)"/>
+  <text class="vpc-l" x="650" y="128" text-anchor="middle">cutover</text>
+</svg>

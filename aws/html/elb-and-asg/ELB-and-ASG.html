@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Load Balancers and Auto Scaling Groups | AWS Certified Cloud Practitioner (CLF-C02)</title>
+  <meta name="description" content="Load Balancers and Auto Scaling Groups, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../notes.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / ELB and ASG / Load Balancers and Auto Scaling Groups</div>
+        <div class="title-row"><h1>Load Balancers and Auto Scaling Groups</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card">
+      <h2 id="load-balancers">Load Balancers</h2>
+      <ul>
+      <li>Load balancers are servers that forward internet traffic to multiple servers (EC2 instances) downstream.
+      </li>
+      <li>They expose a single point of access (DNS) to your application.
+      </li>
+      <li>Seamlessly handle failures of downstream instances.
+      </li>
+      <li>Do regular health checks on your instances.
+      </li>
+      <li>Provide SSL (Secure Sockets Layer) termination (HTTPS) for your websites.
+      </li>
+      <li>High availability across zones.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="elastic-load-balancer">Elastic Load Balancer</h2>
+      <ul>
+      <li>An ELB (Elastic Load Balancer) is a managed load balancer:
+      <ul>
+      <li>AWS guarantees that it will be working.
+      </li>
+      <li>AWS takes care of upgrades, maintenance and high availability.
+      </li>
+      <li>AWS provides only a few configuration knobs.
+      </li></ul>
+      </li>
+      <li>It costs less to set up your own load balancer, but it will take a lot more effort on your end (maintenance, integrations).
+      </li></ul>
+      <p>There are 4 kinds of load balancers offered by AWS:</p>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Load Balancer</th><th>Layer</th><th>Protocols</th><th>Key features</th></tr></thead>
+      <tbody>
+      <tr><td><strong>Application Load Balancer (ALB)</strong></td><td>Layer 7</td><td>HTTP / HTTPS / gRPC only</td><td>HTTP routing features, static DNS (URL).</td></tr>
+      <tr><td><strong>Network Load Balancer (NLB)</strong></td><td>Layer 4</td><td>TCP / UDP</td><td>Ultra-high performance: millions of requests per second. Static IP through Elastic IP.</td></tr>
+      <tr><td><strong>Gateway Load Balancer (GWLB)</strong></td><td>Layer 3</td><td>GENEVE protocol on IP packets</td><td>Routes traffic to firewalls that you manage on EC2 instances, intrusion detection.</td></tr>
+      <tr><td><strong>Classic Load Balancer</strong></td><td>Layer 4 &amp; 7</td><td>N/A</td><td>Retired in 2023.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>HTTP or HTTPS routing (Layer 7) → <strong>ALB</strong>. Extreme performance, TCP or UDP, or a static IP → <strong>NLB</strong>. Sending traffic through third-party firewalls or intrusion detection → <strong>GWLB</strong>.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="auto-scaling-group">Auto Scaling Group</h2>
+      <ul>
+      <li>An Auto Scaling Group (ASG) implements elasticity for your application, across multiple AZs.
+      </li>
+      <li>In real life, the load on your websites and applications can change. The goal of an ASG is to:
+      <ul>
+      <li>Scale out (add EC2 instances) to match an increased load.
+      </li>
+      <li>Scale in (remove EC2 instances) to match a decreased load.
+      </li>
+      <li>Ensure we have a minimum and a maximum number of machines running.
+      </li>
+      <li>Automatically register new instances to a load balancer.
+      </li>
+      <li>Replace unhealthy instances.
+      </li></ul>
+      </li>
+      <li><strong>Cost savings</strong>: only run at an optimal capacity (principle of the cloud).
+      </li></ul>
+      <h3 id="auto-scaling-group-in-aws-with-load-balancer">Auto Scaling Group in AWS With Load Balancer</h3>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 304" role="img" aria-labelledby="asg-t asg-d">
+        <title id="asg-t">Auto Scaling Group with a load balancer</title>
+        <desc id="asg-d">Web traffic reaches a load balancer, which forwards it to the EC2 instances of an Auto Scaling Group. Three instances are running and three more can be added or removed as the load changes.</desc>
+        <style>
+          .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+          .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+          .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+          .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .vpc-gw { fill: var(--accent, #0f766e); }
+          .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+          .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+          .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+          .vpc-mk { fill: var(--text-muted, #546967); }
+          .vpc-mka { fill: var(--accent, #0f766e); }
+          .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+          .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+          .vpc-badge { fill: var(--accent, #0f766e); }
+          .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+          .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+        </style>
+        <defs>
+          <marker id="asg-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+        <text class="vpc-l" x="390" y="22" text-anchor="middle">Web traffic</text>
+        <path class="vpc-line" d="M390 30 V64" marker-end="url(#asg-a)"/>
+        <rect class="vpc-gw" x="320" y="70" width="140" height="52" rx="10"/>
+        <text class="vpc-gwt" x="390" y="102" text-anchor="middle">Load Balancer</text>
+        <rect class="vpc-az" x="20" y="190" width="720" height="104" rx="12"/>
+        <path class="vpc-line" d="M390 124 L105 214" marker-end="url(#asg-a)"/>
+        <path class="vpc-line" d="M390 124 L215 214" marker-end="url(#asg-a)"/>
+        <path class="vpc-line" d="M390 124 L325 214" marker-end="url(#asg-a)"/>
+        <path class="vpc-line" d="M390 124 L475 214" stroke-dasharray="5 4" marker-end="url(#asg-a)"/>
+        <path class="vpc-line" d="M390 124 L585 214" stroke-dasharray="5 4" marker-end="url(#asg-a)"/>
+        <path class="vpc-line" d="M390 124 L695 214" stroke-dasharray="5 4" marker-end="url(#asg-a)"/>
+        <rect class="vpc-pub" x="60" y="216" width="90" height="46" rx="8"/>
+        <text class="vpc-s" x="105" y="244" text-anchor="middle">EC2 instance</text>
+        <rect class="vpc-pub" x="170" y="216" width="90" height="46" rx="8"/>
+        <text class="vpc-s" x="215" y="244" text-anchor="middle">EC2 instance</text>
+        <rect class="vpc-pub" x="280" y="216" width="90" height="46" rx="8"/>
+        <text class="vpc-s" x="325" y="244" text-anchor="middle">EC2 instance</text>
+        <rect x="430" y="216" width="90" height="46" rx="8" fill="none" stroke="var(--text-muted, #546967)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text class="vpc-s" x="475" y="244" text-anchor="middle">EC2 instance</text>
+        <rect x="540" y="216" width="90" height="46" rx="8" fill="none" stroke="var(--text-muted, #546967)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text class="vpc-s" x="585" y="244" text-anchor="middle">EC2 instance</text>
+        <rect x="650" y="216" width="90" height="46" rx="8" fill="none" stroke="var(--text-muted, #546967)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text class="vpc-s" x="695" y="244" text-anchor="middle">EC2 instance</text>
+        <text class="vpc-l" x="380" y="284" text-anchor="middle">Auto Scaling Group: scale out (add instances) or scale in (remove instances)</text>
+      </svg><figcaption>Auto Scaling Group with a load balancer: web traffic is spread across running instances, and more instances are added or removed as the load changes</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="auto-scaling-groups-scaling-strategies">Auto Scaling Groups: Scaling Strategies</h2>
+      <h3 id="1-manual-scaling">1. Manual Scaling</h3>
+      <ul>
+      <li>Update the size of an ASG manually.
+      </li></ul>
+      <h3 id="2-dynamic-scaling">2. Dynamic Scaling</h3>
+      <ul>
+      <li>Respond to changing demand.
+      </li></ul>
+      <h4 id="i-simple--step-scaling">i. Simple / Step Scaling</h4>
+      <ul>
+      <li>When a CloudWatch alarm is triggered (example CPU &gt; 70%), then add 2 units.
+      </li>
+      <li>When a CloudWatch alarm is triggered (example CPU &lt; 30%), then remove 1.
+      </li></ul>
+      <h4 id="ii-target-tracking-scaling">ii. Target Tracking Scaling</h4>
+      <ul>
+      <li><strong>Example</strong>: I want the average ASG CPU to stay at ~40%.
+      </li></ul>
+      <h4 id="iii-scheduled-scaling">iii. Scheduled Scaling</h4>
+      <ul>
+      <li>Anticipate a scaling based on known usage patterns.
+      </li>
+      <li><strong>Example</strong>: increase the min. capacity to 10 at 5 pm on Fridays.
+      </li></ul>
+      <h4 id="iv-predictive-scaling">iv. Predictive Scaling</h4>
+      <ul>
+      <li>Uses Machine Learning to predict future traffic ahead of time.
+      </li>
+      <li>Automatically provisions the right number of EC2 instances in advance.
+      </li>
+      <li>Useful when your load has predictable time-based patterns.
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Known peak at a fixed time → <strong>Scheduled scaling</strong>. Keep a metric like CPU at a target value → <strong>Target tracking</strong>. Learn the traffic pattern and scale ahead of time → <strong>Predictive scaling</strong>.</p></aside>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" role="img" aria-labelledby="db-tt db-dd">
+  <title id="db-tt">AWS database services grouped by purpose</title>
+  <desc id="db-dd">Five groups. Relational: RDS, Aurora and Aurora Serverless. NoSQL: DynamoDB and DocumentDB. Caching: ElastiCache and DAX. Other: Neptune, Timestream, Managed Blockchain and DMS. Analytics: Redshift, EMR, Athena, Quick Sight and Glue.</desc>
+  <style>
+    .db-row { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+    .db-chip { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.4; }
+    .db-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .db-l { font: 700 15px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .db-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+    .db-cn { font: 600 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .db-cs { font: 11px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+  </style>
+  <text class="db-h" x="36" y="30">Type</text>
+  <text class="db-h" x="200" y="30">AWS services</text>
+
+  <rect class="db-row" x="20" y="44" width="740" height="62" rx="10"/>
+  <text class="db-l" x="36" y="71">Relational</text>
+  <text class="db-s" x="36" y="89">fixed schema, SQL</text>
+  <rect class="db-chip" x="200" y="53" width="173.333" height="44" rx="8"/>
+  <text class="db-cn" x="286.667" y="72" text-anchor="middle">RDS</text>
+  <text class="db-cs" x="286.667" y="88" text-anchor="middle">managed SQL</text>
+  <rect class="db-chip" x="383.333" y="53" width="173.333" height="44" rx="8"/>
+  <text class="db-cn" x="470" y="72" text-anchor="middle">Aurora</text>
+  <text class="db-cs" x="470" y="88" text-anchor="middle">AWS-optimized</text>
+  <rect class="db-chip" x="566.667" y="53" width="173.333" height="44" rx="8"/>
+  <text class="db-cn" x="653.333" y="72" text-anchor="middle">Aurora Serverless</text>
+  <text class="db-cs" x="653.333" y="88" text-anchor="middle">auto scaling</text>
+
+  <rect class="db-row" x="20" y="118" width="740" height="62" rx="10"/>
+  <text class="db-l" x="36" y="145">NoSQL</text>
+  <text class="db-s" x="36" y="163">flexible schema</text>
+  <rect class="db-chip" x="200" y="127" width="265" height="44" rx="8"/>
+  <text class="db-cn" x="332.5" y="146" text-anchor="middle">DynamoDB</text>
+  <text class="db-cs" x="332.5" y="162" text-anchor="middle">key/value, serverless</text>
+  <rect class="db-chip" x="475" y="127" width="265" height="44" rx="8"/>
+  <text class="db-cn" x="607.5" y="146" text-anchor="middle">DocumentDB</text>
+  <text class="db-cs" x="607.5" y="162" text-anchor="middle">MongoDB compatible</text>
+
+  <rect class="db-row" x="20" y="192" width="740" height="62" rx="10"/>
+  <text class="db-l" x="36" y="219">Caching</text>
+  <text class="db-s" x="36" y="237">in memory, cuts DB load</text>
+  <rect class="db-chip" x="200" y="201" width="265" height="44" rx="8"/>
+  <text class="db-cn" x="332.5" y="220" text-anchor="middle">ElastiCache</text>
+  <text class="db-cs" x="332.5" y="236" text-anchor="middle">Redis, Valkey, Memcached</text>
+  <rect class="db-chip" x="475" y="201" width="265" height="44" rx="8"/>
+  <text class="db-cn" x="607.5" y="220" text-anchor="middle">DAX</text>
+  <text class="db-cs" x="607.5" y="236" text-anchor="middle">cache for DynamoDB</text>
+
+  <rect class="db-row" x="20" y="266" width="740" height="62" rx="10"/>
+  <text class="db-l" x="36" y="293">Other</text>
+  <text class="db-s" x="36" y="311">special purpose</text>
+  <rect class="db-chip" x="200" y="275" width="127.5" height="44" rx="8"/>
+  <text class="db-cn" x="263.75" y="294" text-anchor="middle">Neptune</text>
+  <text class="db-cs" x="263.75" y="310" text-anchor="middle">graph</text>
+  <rect class="db-chip" x="337.5" y="275" width="127.5" height="44" rx="8"/>
+  <text class="db-cn" x="401.25" y="294" text-anchor="middle">Timestream</text>
+  <text class="db-cs" x="401.25" y="310" text-anchor="middle">time series</text>
+  <rect class="db-chip" x="475" y="275" width="127.5" height="44" rx="8"/>
+  <text class="db-cn" x="538.75" y="294" text-anchor="middle">Managed Blockchain</text>
+  <text class="db-cs" x="538.75" y="310" text-anchor="middle">blockchain networks</text>
+  <rect class="db-chip" x="612.5" y="275" width="127.5" height="44" rx="8"/>
+  <text class="db-cn" x="676.25" y="294" text-anchor="middle">DMS</text>
+  <text class="db-cs" x="676.25" y="310" text-anchor="middle">migrate databases</text>
+
+  <rect class="db-row" x="20" y="340" width="740" height="62" rx="10"/>
+  <text class="db-l" x="36" y="367">Analytics</text>
+  <text class="db-s" x="36" y="385">query and report</text>
+  <rect class="db-chip" x="200" y="349" width="100" height="44" rx="8"/>
+  <text class="db-cn" x="250" y="368" text-anchor="middle">Redshift</text>
+  <text class="db-cs" x="250" y="384" text-anchor="middle">data warehouse</text>
+  <rect class="db-chip" x="310" y="349" width="100" height="44" rx="8"/>
+  <text class="db-cn" x="360" y="368" text-anchor="middle">EMR</text>
+  <text class="db-cs" x="360" y="384" text-anchor="middle">Hadoop, Spark</text>
+  <rect class="db-chip" x="420" y="349" width="100" height="44" rx="8"/>
+  <text class="db-cn" x="470" y="368" text-anchor="middle">Athena</text>
+  <text class="db-cs" x="470" y="384" text-anchor="middle">SQL on S3</text>
+  <rect class="db-chip" x="530" y="349" width="100" height="44" rx="8"/>
+  <text class="db-cn" x="580" y="368" text-anchor="middle">Quick Sight</text>
+  <text class="db-cs" x="580" y="384" text-anchor="middle">dashboards</text>
+  <rect class="db-chip" x="640" y="349" width="100" height="44" rx="8"/>
+  <text class="db-cn" x="690" y="368" text-anchor="middle">Glue</text>
+  <text class="db-cs" x="690" y="384" text-anchor="middle">ETL</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" role="img" aria-labelledby="oc-tt oc-dd">
+  <title id="oc-tt">Which AWS service runs which kind of code, beyond plain EC2</title>
+  <desc id="oc-dd">Docker containers are stored in ECR and run on ECS where you manage the EC2 instances, on Fargate with no servers, or on EKS for Kubernetes. A short event-driven function runs in Lambda, with API Gateway as the REST front door. Long batch jobs packaged as Docker images go to AWS Batch, which runs them on ECS, EKS or Fargate. A simple website with predictable price fits Lightsail.</desc>
+  <style>
+    .oc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .oc-pick { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.6; }
+    .oc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .oc-mk { fill: var(--text-muted, #546967); }
+    .oc-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .oc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .oc-pn { font: 600 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .oc-cs { font: 11.5px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+  </style>
+  <defs>
+    <marker id="oc-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="oc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <text class="oc-h" x="110" y="32" text-anchor="middle">What you have</text>
+  <text class="oc-h" x="225" y="32">What runs it</text>
+
+  <rect class="oc-box" x="20" y="44" width="180" height="66" rx="10"/>
+  <text class="oc-t" x="110" y="75" text-anchor="middle">Docker containers</text>
+  <text class="oc-cs" x="110" y="92" text-anchor="middle">packaged apps</text>
+  <path class="oc-line" d="M200 77 H225" marker-end="url(#oc-a)"/>
+  <rect class="oc-pick" x="225" y="52" width="112" height="50" rx="10"/>
+  <text class="oc-pn" x="281" y="74" text-anchor="middle">ECR</text>
+  <text class="oc-cs" x="281" y="91" text-anchor="middle">stores images</text>
+  <path class="oc-line" d="M337 77 H363" marker-end="url(#oc-a)"/>
+  <rect class="oc-pick" x="363" y="52" width="112" height="50" rx="10"/>
+  <text class="oc-pn" x="419" y="74" text-anchor="middle">ECS</text>
+  <text class="oc-cs" x="419" y="91" text-anchor="middle">you manage EC2</text>
+  <text class="oc-cs" x="488" y="81" text-anchor="middle">or</text>
+  <rect class="oc-pick" x="501" y="52" width="112" height="50" rx="10"/>
+  <text class="oc-pn" x="557" y="74" text-anchor="middle">Fargate</text>
+  <text class="oc-cs" x="557" y="91" text-anchor="middle">no servers</text>
+  <text class="oc-cs" x="626" y="81" text-anchor="middle">or</text>
+  <rect class="oc-pick" x="639" y="52" width="112" height="50" rx="10"/>
+  <text class="oc-pn" x="695" y="74" text-anchor="middle">EKS</text>
+  <text class="oc-cs" x="695" y="91" text-anchor="middle">Kubernetes</text>
+
+  <rect class="oc-box" x="20" y="128" width="180" height="66" rx="10"/>
+  <text class="oc-t" x="110" y="159" text-anchor="middle">Short function</text>
+  <text class="oc-cs" x="110" y="176" text-anchor="middle">event-driven, up to 15 min</text>
+  <path class="oc-line" d="M200 161 H225" marker-end="url(#oc-a)"/>
+  <rect class="oc-pick" x="225" y="136" width="112" height="50" rx="10"/>
+  <text class="oc-pn" x="281" y="158" text-anchor="middle">API Gateway</text>
+  <text class="oc-cs" x="281" y="175" text-anchor="middle">REST front door</text>
+  <path class="oc-line" d="M337 161 H363" marker-end="url(#oc-a)"/>
+  <rect class="oc-pick" x="363" y="136" width="112" height="50" rx="10"/>
+  <text class="oc-pn" x="419" y="158" text-anchor="middle">Lambda</text>
+  <text class="oc-cs" x="419" y="175" text-anchor="middle">serverless code</text>
+
+  <rect class="oc-box" x="20" y="212" width="180" height="66" rx="10"/>
+  <text class="oc-t" x="110" y="243" text-anchor="middle">Long batch jobs</text>
+  <text class="oc-cs" x="110" y="260" text-anchor="middle">packaged as Docker images</text>
+  <path class="oc-line" d="M200 245 H225" marker-end="url(#oc-a)"/>
+  <rect class="oc-pick" x="225" y="220" width="130" height="50" rx="10"/>
+  <text class="oc-pn" x="290" y="242" text-anchor="middle">AWS Batch</text>
+  <text class="oc-cs" x="290" y="259" text-anchor="middle">launches the compute</text>
+  <path class="oc-line" d="M355 245 H381" marker-end="url(#oc-a)"/>
+  <rect class="oc-pick" x="381" y="220" width="150" height="50" rx="10"/>
+  <text class="oc-pn" x="456" y="242" text-anchor="middle">ECS / EKS / Fargate</text>
+  <text class="oc-cs" x="456" y="259" text-anchor="middle">runs the Docker job</text>
+
+  <rect class="oc-box" x="20" y="296" width="180" height="66" rx="10"/>
+  <text class="oc-t" x="110" y="327" text-anchor="middle">Simple website</text>
+  <text class="oc-cs" x="110" y="344" text-anchor="middle">little cloud experience</text>
+  <path class="oc-line" d="M200 329 H225" marker-end="url(#oc-a)"/>
+  <rect class="oc-pick" x="225" y="304" width="112" height="50" rx="10"/>
+  <text class="oc-pn" x="281" y="326" text-anchor="middle">Lightsail</text>
+  <text class="oc-cs" x="281" y="343" text-anchor="middle">predictable price</text>
+  <text class="oc-cs" x="355" y="333">no auto-scaling, limited AWS integrations</text>
+</svg>

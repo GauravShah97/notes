@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S3 Features | AWS Certified Cloud Practitioner (CLF-C02)</title>
+  <meta name="description" content="S3 Features, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../notes.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / S3 / S3 Features</div>
+        <div class="title-row"><h1>S3 Features</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card">
+      <h2 id="amazon-s3-static-website-hosting">Amazon S3: Static Website Hosting</h2>
+      <ul>
+      <li>S3 can host static websites and have them accessible on the Internet.
+      </li>
+      <li>The website URL will be (depending on the Region):
+      <ul>
+      <li><code>http://bucket-name.s3-website-aws-region.amazonaws.com</code>
+      </li>
+      <li><code>http://bucket-name.s3-website.aws-region.amazonaws.com</code>
+      </li></ul>
+      </li>
+      <li>If you get a 403 Forbidden error, make sure the bucket policy allows public reads!
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>The website returns <strong>403 Forbidden</strong> → the bucket policy doesn't allow public reads.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="amazon-s3-versioning">Amazon S3: Versioning</h2>
+      <ul>
+      <li>You can version your files in Amazon S3.
+      </li>
+      <li>It is enabled at the bucket level.
+      </li>
+      <li>Overwriting the same key changes the "version": 1, 2, 3, ...
+      </li>
+      <li>It is best practice to version your buckets:
+      <ul>
+      <li>Protect against unintended deletes (ability to restore a version).
+      </li>
+      <li>Easy rollback to a previous version.
+      </li></ul>
+      </li>
+      <li><strong>Notes</strong>:
+      <ul>
+      <li>Any file that is not versioned prior to enabling versioning will have the version "null".
+      </li>
+      <li>Suspending versioning does not delete the previous versions.
+      </li></ul>
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Protect against accidental deletes, or roll back to an earlier file → enable <strong>Versioning</strong>.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="amazon-s3-replication-crr--srr">Amazon S3: Replication (CRR &amp; SRR)</h2>
+      <ul>
+      <li>Versioning must be enabled in both the source and destination buckets.
+      </li>
+      <li><strong>Cross-Region Replication (CRR)</strong>: replicate to a bucket in a different Region.
+      </li>
+      <li><strong>Same-Region Replication (SRR)</strong>: replicate to a bucket in the same Region.
+      </li>
+      <li>Buckets can be in different AWS accounts.
+      </li>
+      <li>Copying is asynchronous.
+      </li>
+      <li>You must give proper IAM permissions to S3.
+      </li>
+      <li><strong>Use cases</strong>:
+      <ul>
+      <li><strong>CRR</strong>: compliance, lower latency access, replication across accounts.
+      </li>
+      <li><strong>SRR</strong>: log aggregation, live replication between production and test.
+      </li></ul>
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Copy objects to another Region for compliance or lower latency → <strong>CRR</strong>. Copy within the same Region, for log aggregation or production to test → <strong>SRR</strong>. Both need <strong>Versioning</strong> on both buckets.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="hybrid-cloud-for-storage">Hybrid Cloud for Storage</h2>
+      <ul>
+      <li>Part of your infrastructure is on-premises, and part of it is on the cloud.
+      </li>
+      <li>This can be due to:
+      <ul>
+      <li>Long cloud migrations
+      </li>
+      <li>Security requirements
+      </li>
+      <li>Compliance requirements
+      </li>
+      <li>IT strategy
+      </li></ul>
+      </li>
+      <li>S3 is a proprietary storage technology (unlike EFS / NFS), so to expose the S3 data on-premises, we use AWS Storage Gateway!
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-storage-gateway">AWS Storage Gateway</h2>
+      <ul>
+      <li>A bridge between on-premises data and cloud data in S3.
+      </li>
+      <li>A hybrid storage service that allows on-premises to seamlessly use the AWS Cloud.
+      </li>
+      <li><strong>Use cases</strong>: disaster recovery, backup &amp; restore, tiered storage.
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>On-premises servers need to use S3 storage (hybrid cloud) → <strong>Storage Gateway</strong>.</p></aside>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

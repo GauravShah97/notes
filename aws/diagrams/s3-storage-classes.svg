@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" role="img" aria-labelledby="s3-tt s3-dd">
+  <title id="s3-tt">S3 storage classes from frequent access to deep archive</title>
+  <desc id="s3-dd">Six storage classes ordered from most to least frequently accessed, with storage getting cheaper down the list. S3 Standard for frequently accessed data. Standard-IA for disaster recovery and backups. One Zone-IA for data you can recreate. Glacier Instant Retrieval for archives read once a quarter, in milliseconds. Glacier Flexible Retrieval for archives you can wait minutes to hours for. Glacier Deep Archive for long-term storage retrieved in 12 to 48 hours. Intelligent-Tiering moves objects between tiers automatically, and Express One Zone is a high-performance single-AZ class.</desc>
+  <style>
+    .s3-pick { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.6; }
+    .s3-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+    .s3-dash { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .s3-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .s3-mk { fill: var(--text-muted, #546967); }
+    .s3-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .s3-t { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .s3-s { font: 13px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .s3-cs { font: 11px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+  </style>
+  <defs>
+    <marker id="s3-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="s3-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <text class="s3-h" x="50" y="32">Storage class</text>
+  <text class="s3-h" x="285" y="32">Best for</text>
+  <text class="s3-h" x="555" y="32">Getting data back</text>
+  <path class="s3-line" d="M26 48 V380" marker-end="url(#s3-a)"/>
+  <text class="s3-cs" transform="translate(16 214) rotate(-90)" text-anchor="middle">accessed less often, storage costs less</text>
+
+  <rect class="s3-pick" x="50" y="44" width="220" height="48" rx="10"/>
+  <text class="s3-t" x="160" y="66" text-anchor="middle">S3 Standard</text>
+  <text class="s3-cs" x="160" y="82" text-anchor="middle">99.99% available</text>
+  <rect class="s3-box" x="285" y="44" width="255" height="48" rx="10"/>
+  <text class="s3-s" x="302" y="73">frequently accessed data</text>
+  <rect class="s3-box" x="555" y="44" width="185" height="48" rx="10"/>
+  <text class="s3-s" x="572" y="73">low latency</text>
+
+  <rect class="s3-pick" x="50" y="102" width="220" height="48" rx="10"/>
+  <text class="s3-t" x="160" y="124" text-anchor="middle">S3 Standard-IA</text>
+  <text class="s3-cs" x="160" y="140" text-anchor="middle">99.9% available</text>
+  <rect class="s3-box" x="285" y="102" width="255" height="48" rx="10"/>
+  <text class="s3-s" x="302" y="131">disaster recovery, backups</text>
+  <rect class="s3-box" x="555" y="102" width="185" height="48" rx="10"/>
+  <text class="s3-s" x="572" y="131">rapid access</text>
+
+  <rect class="s3-pick" x="50" y="160" width="220" height="48" rx="10"/>
+  <text class="s3-t" x="160" y="182" text-anchor="middle">S3 One Zone-IA</text>
+  <text class="s3-cs" x="160" y="198" text-anchor="middle">99.5%, one AZ only</text>
+  <rect class="s3-box" x="285" y="160" width="255" height="48" rx="10"/>
+  <text class="s3-s" x="302" y="189">data you can recreate</text>
+  <rect class="s3-box" x="555" y="160" width="185" height="48" rx="10"/>
+  <text class="s3-s" x="572" y="189">rapid access</text>
+
+  <rect class="s3-pick" x="50" y="218" width="220" height="48" rx="10"/>
+  <text class="s3-t" x="160" y="240" text-anchor="middle">Glacier Instant Retrieval</text>
+  <text class="s3-cs" x="160" y="256" text-anchor="middle">90 days minimum</text>
+  <rect class="s3-box" x="285" y="218" width="255" height="48" rx="10"/>
+  <text class="s3-s" x="302" y="247">archive read once a quarter</text>
+  <rect class="s3-box" x="555" y="218" width="185" height="48" rx="10"/>
+  <text class="s3-s" x="572" y="247">milliseconds</text>
+
+  <rect class="s3-pick" x="50" y="276" width="220" height="48" rx="10"/>
+  <text class="s3-t" x="160" y="298" text-anchor="middle">Glacier Flexible Retrieval</text>
+  <text class="s3-cs" x="160" y="314" text-anchor="middle">90 days minimum</text>
+  <rect class="s3-box" x="285" y="276" width="255" height="48" rx="10"/>
+  <text class="s3-s" x="302" y="305">archive you can wait for</text>
+  <rect class="s3-box" x="555" y="276" width="185" height="48" rx="10"/>
+  <text class="s3-s" x="572" y="305">minutes to hours</text>
+
+  <rect class="s3-pick" x="50" y="334" width="220" height="48" rx="10"/>
+  <text class="s3-t" x="160" y="356" text-anchor="middle">Glacier Deep Archive</text>
+  <text class="s3-cs" x="160" y="372" text-anchor="middle">180 days minimum</text>
+  <rect class="s3-box" x="285" y="334" width="255" height="48" rx="10"/>
+  <text class="s3-s" x="302" y="363">long-term storage</text>
+  <rect class="s3-box" x="555" y="334" width="185" height="48" rx="10"/>
+  <text class="s3-s" x="572" y="363">12 to 48 hours</text>
+
+  <rect class="s3-dash" x="50" y="400" width="345" height="44" rx="10"/>
+  <text class="s3-t" x="222.5" y="419" text-anchor="middle">Intelligent-Tiering</text>
+  <text class="s3-cs" x="222.5" y="435" text-anchor="middle">moves objects between tiers for you</text>
+  <rect class="s3-dash" x="405" y="400" width="335" height="44" rx="10"/>
+  <text class="s3-t" x="572.5" y="419" text-anchor="middle">Express One Zone</text>
+  <text class="s3-cs" x="572.5" y="435" text-anchor="middle">fastest class, one AZ, Directory Bucket</text>
+</svg>

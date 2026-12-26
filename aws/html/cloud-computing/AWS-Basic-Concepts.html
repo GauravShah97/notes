@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS Basic Concepts | AWS Certified Cloud Practitioner (CLF-C02)</title>
+  <meta name="description" content="AWS Basic Concepts, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../notes.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / Cloud Computing / AWS Basic Concepts</div>
+        <div class="title-row"><h1>AWS Basic Concepts</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card">
+      <h2 id="aws">AWS</h2>
+      <p>AWS is a public cloud provider.</p>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-regions">AWS Regions</h2>
+      <ul>
+      <li>AWS has Regions all around the world. A region is a cluster of data centers located somewhere.
+      </li>
+      <li>Most AWS services are region-scoped.
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Choosing a Region depends on compliance (data residency), latency (closeness to users), which services are available, and pricing.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-availability-zones">AWS Availability Zones</h2>
+      <p>Each region has many availability zones (usually 3, min is 3, max is 6). Example:</p>
+      <ul>
+      <li>ap-southeast-2a
+      </li>
+      <li>ap-southeast-2b
+      </li>
+      <li>ap-southeast-2c
+      </li></ul>
+      <p>Each availability zone (AZ):</p>
+      <ul>
+      <li>Is one or more discrete data centers with redundant power, networking, and connectivity.
+      </li>
+      <li>They're separate from each other, so that they're isolated from disasters.
+      </li>
+      <li>They're connected with high bandwidth, ultra-low latency networking.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-points-of-presence-edge-locations">AWS Points of Presence (Edge Locations)</h2>
+      <ul>
+      <li>Amazon has 400+ Points of Presence (400+ Edge Locations &amp; 10+ Regional Caches) in 90+ cities across 40+ countries.
+      </li>
+      <li>Content is delivered to end users with lower latency.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="shared-responsibility-model">Shared Responsibility Model</h2>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" role="img" aria-labelledby="sr-m-t sr-m-d">
+        <title id="sr-m-t">AWS shared responsibility model</title>
+        <desc id="sr-m-d">The customer is responsible for security in the cloud: customer data, platform, applications, identity and access management, operating system, network and firewall configuration, and encryption. AWS is responsible for security of the cloud: the software for compute, storage, database and networking, and the hardware and global infrastructure of regions, availability zones and edge locations.</desc>
+        <style>
+          .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+          .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+          .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+          .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .vpc-gw { fill: var(--accent, #0f766e); }
+          .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+          .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+          .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+          .vpc-mk { fill: var(--text-muted, #546967); }
+          .vpc-mka { fill: var(--accent, #0f766e); }
+          .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+          .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+          .vpc-badge { fill: var(--accent, #0f766e); }
+          .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+          .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+        </style>
+
+
+        <rect class="vpc-gw" x="20" y="20" width="160" height="222" rx="8"/>
+        <text class="vpc-gwt" x="100" y="120" text-anchor="middle">CUSTOMER</text>
+        <text class="vpc-bt" x="100" y="148" text-anchor="middle">Responsibility for</text>
+        <text class="vpc-bt" x="100" y="164" text-anchor="middle">security IN the cloud</text>
+        <rect class="vpc-gw" x="196" y="20" width="504" height="40" rx="8"/>
+        <text class="vpc-gwt" x="448.0" y="44.0" text-anchor="middle">Customer data</text>
+        <rect class="vpc-gw" x="196" y="66" width="504" height="40" rx="8"/>
+        <text class="vpc-gwt" x="448.0" y="90.0" text-anchor="middle">Platform, applications, identity &amp; access management</text>
+        <rect class="vpc-gw" x="196" y="112" width="504" height="40" rx="8"/>
+        <text class="vpc-gwt" x="448.0" y="136.0" text-anchor="middle">Operating system, network &amp; firewall configuration</text>
+        <rect class="vpc-gw" x="196" y="158" width="164" height="84" rx="8"/>
+        <text class="vpc-bt" x="278.0" y="188.0" text-anchor="middle">Client-side data</text>
+        <text class="vpc-bt" x="278.0" y="204.0" text-anchor="middle">encryption &amp; data</text>
+        <text class="vpc-bt" x="278.0" y="220.0" text-anchor="middle">integrity authentication</text>
+        <rect class="vpc-gw" x="366" y="158" width="164" height="84" rx="8"/>
+        <text class="vpc-bt" x="448.0" y="188.0" text-anchor="middle">Server-side encryption</text>
+        <text class="vpc-bt" x="448.0" y="204.0" text-anchor="middle">(file system</text>
+        <text class="vpc-bt" x="448.0" y="220.0" text-anchor="middle">and/or data)</text>
+        <rect class="vpc-gw" x="536" y="158" width="164" height="84" rx="8"/>
+        <text class="vpc-bt" x="618.0" y="188.0" text-anchor="middle">Networking traffic</text>
+        <text class="vpc-bt" x="618.0" y="204.0" text-anchor="middle">protection (encryption,</text>
+        <text class="vpc-bt" x="618.0" y="220.0" text-anchor="middle">integrity, identity)</text>
+        <rect class="vpc-priv" x="20" y="252" width="160" height="176" rx="8"/>
+        <text class="vpc-t" x="100" y="328" text-anchor="middle">AWS</text>
+        <text class="vpc-s" x="100" y="354" text-anchor="middle">Responsibility for</text>
+        <text class="vpc-s" x="100" y="370" text-anchor="middle">security OF the cloud</text>
+        <rect class="vpc-priv" x="196" y="252" width="504" height="34" rx="8"/>
+        <text class="vpc-t" x="448.0" y="273.0" text-anchor="middle">Software</text>
+        <rect class="vpc-priv" x="196" y="292" width="120" height="44" rx="8"/>
+        <text class="vpc-t" x="256.0" y="318.0" text-anchor="middle">Compute</text>
+        <rect class="vpc-priv" x="324" y="292" width="120" height="44" rx="8"/>
+        <text class="vpc-t" x="384.0" y="318.0" text-anchor="middle">Storage</text>
+        <rect class="vpc-priv" x="452" y="292" width="120" height="44" rx="8"/>
+        <text class="vpc-t" x="512.0" y="318.0" text-anchor="middle">Database</text>
+        <rect class="vpc-priv" x="580" y="292" width="120" height="44" rx="8"/>
+        <text class="vpc-t" x="640.0" y="318.0" text-anchor="middle">Networking</text>
+        <rect class="vpc-priv" x="196" y="342" width="504" height="34" rx="8"/>
+        <text class="vpc-t" x="448.0" y="363.0" text-anchor="middle">Hardware / AWS global infrastructure</text>
+        <rect class="vpc-priv" x="196" y="382" width="164" height="46" rx="8"/>
+        <text class="vpc-t" x="278.0" y="409.0" text-anchor="middle">Regions</text>
+        <rect class="vpc-priv" x="366" y="382" width="164" height="46" rx="8"/>
+        <text class="vpc-t" x="448.0" y="409.0" text-anchor="middle">Availability Zones</text>
+        <rect class="vpc-priv" x="536" y="382" width="164" height="46" rx="8"/>
+        <text class="vpc-t" x="618.0" y="409.0" text-anchor="middle">Edge Locations</text>
+
+      </svg><figcaption>The customer is responsible for security in the cloud, and AWS is responsible for security of the cloud.</figcaption></figure>
+      <h3 id="aws-responsibility-security-of-the-cloud">AWS responsibility: Security "of" the Cloud</h3>
+      <ul>
+      <li>Protecting the infrastructure (hardware, software, facilities, and networking) that runs all the AWS services.
+      </li>
+      <li>Managed services like S3, DynamoDB, RDS, etc.
+      </li></ul>
+      <h3 id="customer-responsibility-security-in-the-cloud">Customer responsibility: Security "in" the Cloud</h3>
+      <ul>
+      <li>For an EC2 instance, the customer is responsible for management of the guest OS (including security patches and updates), firewall and network configuration, and IAM.
+      </li>
+      <li>Encrypting application data.
+      </li></ul>
+      <h3 id="shared-controls">Shared controls</h3>
+      <ul>
+      <li>Patch Management, Configuration Management, Awareness and Training.
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Patching the guest OS on EC2 → <strong>customer</strong>. Patching the database OS on RDS, or the physical hosts → <strong>AWS</strong>.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-acceptable-use-policy">AWS Acceptable Use Policy</h2>
+      <ul>
+      <li>No Illegal, Harmful, or Offensive Use or Content.
+      </li>
+      <li>No Security Violations.
+      </li>
+      <li>No Network Abuse.
+      </li>
+      <li>No E-Mail or Other Message Abuse.
+      </li></ul>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

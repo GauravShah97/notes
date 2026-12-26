@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Other Services | AWS Certified Cloud Practitioner (CLF-C02)</title>
+  <meta name="description" content="Other Services, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../notes.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / Other Services</div>
+        <div class="title-row"><h1>Other Services</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card">
+      <h2 id="amazon-workspaces">Amazon WorkSpaces</h2>
+      <ul>
+      <li>Amazon WorkSpaces is a managed Desktop as a Service (DaaS) solution to easily provision Windows or Linux desktops.
+      </li>
+      <li>Great to eliminate management of on-premises VDI (Virtual Desktop Infrastructure).
+      </li>
+      <li>Fast and quickly scalable to thousands of users.
+      </li>
+      <li><strong>Secured data</strong>: integrates with KMS (Key Management Service).
+      </li>
+      <li>Pay-as-you-go service with monthly or hourly rates.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="amazon-appstream-20">Amazon AppStream 2.0</h2>
+      <ul>
+      <li>Amazon AppStream 2.0 is a Desktop Application Streaming Service.
+      </li>
+      <li>Deliver to any computer, without acquiring or provisioning infrastructure.
+      </li>
+      <li>The application is delivered from within a web browser.
+      </li></ul>
+      <h3 id="amazon-appstream-20-vs-workspaces">Amazon AppStream 2.0 vs WorkSpaces</h3>
+      <ul>
+      <li><strong>WorkSpaces</strong>:
+      <ul>
+      <li>Fully managed VDI and desktop available.
+      </li>
+      <li>The users connect to the VDI and open native or WAM (WorkSpaces Application Manager) applications.
+      </li>
+      <li>WorkSpaces are on-demand or always on.
+      </li></ul>
+      </li>
+      <li><strong>AppStream 2.0</strong>:
+      <ul>
+      <li>Stream a desktop application to web browsers (no need to connect to a VDI).
+      </li>
+      <li>Works with any device (that has a web browser).
+      </li>
+      <li>Allows you to configure an instance type per application type (CPU, RAM, GPU).
+      </li></ul>
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>A full virtual desktop → <strong>WorkSpaces</strong>. Stream a single application to a web browser → <strong>AppStream 2.0</strong>.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-iot-core">AWS IoT Core</h2>
+      <ul>
+      <li>AWS IoT Core allows you to easily connect IoT (Internet of Things) devices to the AWS Cloud.
+      </li>
+      <li>Serverless, secure &amp; scalable to billions of devices and trillions of messages.
+      </li>
+      <li>Your applications can communicate with your devices even when they aren't connected to AWS IoT Core.
+      </li>
+      <li>Integrates with a lot of AWS services (Lambda, S3, SageMaker, etc.).
+      </li>
+      <li>Build IoT applications that gather, process, analyze, and act on data.
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Connect IoT devices to AWS → <strong>IoT Core</strong>.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-amplify">AWS Amplify</h2>
+      <ul>
+      <li>A set of tools and services that helps you develop and deploy scalable full stack web and mobile applications.
+      </li>
+      <li>It covers Authentication, Storage, API (REST, GraphQL), CI/CD, PubSub, Analytics, AI/ML Predictions, Monitoring, Source Code from AWS, GitHub, etc.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-appsync">AWS AppSync</h2>
+      <ul>
+      <li>AppSync stores and syncs data across mobile and web apps in real-time.
+      </li>
+      <li>Makes use of GraphQL (mobile technology from Facebook).
+      </li>
+      <li>Client code can be generated automatically.
+      </li>
+      <li>Integrations with DynamoDB / Lambda.
+      </li>
+      <li>Real-time subscriptions.
+      </li>
+      <li>Offline data synchronization (replaces Cognito Sync).
+      </li>
+      <li>Fine-grained security.
+      </li>
+      <li>AWS Amplify can leverage AWS AppSync in the background!
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>A GraphQL API with real-time and offline data sync → <strong>AppSync</strong>. Tools to build and deploy full-stack web and mobile apps → <strong>Amplify</strong>.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-device-farm">AWS Device Farm</h2>
+      <ul>
+      <li>Fully managed service that tests your web and mobile apps against desktop browsers, real mobile devices, and tablets.
+      </li>
+      <li>Run tests concurrently on multiple devices (speed up execution).
+      </li>
+      <li>Ability to configure device settings (GPS, language, Wi-Fi, Bluetooth, ...).
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Test apps on real phones, tablets and browsers → <strong>Device Farm</strong>.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-ground-station">AWS Ground Station</h2>
+      <ul>
+      <li>Fully managed service that lets you control satellite communications, process data, and scale your satellite operations.
+      </li>
+      <li>Provides a global network of satellite ground stations near AWS Regions.
+      </li>
+      <li>Allows you to download satellite data to your AWS VPC within seconds.
+      </li>
+      <li>Send satellite data to S3 or an EC2 instance.
+      </li>
+      <li><strong>Use cases</strong>: weather forecasting, surface imaging, communications, video broadcasts.
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Control satellites, or download satellite data into AWS → <strong>Ground Station</strong>.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="amazon-pinpoint">Amazon Pinpoint</h2>
+      <ul>
+      <li>Scalable 2-way (outbound/inbound) marketing communications service.
+      </li>
+      <li>Supports email, SMS, push, voice, and in-app messaging.
+      </li>
+      <li>Ability to segment and personalize messages with the right content to customers.
+      </li>
+      <li>Possibility to receive replies.
+      </li>
+      <li>Scales to billions of messages per day.
+      </li>
+      <li><strong>Use cases</strong>: run campaigns by sending marketing, bulk, and transactional SMS messages.
+      </li>
+      <li><strong>Versus Amazon SNS or Amazon SES</strong>:
+      <ul>
+      <li>In SNS &amp; SES you manage each message's audience, content, and delivery schedule.
+      </li>
+      <li>In Amazon Pinpoint, you create message templates, delivery schedules, highly targeted segments, and full campaigns.
+      </li></ul>
+      </li>
+      <li><strong>Note</strong>: AWS ended support for Amazon Pinpoint on 30 October 2026 and points customers to AWS End User Messaging and Amazon SES instead. It can still appear in older practice questions.
+      </li></ul>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

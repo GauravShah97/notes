@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Amazon Services | AWS Certified Cloud Practitioner (CLF-C02)</title>
+  <meta name="description" content="All Amazon Services, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../notes.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / All Amazon Services</div>
+        <div class="title-row"><h1>All Amazon Services</h1><div class="fold-tools" role="group" aria-label="Open or close every section"><button type="button" data-chapters="expand" title="Expand all"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4-4 4 4M4 10l4 4 4-4"/></svg><span>Expand all</span></button><button type="button" data-chapters="collapse" title="Collapse all"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2l4 4 4-4M4 14l4-4 4 4"/></svg><span>Collapse all</span></button></div></div>
+      </div>
+
+      <div class="prose">
+
+      <details class="tag-panel"><summary><span class="tag-panel-title">Tags and filters</span><span class="tag-panel-active" data-tag-summary hidden></span><button type="button" class="btn secondary" data-tag-clear hidden>Show all</button></summary><div class="tag-legend"><div class="legend-group"><div class="legend-title">Where it lives</div><div class="legend-row"><button type="button" class="tag tag-global" data-tag-filter="global" aria-pressed="false">Global</button><span class="legend-text">: not tied to a Region</span></div><div class="legend-row"><button type="button" class="tag tag-region" data-tag-filter="region" aria-pressed="false">Region</button><span class="legend-text">: in one Region (can span its AZs)</span></div><div class="legend-row"><button type="button" class="tag tag-az" data-tag-filter="az" aria-pressed="false">AZ</button><span class="legend-text">: always in a single AZ</span></div></div><div class="legend-group"><div class="legend-title">Who runs it</div><div class="legend-row"><button type="button" class="tag tag-self" data-tag-filter="self" aria-pressed="false">Self-managed</button><span class="legend-text">: you run the OS</span></div><div class="legend-row"><button type="button" class="tag tag-managed" data-tag-filter="managed" aria-pressed="false">Managed</button><span class="legend-text">: AWS runs it, but you pick capacity or pay while it runs</span></div><div class="legend-row"><button type="button" class="tag tag-serverless" data-tag-filter="serverless" aria-pressed="false">Serverless</button><span class="legend-text">: no capacity to pick, pay per use</span></div></div><div class="legend-group"><div class="legend-title">Not a service</div><div class="legend-row"><button type="button" class="tag tag-concept" data-tag-filter="concept" aria-pressed="false">Concept</button><span class="legend-text">: an idea, model or strategy</span></div><div class="legend-row"><button type="button" class="tag tag-feature" data-tag-filter="feature" aria-pressed="false">Feature</button><span class="legend-text">: part of a bigger service</span></div><div class="legend-row"><button type="button" class="tag tag-pricing" data-tag-filter="pricing" aria-pressed="false">Pricing</button><span class="legend-text">: a way to buy or pay</span></div><div class="legend-row"><button type="button" class="tag tag-tool" data-tag-filter="tool" aria-pressed="false">Tool</button><span class="legend-text">: helps you build, plan or check</span></div><div class="legend-row"><button type="button" class="tag tag-program" data-tag-filter="program" aria-pressed="false">Program</button><span class="legend-text">: an AWS program, team or community</span></div></div><div class="legend-foot"><span class="legend-hint" data-tag-status>Click a tag to show only those rows. Pick one from each group to combine them.</span><button type="button" class="btn secondary" data-tag-clear hidden>Show all</button></div></div></details>
+      <details class="chapter"><summary><h2 id="cloud-computing"><a href="../cloud-computing/Cloud-Computing.html">Cloud Computing</a></h2></summary>
+      <div class="table-wrap service-table">
+      <table>
+      <thead><tr><th>Service</th><th>What it does</th><th>Tags</th></tr></thead>
+      <tbody>
+      <tr><td><strong><a href="../cloud-computing/Cloud-Computing-Types.html#infrastructure-as-a-service-iaas">IaaS</a></strong></td><td>Building blocks for cloud IT: networking, computers, storage, highest flexibility (e.g., EC2).</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../cloud-computing/Cloud-Computing-Types.html#platform-as-a-service-paas">PaaS</a></strong></td><td>No infrastructure to manage, focus on deploying your applications (e.g., Elastic Beanstalk).</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../cloud-computing/Cloud-Computing-Types.html#software-as-a-service-saas">SaaS</a></strong></td><td>Completed product run and managed by the provider (e.g., Rekognition).</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../cloud-computing/Cloud-Computing.html#the-deployment-models-of-the-cloud">Deployment Models</a></strong></td><td>Private, public and hybrid cloud.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../cloud-computing/AWS-Basic-Concepts.html#aws-regions">Regions</a></strong></td><td>Clusters of data centers around the world, most AWS services are region-scoped.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../cloud-computing/AWS-Basic-Concepts.html#aws-availability-zones">Availability Zones</a></strong></td><td>Isolated data centers in a region (usually 3, min 3, max 6), linked by low-latency networking.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../cloud-computing/AWS-Basic-Concepts.html#aws-points-of-presence-edge-locations">Edge Locations</a></strong></td><td>400+ Points of Presence that deliver content to users with lower latency.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../cloud-computing/AWS-Basic-Concepts.html#shared-responsibility-model">Shared Responsibility Model</a></strong></td><td>AWS is responsible for security of the cloud, the customer for security in the cloud.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../cloud-computing/AWS-Basic-Concepts.html#aws-acceptable-use-policy">Acceptable Use Policy</a></strong></td><td>No illegal, harmful or offensive use, security violations, network abuse or message abuse.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      </tbody>
+      </table>
+      </div>
+
+      </details>
+      <details class="chapter"><summary><h2 id="iam"><a href="../iam/Identity-and-Access-Management.html">IAM</a></h2></summary>
+      <div class="table-wrap service-table">
+      <table>
+      <thead><tr><th>Service</th><th>What it does</th><th>Tags</th></tr></thead>
+      <tbody>
+      <tr><td><strong><a href="../iam/Identity-and-Access-Management.html#iam-components">Users</a></strong></td><td>Mapped to a physical user, has a password for the AWS Console.</td><td class="tags"><span class="tag tag-global">Global</span></td></tr>
+      <tr><td><strong><a href="../iam/Identity-and-Access-Management.html#iam-components">Groups</a></strong></td><td>Contain users only.</td><td class="tags"><span class="tag tag-global">Global</span></td></tr>
+      <tr><td><strong><a href="../iam/Identity-and-Access-Management.html#iam-permissions">Policies</a></strong></td><td>JSON documents that outline permissions for users or groups.</td><td class="tags"><span class="tag tag-global">Global</span></td></tr>
+      <tr><td><strong><a href="../iam/Identity-and-Access-Management.html#iam-roles-for-services">Roles</a></strong></td><td>For EC2 instances or AWS services.</td><td class="tags"><span class="tag tag-global">Global</span></td></tr>
+      <tr><td><strong><a href="../iam/Identity-and-Access-Management.html#multi-factor-authentication-mfa">Security</a></strong></td><td>MFA + Password Policy.</td><td class="tags"><span class="tag tag-feature">Feature</span></td></tr>
+      <tr><td><strong><a href="../iam/Accessing-AWS.html#aws-cli">AWS CLI</a></strong></td><td>Manage your AWS services using the command line.</td><td class="tags"><span class="tag tag-tool">Tool</span></td></tr>
+      <tr><td><strong><a href="../iam/Accessing-AWS.html#aws-software-development-kit-aws-sdk">AWS SDK</a></strong></td><td>Manage your AWS services using a programming language.</td><td class="tags"><span class="tag tag-tool">Tool</span></td></tr>
+      <tr><td><strong><a href="../iam/Accessing-AWS.html#aws-cloudshell">CloudShell</a></strong></td><td>Browser-based terminal in the console with the AWS CLI preinstalled.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../iam/Accessing-AWS.html">Access Keys</a></strong></td><td>Access AWS using the CLI or SDK.</td><td class="tags"><span class="tag tag-global">Global</span></td></tr>
+      <tr><td><strong><a href="../iam/Identity-and-Access-Management.html#iam-security-tools">Audit</a></strong></td><td>IAM Credentials Report &amp; IAM Access Advisor.</td><td class="tags"><span class="tag tag-feature">Feature</span></td></tr>
+      <tr><td><strong><a href="../iam/Identity-and-Access-Management.html#root-user-privileges">Root User</a></strong></td><td>Account owner, some actions can be performed only by the root user.</td><td class="tags"><span class="tag tag-global">Global</span></td></tr>
+      </tbody>
+      </table>
+      </div>
+
+      </details>
+      <details class="chapter"><summary><h2 id="elastic-compute-cloud"><a href="../elastic-compute-cloud/Amazon-EC2.html">Elastic Compute Cloud</a></h2></summary>
+      <div class="table-wrap service-table">
+      <table>
+      <thead><tr><th>Service</th><th>What it does</th><th>Tags</th></tr></thead>
+      <tbody>
+      <tr><td><strong><a href="../elastic-compute-cloud/Amazon-EC2.html">EC2</a></strong></td><td>Virtual machines in the cloud, Infrastructure as a Service (IaaS).</td><td class="tags"><span class="tag tag-az">AZ</span> <span class="tag tag-self">Self-managed</span></td></tr>
+      <tr><td><strong><a href="../elastic-compute-cloud/Amazon-EC2.html#ec2-user-data">User Data</a></strong></td><td>Bootstrap script that runs once at the first start of an instance.</td><td class="tags"><span class="tag tag-feature">Feature</span></td></tr>
+      <tr><td><strong><a href="../elastic-compute-cloud/Amazon-EC2.html#ec2-instance-connect">Instance Connect</a></strong></td><td>Connect to your instance within your browser, using a temporary SSH key.</td><td class="tags"><span class="tag tag-feature">Feature</span></td></tr>
+      <tr><td><strong><a href="../elastic-compute-cloud/Amazon-EC2.html#general-purpose">General Purpose</a></strong></td><td>Balance between compute, memory and networking.</td><td class="tags"><span class="tag tag-feature">Feature</span></td></tr>
+      <tr><td><strong><a href="../elastic-compute-cloud/Amazon-EC2.html#compute-memory-and-storage-optimized">Compute Optimized</a></strong></td><td>Compute-intensive tasks that require high-performance processors.</td><td class="tags"><span class="tag tag-feature">Feature</span></td></tr>
+      <tr><td><strong><a href="../elastic-compute-cloud/Amazon-EC2.html#compute-memory-and-storage-optimized">Memory Optimized</a></strong></td><td>Large data sets processed in memory.</td><td class="tags"><span class="tag tag-feature">Feature</span></td></tr>
+      <tr><td><strong><a href="../elastic-compute-cloud/Amazon-EC2.html#compute-memory-and-storage-optimized">Storage Optimized</a></strong></td><td>High, sequential read and write access to large data sets on local storage.</td><td class="tags"><span class="tag tag-feature">Feature</span></td></tr>
+      <tr><td><strong><a href="../elastic-compute-cloud/EC2-Purchasing-Options.html#1-ec2-on-demand">On-Demand</a></strong></td><td>Pay for what you use, highest cost, no commitment.</td><td class="tags"><span class="tag tag-pricing">Pricing</span></td></tr>
+      <tr><td><strong><a href="../elastic-compute-cloud/EC2-Purchasing-Options.html#2-reserved-instances">Reserved Instances</a></strong></td><td>1 or 3 year reservation for steady-state usage.</td><td class="tags"><span class="tag tag-pricing">Pricing</span></td></tr>
+      <tr><td><strong><a href="../elastic-compute-cloud/EC2-Purchasing-Options.html#3-convertible-reserved-instances">Convertible Reserved Instances</a></strong></td><td>Reserved Instances where you can change the instance type, family, OS, scope and tenancy.</td><td class="tags"><span class="tag tag-pricing">Pricing</span></td></tr>
+      <tr><td><strong><a href="../elastic-compute-cloud/EC2-Purchasing-Options.html#4-ec2-savings-plans">Savings Plans</a></strong></td><td>Commit to a usage amount for 1 or 3 years, up to 72% discount.</td><td class="tags"><span class="tag tag-pricing">Pricing</span></td></tr>
+      <tr><td><strong><a href="../elastic-compute-cloud/EC2-Purchasing-Options.html#5-ec2-spot-instances">Spot Instances</a></strong></td><td>Most cost-efficient (up to 90% discount), but can be lost at any time.</td><td class="tags"><span class="tag tag-pricing">Pricing</span></td></tr>
+      <tr><td><strong><a href="../elastic-compute-cloud/EC2-Purchasing-Options.html#6-ec2-dedicated-hosts">Dedicated Hosts</a></strong></td><td>A physical server fully dedicated to you, most expensive.</td><td class="tags"><span class="tag tag-az">AZ</span> <span class="tag tag-self">Self-managed</span></td></tr>
+      <tr><td><strong><a href="../elastic-compute-cloud/EC2-Purchasing-Options.html#7-dedicated-instances">Dedicated Instances</a></strong></td><td>Instances running on hardware dedicated to you, no control over instance placement.</td><td class="tags"><span class="tag tag-pricing">Pricing</span></td></tr>
+      <tr><td><strong><a href="../elastic-compute-cloud/EC2-Purchasing-Options.html#8-ec2-capacity-reservations">Capacity Reservations</a></strong></td><td>Reserve capacity in a specific AZ for any duration, no billing discount.</td><td class="tags"><span class="tag tag-az">AZ</span></td></tr>
+      <tr><td><strong><a href="../elastic-compute-cloud/EC2-Security.html#security-group-working">Security Groups</a></strong></td><td>Firewall that controls inbound and outbound traffic to EC2 instances.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../elastic-compute-cloud/EC2-Security.html#classic-ports-to-know">Classic Ports</a></strong></td><td>22 SSH and SFTP, 21 FTP, 80 HTTP, 443 HTTPS, 3389 RDP.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../elastic-compute-cloud/EC2-Security.html#accessing-ec2-using-ssh">SSH</a></strong></td><td>Connect to your EC2 instance from a terminal.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../elastic-compute-cloud/AMI-and-Image-Builder.html#ami-process-from-an-ec2-instance">AMI</a></strong></td><td>Customization of an EC2 instance, used to launch pre-configured instances faster.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../elastic-compute-cloud/AMI-and-Image-Builder.html#ec2-image-builder">EC2 Image Builder</a></strong></td><td>Automate the creation, testing and distribution of AMIs.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      </tbody>
+      </table>
+      </div>
+
+      </details>
+      <details class="chapter"><summary><h2 id="ec2-instance-storage"><a href="../ec2-instance-storage/EBS-Volume.html">EC2 Instance Storage</a></h2></summary>
+      <div class="table-wrap service-table">
+      <table>
+      <thead><tr><th>Service</th><th>What it does</th><th>Tags</th></tr></thead>
+      <tbody>
+      <tr><td><strong><a href="../ec2-instance-storage/EBS-Volume.html#ebs-volume-features">EBS Volume</a></strong></td><td>Network drive attached to one instance at a time, locked to an AZ.</td><td class="tags"><span class="tag tag-az">AZ</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../ec2-instance-storage/EBS-Volume.html#ebs-snapshots">EBS Snapshots</a></strong></td><td>Backup of an EBS volume at a point in time.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../ec2-instance-storage/EBS-Volume.html#ebs-snapshot-archive">EBS Snapshot Archive</a></strong></td><td>Move a snapshot to an archive tier that is up to 75% cheaper.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../ec2-instance-storage/EBS-Volume.html#recycle-bin-for-ebs-snapshots">Recycle Bin</a></strong></td><td>Retain deleted snapshots so you can recover them.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../ec2-instance-storage/EBS-Volume.html#ec2-instance-store">Instance Store</a></strong></td><td>High-performance hardware disk, data is lost if the instance stops.</td><td class="tags"><span class="tag tag-az">AZ</span></td></tr>
+      <tr><td><strong><a href="../ec2-instance-storage/EFS-and-FSx.html#efs-elastic-file-system">EFS</a></strong></td><td>Managed network file system (NFS) mountable on many instances across AZs.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../ec2-instance-storage/EFS-and-FSx.html#efs-infrequent-access-efs-ia">EFS-IA</a></strong></td><td>Cost-optimized storage tier for files not accessed every day.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../ec2-instance-storage/EFS-and-FSx.html#amazon-fsx">FSx</a></strong></td><td>Launch third-party high-performance file systems on AWS.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../ec2-instance-storage/EFS-and-FSx.html#amazon-fsx-for-windows-file-server">FSx for Windows File Server</a></strong></td><td>Fully managed Windows file system share.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../ec2-instance-storage/EFS-and-FSx.html#amazon-fsx-for-lustre">FSx for Lustre</a></strong></td><td>Parallel distributed file system for large-scale computing.</td><td class="tags"><span class="tag tag-az">AZ</span> <span class="tag tag-managed">Managed</span></td></tr>
+      </tbody>
+      </table>
+      </div>
+
+      </details>
+      <details class="chapter"><summary><h2 id="elb-and-asg"><a href="../elb-and-asg/Scalability-and-Elasticity.html">ELB and ASG</a></h2></summary>
+      <div class="table-wrap service-table">
+      <table>
+      <thead><tr><th>Service</th><th>What it does</th><th>Tags</th></tr></thead>
+      <tbody>
+      <tr><td><strong><a href="../elb-and-asg/Scalability-and-Elasticity.html#scalability">Scalability</a></strong></td><td>Handle a greater load by adapting, vertically or horizontally.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../elb-and-asg/Scalability-and-Elasticity.html#elasticity">Elasticity</a></strong></td><td>Scale out and in automatically to match the load, pay only for what you use.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../elb-and-asg/Scalability-and-Elasticity.html#agility">Agility</a></strong></td><td>New IT resources are only a click away.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../elb-and-asg/Scalability-and-Elasticity.html#high-availability">High Availability</a></strong></td><td>Run your application in at least two AZs to survive a data center loss.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../elb-and-asg/ELB-and-ASG.html#elastic-load-balancer">Elastic Load Balancer</a></strong></td><td>Forwards traffic to multiple servers downstream.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../elb-and-asg/ELB-and-ASG.html#auto-scaling-group">Auto Scaling Group</a></strong></td><td>Add or remove EC2 instances automatically to match the load.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../elb-and-asg/ELB-and-ASG.html#auto-scaling-groups-scaling-strategies">Scaling Strategies</a></strong></td><td>Manual, dynamic (simple, target tracking, scheduled) and predictive scaling.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      </tbody>
+      </table>
+      </div>
+
+      </details>
+      <details class="chapter"><summary><h2 id="other-compute-options"><a href="../other-compute-options/Containers-Batch-and-Lightsail.html">Other Compute Options</a></h2></summary>
+      <div class="table-wrap service-table">
+      <table>
+      <thead><tr><th>Service</th><th>What it does</th><th>Tags</th></tr></thead>
+      <tbody>
+      <tr><td><strong><a href="../other-compute-options/Containers-Batch-and-Lightsail.html#docker">Docker</a></strong></td><td>Software platform to package applications into containers.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../other-compute-options/Containers-Batch-and-Lightsail.html#elastic-container-service">ECS</a></strong></td><td>Launch Docker containers on AWS, you provision and maintain the EC2 instances.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-self">Self-managed (EC2 launch type)</span></td></tr>
+      <tr><td><strong><a href="../other-compute-options/Containers-Batch-and-Lightsail.html#fargate">Fargate</a></strong></td><td>Launch Docker containers on AWS without provisioning the infrastructure.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../other-compute-options/Containers-Batch-and-Lightsail.html#elastic-container-registry">ECR</a></strong></td><td>Private Docker image registry on AWS.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../other-compute-options/Containers-Batch-and-Lightsail.html#elastic-kubernetes-service">EKS</a></strong></td><td>Managed Kubernetes clusters on AWS.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../other-compute-options/Containers-Batch-and-Lightsail.html#aws-batch">Batch</a></strong></td><td>Run batch jobs as Docker images on managed compute.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../other-compute-options/Containers-Batch-and-Lightsail.html#amazon-lightsail">Lightsail</a></strong></td><td>Simple virtual servers, databases and networking for people with little cloud experience.</td><td class="tags"><span class="tag tag-az">AZ</span> <span class="tag tag-self">Self-managed</span></td></tr>
+      <tr><td><strong><a href="../other-compute-options/Serverless-Offerings.html#serverless">Serverless</a></strong></td><td>Developers don't manage servers, they just deploy code or functions.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../other-compute-options/Serverless-Offerings.html#aws-lambda-function-as-a-service">Lambda</a></strong></td><td>Virtual functions, run on demand, no servers to manage.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../other-compute-options/Serverless-Offerings.html#amazon-api-gateway">API Gateway</a></strong></td><td>Build serverless APIs, often used with Lambda.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../other-compute-options/Serverless-Offerings.html#batch-vs-lambda">Batch vs Lambda</a></strong></td><td>Compare time limits, runtime and storage.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      </tbody>
+      </table>
+      </div>
+
+      </details>
+      <details class="chapter"><summary><h2 id="s3"><a href="../s3/Amazon-S3.html">S3</a></h2></summary>
+      <div class="table-wrap service-table">
+      <table>
+      <thead><tr><th>Service</th><th>What it does</th><th>Tags</th></tr></thead>
+      <tbody>
+      <tr><td><strong><a href="../s3/Amazon-S3.html">S3</a></strong></td><td>Object storage in buckets, infinitely scaling storage.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../s3/Amazon-S3.html#s3-bucket-naming">Buckets</a></strong></td><td>Globally unique name, defined at the region level.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../s3/Amazon-S3.html#amazon-s3-objects">Objects</a></strong></td><td>Files identified by a key, up to 5 TB each.</td><td class="tags"><span class="tag tag-feature">Feature</span></td></tr>
+      <tr><td><strong><a href="../s3/Amazon-S3.html#amazon-s3-use-cases">Use Cases</a></strong></td><td>Backup, disaster recovery, archive, static websites, big data and more.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../s3/S3-Security.html#user-based">Security</a></strong></td><td>User-based (IAM policies) and resource-based (bucket policies, ACLs) access.</td><td class="tags"><span class="tag tag-feature">Feature</span></td></tr>
+      <tr><td><strong><a href="../s3/S3-Security.html#block-public-access">Block Public Access</a></strong></td><td>Setting to prevent the bucket and its objects from being public.</td><td class="tags"><span class="tag tag-feature">Feature</span></td></tr>
+      <tr><td><strong><a href="../s3/S3-Security.html#s3-encryption">Encryption</a></strong></td><td>Server-side (default) and client-side encryption of objects.</td><td class="tags"><span class="tag tag-feature">Feature</span></td></tr>
+      <tr><td><strong><a href="../s3/S3-Security.html#iam-access-analyzer-for-s3">Access Analyzer for S3</a></strong></td><td>Ensure only intended people have access to your buckets.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../s3/S3-Features.html#amazon-s3-static-website-hosting">Static Website Hosting</a></strong></td><td>Host a static website on the internet.</td><td class="tags"><span class="tag tag-feature">Feature</span></td></tr>
+      <tr><td><strong><a href="../s3/S3-Features.html#amazon-s3-versioning">Versioning</a></strong></td><td>Keep multiple versions of an object, protect against unintended deletes.</td><td class="tags"><span class="tag tag-feature">Feature</span></td></tr>
+      <tr><td><strong><a href="../s3/S3-Features.html#amazon-s3-replication-crr--srr">Replication</a></strong></td><td>Asynchronous copy of objects across regions (CRR) or in the same region (SRR).</td><td class="tags"><span class="tag tag-feature">Feature</span></td></tr>
+      <tr><td><strong><a href="../s3/S3-Features.html#aws-storage-gateway">Storage Gateway</a></strong></td><td>Bridge between on-premises data and cloud storage.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../s3/S3-Storage-Classes.html#s3-durability-and-availability">Durability and Availability</a></strong></td><td>11 9's durability for all classes, availability varies by class.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../s3/S3-Storage-Classes.html#s3-standard-general-purpose">Standard</a></strong></td><td>General purpose storage for frequently accessed data.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../s3/S3-Storage-Classes.html#amazon-s3-standard-infrequent-access-s3-standard-ia">Standard-IA</a></strong></td><td>Infrequently accessed data that needs rapid access, lower cost.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../s3/S3-Storage-Classes.html#amazon-s3-one-zone-infrequent-access-s3-one-zone-ia">One Zone-IA</a></strong></td><td>Infrequent access data in a single AZ, data is lost if the AZ is destroyed.</td><td class="tags"><span class="tag tag-az">AZ</span></td></tr>
+      <tr><td><strong><a href="../s3/S3-Storage-Classes.html#amazon-s3-glacier-instant-retrieval">Glacier Instant Retrieval</a></strong></td><td>Archive with millisecond retrieval, minimum storage duration of 90 days.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../s3/S3-Storage-Classes.html#amazon-s3-glacier-flexible-retrieval-formerly-amazon-s3-glacier">Glacier Flexible Retrieval</a></strong></td><td>Archive with retrieval in minutes to hours, minimum duration of 90 days.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../s3/S3-Storage-Classes.html#amazon-s3-glacier-deep-archive">Glacier Deep Archive</a></strong></td><td>Lowest cost archive, retrieval in hours, minimum duration of 180 days.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../s3/S3-Storage-Classes.html#s3-intelligent-tiering">Intelligent-Tiering</a></strong></td><td>Moves objects between tiers automatically based on usage.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../s3/S3-Storage-Classes.html#s3-express-one-zone">Express One Zone</a></strong></td><td>Single-digit millisecond latency storage in one AZ.</td><td class="tags"><span class="tag tag-az">AZ</span></td></tr>
+      </tbody>
+      </table>
+      </div>
+
+      </details>
+      <details class="chapter"><summary><h2 id="databases"><a href="../databases/Databases.html">Databases</a></h2></summary>
+      <div class="table-wrap service-table">
+      <table>
+      <thead><tr><th>Service</th><th>What it does</th><th>Tags</th></tr></thead>
+      <tbody>
+      <tr><td><strong><a href="../databases/Relational-Databases.html#amazon-relational-database-service-rds">RDS</a></strong></td><td>Managed relational databases using SQL.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../databases/Relational-Databases.html#amazon-aurora">Aurora</a></strong></td><td>AWS-optimized relational database, compatible with MySQL and PostgreSQL.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../databases/Relational-Databases.html#amazon-aurora-serverless">Aurora Serverless</a></strong></td><td>Automated database instantiation and auto-scaling based on usage.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../databases/Relational-Databases.html#rds-deployment-models">RDS Deployment Models</a></strong></td><td>Read Replicas, Multi-AZ and Multi-Region.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../databases/NoSQL-Databases.html#dynamodb">DynamoDB</a></strong></td><td>Serverless, fully managed NoSQL key-value database.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../databases/NoSQL-Databases.html#dynamodb-global-tables">DynamoDB Global Tables</a></strong></td><td>Make a table accessible with low latency in multiple regions.</td><td class="tags"><span class="tag tag-global">Global</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../databases/NoSQL-Databases.html#amazon-documentdb-with-mongodb-compatibility">DocumentDB</a></strong></td><td>Managed document database compatible with MongoDB.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../databases/Caching.html#amazon-elasticache">ElastiCache</a></strong></td><td>Managed Redis or Memcached in-memory cache.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../databases/Caching.html#dynamodb-accelerator-dax">DAX</a></strong></td><td>In-memory cache for DynamoDB, microsecond latency.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../databases/Analytics-Services.html#redshift-overview">Redshift</a></strong></td><td>Data warehouse for analytics (OLAP).</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../databases/Analytics-Services.html#redshift-serverless">Redshift Serverless</a></strong></td><td>Run analytics without managing a data warehouse cluster.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../databases/Analytics-Services.html#amazon-emr-elastic-mapreduce">EMR</a></strong></td><td>Hadoop clusters for big data processing.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../databases/Analytics-Services.html#amazon-athena">Athena</a></strong></td><td>Serverless SQL queries on data in S3.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../databases/Analytics-Services.html#amazon-quick-sight">Quick Sight</a></strong></td><td>Serverless machine learning-powered business intelligence service.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../databases/Analytics-Services.html#aws-glue">Glue</a></strong></td><td>Managed extract, transform and load (ETL) service.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../databases/Other-Database-Services.html#amazon-neptune">Neptune</a></strong></td><td>Fully managed graph database.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../databases/Other-Database-Services.html#amazon-timestream">Timestream</a></strong></td><td>Fully managed time series database.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../databases/Other-Database-Services.html#amazon-managed-blockchain">Managed Blockchain</a></strong></td><td>Build applications where multiple parties transact without a central authority.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../databases/Other-Database-Services.html#dms-database-migration-service">DMS</a></strong></td><td>Quickly and securely migrate databases to AWS.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      </tbody>
+      </table>
+      </div>
+
+      </details>
+      <details class="chapter"><summary><h2 id="vpc-and-networking"><a href="../vpc-and-networking/Networking-Basics.html">VPC and Networking</a></h2></summary>
+      <div class="table-wrap service-table">
+      <table>
+      <thead><tr><th>Service</th><th>What it does</th><th>Tags</th></tr></thead>
+      <tbody>
+      <tr><td><strong><a href="../vpc-and-networking/Networking-Basics.html#virtual-private-cloud-vpc">VPC</a></strong></td><td>Virtual Private Cloud, a private network to deploy your resources (regional resource).</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../vpc-and-networking/Networking-Basics.html#subnets">Subnets</a></strong></td><td>Tied to an AZ, network partition of the VPC.</td><td class="tags"><span class="tag tag-az">AZ</span></td></tr>
+      <tr><td><strong><a href="../vpc-and-networking/Networking-Basics.html#internet-gateways">Internet Gateway</a></strong></td><td>At the VPC level, provides internet access.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../vpc-and-networking/Networking-Basics.html#nat-network-address-translation-gateways-and-nat-instances">NAT Gateway / Instances</a></strong></td><td>Give internet access to private subnets.</td><td class="tags"><span class="tag tag-az">AZ</span> <span class="tag tag-managed">Managed (NAT Gateway)</span> <span class="tag tag-self">Self-managed (NAT Instance)</span></td></tr>
+      <tr><td><strong><a href="../vpc-and-networking/Route-Tables-NACL-and-Security-Groups.html#route-tables">Route Tables</a></strong></td><td>Rules that tell traffic leaving a subnet where to go next (destination and target).</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../vpc-and-networking/Route-Tables-NACL-and-Security-Groups.html#nacl-network-acl">NACL</a></strong></td><td>Stateless, subnet rules for inbound and outbound.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../vpc-and-networking/Route-Tables-NACL-and-Security-Groups.html#difference-between-nacl-and-sg">Security Groups</a></strong></td><td>Stateful, operate at the EC2 instance level or ENI.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../vpc-and-networking/VPC-Services.html#vpc-peering">VPC Peering</a></strong></td><td>Connect two VPCs with non-overlapping IP ranges, non-transitive.</td><td class="tags"><span class="tag tag-feature">Feature</span></td></tr>
+      <tr><td><strong><a href="../vpc-and-networking/Networking-Basics.html#elastic-ip">Elastic IP</a></strong></td><td>Fixed public IPv4, charged per hour whether or not it's attached.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../vpc-and-networking/VPC-Services.html#vpc-endpoints">VPC Endpoints</a></strong></td><td>Provide private access to AWS services within the VPC.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../vpc-and-networking/VPC-Services.html#aws-privatelink-vpc-endpoint-services">PrivateLink</a></strong></td><td>Privately connect to a service in a 3rd party VPC.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../vpc-and-networking/VPC-Services.html#vpc-flow-logs">VPC Flow Logs</a></strong></td><td>Network traffic logs.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../vpc-and-networking/Hybrid-Cloud-Connection.html#site-to-site-vpn">Site-to-Site VPN</a></strong></td><td>VPN over the public internet between an on-premises data center and AWS.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../vpc-and-networking/Hybrid-Cloud-Connection.html#aws-client-vpn">Client VPN</a></strong></td><td>OpenVPN connection from your computer into your VPC.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../vpc-and-networking/Hybrid-Cloud-Connection.html#direct-connect-dx">Direct Connect</a></strong></td><td>Direct private connection to AWS.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../vpc-and-networking/Hybrid-Cloud-Connection.html#transit-gateway">Transit Gateway</a></strong></td><td>Connect thousands of VPCs and on-premises networks together.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      </tbody>
+      </table>
+      </div>
+
+      </details>
+      <details class="chapter"><summary><h2 id="global-infrastructure"><a href="../global-infrastructure/AWS-Global-Infrastructure.html">Global Infrastructure</a></h2></summary>
+      <div class="table-wrap service-table">
+      <table>
+      <thead><tr><th>Service</th><th>What it does</th><th>Tags</th></tr></thead>
+      <tbody>
+      <tr><td><strong><a href="../global-infrastructure/AWS-Global-Infrastructure.html#global-aws-infrastructure">Global Infrastructure</a></strong></td><td>Regions, Availability Zones and edge locations.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../global-infrastructure/Global-Applications.html#route-53-global-dns">Route 53</a></strong></td><td>Managed, highly available DNS and domain registrar.</td><td class="tags"><span class="tag tag-global">Global</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../global-infrastructure/Global-Applications.html#cloudfront-global-content-delivery-network-cdn">CloudFront</a></strong></td><td>Content Delivery Network (CDN) that caches content at edge locations.</td><td class="tags"><span class="tag tag-global">Global</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../global-infrastructure/Global-Applications.html#s3-transfer-acceleration">S3 Transfer Acceleration</a></strong></td><td>Speed up transfers to a bucket through edge locations.</td><td class="tags"><span class="tag tag-global">Global</span></td></tr>
+      <tr><td><strong><a href="../global-infrastructure/Global-Applications.html#aws-global-accelerator">Global Accelerator</a></strong></td><td>Improve global application availability and performance using the AWS network.</td><td class="tags"><span class="tag tag-global">Global</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../global-infrastructure/Other-Global-Applications.html#aws-outposts">Outposts</a></strong></td><td>AWS-managed server racks in your own data center.</td><td class="tags"><span class="tag tag-other">On-premises</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../global-infrastructure/Other-Global-Applications.html#aws-wavelength">Wavelength</a></strong></td><td>AWS infrastructure inside 5G networks, for ultra-low latency.</td><td class="tags"><span class="tag tag-az">AZ</span></td></tr>
+      <tr><td><strong><a href="../global-infrastructure/Other-Global-Applications.html#aws-local-zones">Local Zones</a></strong></td><td>Extend a region closer to end users for low latency.</td><td class="tags"><span class="tag tag-az">AZ</span></td></tr>
+      </tbody>
+      </table>
+      </div>
+
+      </details>
+      <details class="chapter"><summary><h2 id="deploying-and-managing-infrastructure-at-scale"><a href="../deploying-and-managing-infrastructure-at-scale/CloudFormation-and-Systems-Manager.html">Deploying and Managing Infrastructure at Scale</a></h2></summary>
+      <div class="table-wrap service-table">
+      <table>
+      <thead><tr><th>Service</th><th>What it does</th><th>Tags</th></tr></thead>
+      <tbody>
+      <tr><td><strong><a href="../deploying-and-managing-infrastructure-at-scale/CloudFormation-and-Systems-Manager.html#cloudformation">CloudFormation</a></strong></td><td>Declarative way of outlining your AWS infrastructure (Infrastructure as Code).</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../deploying-and-managing-infrastructure-at-scale/CloudFormation-and-Systems-Manager.html#aws-cdk">CDK</a></strong></td><td>Define your infrastructure using a programming language.</td><td class="tags"><span class="tag tag-tool">Tool</span></td></tr>
+      <tr><td><strong><a href="../deploying-and-managing-infrastructure-at-scale/CloudFormation-and-Systems-Manager.html#aws-infrastructure-composer">Infrastructure Composer</a></strong></td><td>Visually design and build serverless applications on a canvas.</td><td class="tags"><span class="tag tag-tool">Tool</span></td></tr>
+      <tr><td><strong><a href="../deploying-and-managing-infrastructure-at-scale/CloudFormation-and-Systems-Manager.html#systems-manager-ssm-hybrid">Systems Manager (SSM)</a></strong></td><td>Manage your fleet of EC2 and on-premises systems at scale.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../deploying-and-managing-infrastructure-at-scale/CloudFormation-and-Systems-Manager.html#systems-manager-ssm-session-manager">SSM Session Manager</a></strong></td><td>Start a secure shell on your instances without SSH access or open ports.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../deploying-and-managing-infrastructure-at-scale/CloudFormation-and-Systems-Manager.html#systems-manager-parameter-store">SSM Parameter Store</a></strong></td><td>Secure storage for configuration and secrets.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../deploying-and-managing-infrastructure-at-scale/Developer-Services.html#elastic-beanstalk">Elastic Beanstalk</a></strong></td><td>Developer-centric view of deploying an application on AWS.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../deploying-and-managing-infrastructure-at-scale/Developer-Services.html#aws-codedeploy-hybrid">CodeDeploy</a></strong></td><td>Automate application deployments to EC2 and on-premises servers.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../deploying-and-managing-infrastructure-at-scale/Developer-Services.html#codecommit">CodeCommit</a></strong></td><td>Git repositories in the cloud.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../deploying-and-managing-infrastructure-at-scale/Developer-Services.html#codebuild">CodeBuild</a></strong></td><td>Build and test code in the cloud.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../deploying-and-managing-infrastructure-at-scale/Developer-Services.html#codepipeline">CodePipeline</a></strong></td><td>Orchestrate the steps from code to production.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../deploying-and-managing-infrastructure-at-scale/Developer-Services.html#codeartifact">CodeArtifact</a></strong></td><td>Store and retrieve software packages and dependencies.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      </tbody>
+      </table>
+      </div>
+
+      </details>
+      <details class="chapter"><summary><h2 id="cloud-integration"><a href="../cloud-integration/Cloud-Integrations.html">Cloud Integration</a></h2></summary>
+      <div class="table-wrap service-table">
+      <table>
+      <thead><tr><th>Service</th><th>What it does</th><th>Tags</th></tr></thead>
+      <tbody>
+      <tr><td><strong><a href="../cloud-integration/Cloud-Integrations.html#simple-queue-service-amazon-sqs">SQS</a></strong></td><td>Fully managed message queue to decouple applications.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../cloud-integration/Cloud-Integrations.html#amazon-kinesis-data-streams">Kinesis Data Streams</a></strong></td><td>Collect and process large streams of data in real time.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../cloud-integration/Cloud-Integrations.html#amazon-data-firehose">Data Firehose</a></strong></td><td>Load streaming data into S3, Redshift and other destinations.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../cloud-integration/Cloud-Integrations.html#simple-notification-service-amazon-sns">SNS</a></strong></td><td>Send one message to many receivers (pub/sub).</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../cloud-integration/Cloud-Integrations.html#amazon-mq">Amazon MQ</a></strong></td><td>Managed message broker for ActiveMQ and RabbitMQ.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../cloud-integration/Cloud-Integrations.html#aws-step-functions">Step Functions</a></strong></td><td>Build serverless visual workflows to orchestrate Lambda functions.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      </tbody>
+      </table>
+      </div>
+
+      </details>
+      <details class="chapter"><summary><h2 id="cloud-monitoring"><a href="../cloud-monitoring/Cloud-Monitoring.html">Cloud Monitoring</a></h2></summary>
+      <div class="table-wrap service-table">
+      <table>
+      <thead><tr><th>Service</th><th>What it does</th><th>Tags</th></tr></thead>
+      <tbody>
+      <tr><td><strong><a href="../cloud-monitoring/CloudWatch-Services.html#cloudwatch-metrics">CloudWatch Metrics</a></strong></td><td>Metrics for every service in AWS.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../cloud-monitoring/CloudWatch-Services.html#cloudwatch-alarms">CloudWatch Alarms</a></strong></td><td>Trigger notifications for any metric.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../cloud-monitoring/CloudWatch-Services.html#cloudwatch-logs">CloudWatch Logs</a></strong></td><td>Collect, monitor and analyze log data.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../cloud-monitoring/CloudWatch-Services.html#cloudwatch-events-eventbridge">EventBridge</a></strong></td><td>React to events in AWS or schedule them.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../cloud-monitoring/Other-Monitoring-Services.html#aws-cloudtrail">CloudTrail</a></strong></td><td>Governance, compliance and audit of API calls in your account.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../cloud-monitoring/Other-Monitoring-Services.html#cloudtrail-insights">CloudTrail Insights</a></strong></td><td>Detect unusual activity in your account.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../cloud-monitoring/Other-Monitoring-Services.html#aws-x-ray">X-Ray</a></strong></td><td>Trace requests through your application to find issues.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../cloud-monitoring/Other-Monitoring-Services.html#aws-health-dashboard-service-history">Health Dashboard: Service History</a></strong></td><td>Status of all AWS services across all regions.</td><td class="tags"><span class="tag tag-global">Global</span></td></tr>
+      <tr><td><strong><a href="../cloud-monitoring/Other-Monitoring-Services.html#aws-health-dashboard-your-account">Health Dashboard: Your Account</a></strong></td><td>Alerts and guidance for events affecting your resources.</td><td class="tags"><span class="tag tag-global">Global</span></td></tr>
+      </tbody>
+      </table>
+      </div>
+
+      </details>
+      <details class="chapter"><summary><h2 id="machine-learning"><a href="../machine-learning/Machine-Learning.html">Machine Learning</a></h2></summary>
+      <div class="table-wrap service-table">
+      <table>
+      <thead><tr><th>Service</th><th>What it does</th><th>Tags</th></tr></thead>
+      <tbody>
+      <tr><td><strong><a href="../machine-learning/Machine-Learning.html#amazon-rekognition">Rekognition</a></strong></td><td>Find objects, people, text and scenes in images and videos.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../machine-learning/Machine-Learning.html#amazon-transcribe">Transcribe</a></strong></td><td>Convert speech to text.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../machine-learning/Machine-Learning.html#amazon-polly">Polly</a></strong></td><td>Convert text to speech.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../machine-learning/Machine-Learning.html#amazon-translate">Translate</a></strong></td><td>Natural and accurate language translation.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../machine-learning/Machine-Learning.html#amazon-lex">Lex</a></strong></td><td>Build chatbots with speech recognition and natural language understanding.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../machine-learning/Machine-Learning.html#amazon-connect">Connect</a></strong></td><td>Cloud contact center.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../machine-learning/Machine-Learning.html#amazon-comprehend">Comprehend</a></strong></td><td>Natural language processing to find insights in text.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../machine-learning/Machine-Learning.html#amazon-sagemaker-ai">SageMaker AI</a></strong></td><td>Build, train and deploy machine learning models.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../machine-learning/Machine-Learning.html#amazon-kendra">Kendra</a></strong></td><td>ML-powered search engine.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../machine-learning/Machine-Learning.html#amazon-personalize">Personalize</a></strong></td><td>Real-time personalized recommendations.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../machine-learning/Machine-Learning.html#amazon-textract">Textract</a></strong></td><td>Detect text and data in documents.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      </tbody>
+      </table>
+      </div>
+
+      </details>
+      <details class="chapter"><summary><h2 id="other-services"><a href="../other-services/Other-Services.html">Other Services</a></h2></summary>
+      <div class="table-wrap service-table">
+      <table>
+      <thead><tr><th>Service</th><th>What it does</th><th>Tags</th></tr></thead>
+      <tbody>
+      <tr><td><strong><a href="../other-services/Other-Services.html#amazon-workspaces">WorkSpaces</a></strong></td><td>Managed Desktops as a Service (DaaS), hosted in the cloud.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../other-services/Other-Services.html#amazon-appstream-20">AppStream 2.0</a></strong></td><td>Stream a desktop application to a web browser, no need to install it.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../other-services/Other-Services.html#aws-iot-core">IoT Core</a></strong></td><td>Connect IoT devices to the AWS cloud.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../other-services/Other-Services.html#aws-amplify">Amplify</a></strong></td><td>Develop and deploy scalable full-stack web and mobile applications.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../other-services/Other-Services.html#aws-appsync">AppSync</a></strong></td><td>Store and sync data across mobile and web apps in real time (GraphQL).</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../other-services/Other-Services.html#aws-device-farm">Device Farm</a></strong></td><td>Test web and mobile apps against real browsers and devices.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../other-services/Other-Services.html#aws-ground-station">Ground Station</a></strong></td><td>Fully managed service to control satellite communications.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../other-services/Other-Services.html#amazon-pinpoint">Pinpoint</a></strong></td><td>Scalable 2-way marketing communications (email, SMS, push, voice), support ended October 2026.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../other-services/Disaster-Recovery.html">Disaster Recovery Strategies</a></strong></td><td>Backup and Restore, Pilot Light, Warm Standby and Multi-Site / Hot-Site.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../other-services/Disaster-Recovery.html#aws-elastic-disaster-recovery-drs">Elastic Disaster Recovery (DRS)</a></strong></td><td>Quickly and easily recover your physical, virtual and cloud servers.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../other-services/Disaster-Recovery.html#aws-backup">Backup</a></strong></td><td>Centrally manage and automate backups across AWS services.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../other-services/Disaster-Recovery.html#aws-fault-injection-service-fis">Fault Injection Service (FIS)</a></strong></td><td>Run chaos engineering experiments on your AWS workloads.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../other-services/Cloud-Migration.html#cloud-migration-strategies-the-7rs">Migration Strategies (7Rs)</a></strong></td><td>Retire, Retain, Relocate, Rehost, Replatform, Repurchase, Refactor.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../other-services/Cloud-Migration.html#aws-application-migration-service-mgn">Application Migration Service (MGN)</a></strong></td><td>Lift-and-shift of servers to AWS.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../other-services/Cloud-Migration.html#aws-migration-evaluator">Migration Evaluator</a></strong></td><td>Build a data-driven business case for migrating to AWS.</td><td class="tags"><span class="tag tag-tool">Tool</span></td></tr>
+      <tr><td><strong><a href="../other-services/Cloud-Migration.html#aws-migration-hub">Migration Hub</a></strong></td><td>Central location to track the progress of application migrations.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      </tbody>
+      </table>
+      </div>
+
+      </details>
+      <details class="chapter"><summary><h2 id="security-and-compliance"><a href="../security-and-compliance/DDoS-Protection-and-Firewalls.html">Security and Compliance</a></h2></summary>
+      <div class="table-wrap service-table">
+      <table>
+      <thead><tr><th>Service</th><th>What it does</th><th>Tags</th></tr></thead>
+      <tbody>
+      <tr><td><strong><a href="../security-and-compliance/DDoS-Protection-and-Firewalls.html#aws-shield-standard">Shield Standard</a></strong></td><td>Free, automatic DDoS protection against Layer 3/4 attacks for all customers.</td><td class="tags"><span class="tag tag-global">Global</span></td></tr>
+      <tr><td><strong><a href="../security-and-compliance/DDoS-Protection-and-Firewalls.html#aws-shield-advanced">Shield Advanced</a></strong></td><td>Optional, protection against more sophisticated DDoS attacks, 24/7 Shield Response Team, cost protection.</td><td class="tags"><span class="tag tag-global">Global</span></td></tr>
+      <tr><td><strong><a href="../security-and-compliance/DDoS-Protection-and-Firewalls.html#aws-web-application-firewall-waf">WAF</a></strong></td><td>Protects web applications from common web exploits (Layer 7), using a Web ACL.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-global">Global (with CloudFront)</span></td></tr>
+      <tr><td><strong><a href="../security-and-compliance/DDoS-Protection-and-Firewalls.html#aws-network-firewall">Network Firewall</a></strong></td><td>Protects your entire VPC, from Layer 3 to Layer 7.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../security-and-compliance/DDoS-Protection-and-Firewalls.html#aws-firewall-manager">Firewall Manager</a></strong></td><td>Manage security rules in all accounts of an AWS Organization.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../security-and-compliance/Encryption-and-Certificates.html#aws-key-management-service-kms">KMS</a></strong></td><td>Manages the encryption keys for us.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../security-and-compliance/Encryption-and-Certificates.html#aws-cloudhsm">CloudHSM</a></strong></td><td>Dedicated hardware (HSM) for encryption, you manage your own keys.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      <tr><td><strong><a href="../security-and-compliance/Encryption-and-Certificates.html#aws-certificate-manager-acm">Certificate Manager (ACM)</a></strong></td><td>Provision, manage and deploy SSL/TLS certificates for HTTPS.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../security-and-compliance/Encryption-and-Certificates.html#aws-secrets-manager">Secrets Manager</a></strong></td><td>Store secrets, with rotation of secrets every X days.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../security-and-compliance/Other-Security-Services.html#amazon-guardduty">GuardDuty</a></strong></td><td>Intelligent threat discovery using machine learning and anomaly detection.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../security-and-compliance/Other-Security-Services.html#amazon-inspector">Inspector</a></strong></td><td>Automated security assessments for EC2, container images and Lambda.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../security-and-compliance/Other-Security-Services.html#aws-config">Config</a></strong></td><td>Audit and record compliance and configuration changes of your resources.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../security-and-compliance/Other-Security-Services.html#amazon-macie">Macie</a></strong></td><td>Discover and protect sensitive data such as PII, using machine learning.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../security-and-compliance/Other-Security-Services.html#aws-security-hub">Security Hub</a></strong></td><td>Central security tool across several accounts, aggregates findings.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../security-and-compliance/Other-Security-Services.html#amazon-detective">Detective</a></strong></td><td>Investigate and find the root cause of security issues.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../security-and-compliance/Other-Security-Services.html#aws-abuse">Abuse</a></strong></td><td>Report AWS resources used for abusive or illegal purposes.</td><td class="tags"><span class="tag tag-program">Program</span></td></tr>
+      <tr><td><strong><a href="../security-and-compliance/Other-Security-Services.html#aws-artifact-not-really-a-service">Artifact</a></strong></td><td>On-demand access to AWS compliance documents and agreements.</td><td class="tags"><span class="tag tag-tool">Tool</span></td></tr>
+      <tr><td><strong><a href="../security-and-compliance/Other-Security-Services.html#iam-access-analyzer">IAM Access Analyzer</a></strong></td><td>Find which resources are shared externally, outside the zone of trust.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      </tbody>
+      </table>
+      </div>
+
+      </details>
+      <details class="chapter"><summary><h2 id="advanced-identity"><a href="../advanced-identity/Advanced-Identity-Services.html">Advanced Identity</a></h2></summary>
+      <div class="table-wrap service-table">
+      <table>
+      <thead><tr><th>Service</th><th>What it does</th><th>Tags</th></tr></thead>
+      <tbody>
+      <tr><td><strong><a href="../advanced-identity/Advanced-Identity-Services.html#aws-sts-security-token-service">STS</a></strong></td><td>Temporary, limited-privileges credentials to access AWS resources.</td><td class="tags"><span class="tag tag-global">Global</span></td></tr>
+      <tr><td><strong><a href="../advanced-identity/Advanced-Identity-Services.html#amazon-cognito">Cognito</a></strong></td><td>Identity for web and mobile application users, with a database of users.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-serverless">Serverless</span></td></tr>
+      <tr><td><strong><a href="../advanced-identity/Advanced-Identity-Services.html#aws-iam-identity-center">IAM Identity Center</a></strong></td><td>Single sign-on for AWS accounts, business cloud applications and SAML 2.0 applications.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../advanced-identity/Advanced-Identity-Services.html#aws-directory-services">Directory Services</a></strong></td><td>Integrate Microsoft Active Directory in AWS.</td><td class="tags"><span class="tag tag-region">Region</span> <span class="tag tag-managed">Managed</span></td></tr>
+      </tbody>
+      </table>
+      </div>
+
+      </details>
+      <details class="chapter"><summary><h2 id="account-billing-and-support"><a href="../account-billing-and-support/Account-Management.html">Account, Billing and Support</a></h2></summary>
+      <div class="table-wrap service-table">
+      <table>
+      <thead><tr><th>Service</th><th>What it does</th><th>Tags</th></tr></thead>
+      <tbody>
+      <tr><td><strong><a href="../account-billing-and-support/Account-Management.html#aws-organizations">Organizations</a></strong></td><td>Manage multiple AWS accounts, with consolidated billing.</td><td class="tags"><span class="tag tag-global">Global</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Account-Management.html#organizational-units-ou">Organizational Units (OU)</a></strong></td><td>Group accounts in a hierarchy.</td><td class="tags"><span class="tag tag-global">Global</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Account-Management.html#1-service-control-policies-scp">SCP</a></strong></td><td>Allow or deny actions for accounts in an OU.</td><td class="tags"><span class="tag tag-global">Global</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Account-Management.html#aws-control-tower">Control Tower</a></strong></td><td>Set up and govern a secure multi-account environment.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Account-Management.html#aws-resource-access-manager-aws-ram">Resource Access Manager (RAM)</a></strong></td><td>Share AWS resources you own with other accounts.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Account-Management.html#aws-service-catalog">Service Catalog</a></strong></td><td>Let users launch only approved, pre-configured products.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/AWS-Pricing-Models.html#free-services--free-plan-in-aws">Free Plan</a></strong></td><td>Free services and the free plan in AWS.</td><td class="tags"><span class="tag tag-pricing">Pricing</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/AWS-Pricing-Models.html#compute-pricing">Compute Pricing</a></strong></td><td>Pricing of EC2, Lambda, ECS and Fargate.</td><td class="tags"><span class="tag tag-pricing">Pricing</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/AWS-Pricing-Models.html#storage-pricing">Storage Pricing</a></strong></td><td>Pricing of S3, EFS and EBS.</td><td class="tags"><span class="tag tag-pricing">Pricing</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/AWS-Pricing-Models.html#database-pricing">Database Pricing</a></strong></td><td>Pricing of RDS.</td><td class="tags"><span class="tag tag-pricing">Pricing</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/AWS-Pricing-Models.html#content-delivery">Content Delivery Pricing</a></strong></td><td>Pricing of CloudFront.</td><td class="tags"><span class="tag tag-pricing">Pricing</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/AWS-Pricing-Models.html#networking-costs-in-aws-per-gb-simplified">Network Costs</a></strong></td><td>Data transfer costs per GB, simplified.</td><td class="tags"><span class="tag tag-pricing">Pricing</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/AWS-Pricing-Models.html#aws-compute-optimizer">Compute Optimizer</a></strong></td><td>Recommends optimal AWS resources to reduce cost and improve performance.</td><td class="tags"><span class="tag tag-tool">Tool</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/AWS-Pricing-Models.html#aws-right-sizing">Right Sizing</a></strong></td><td>Match instance types and sizes to your workload at the lowest cost.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Billing-and-Costing.html#consolidated-billing">Consolidated Billing</a></strong></td><td>Combined usage across accounts for volume discounts.</td><td class="tags"><span class="tag tag-feature">Feature</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Billing-and-Costing.html#tags">Tags and Resource Groups</a></strong></td><td>Organize and find your resources.</td><td class="tags"><span class="tag tag-feature">Feature</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Billing-and-Costing.html#pricing-calculator">Pricing Calculator</a></strong></td><td>Estimate the cost of your solution on AWS.</td><td class="tags"><span class="tag tag-tool">Tool</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Billing-and-Costing.html#1-billing-dashboard">Billing Dashboard</a></strong></td><td>High-level view of your costs.</td><td class="tags"><span class="tag tag-global">Global</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Billing-and-Costing.html#2-cost-allocation-tags">Cost Allocation Tags</a></strong></td><td>Track costs at a detailed level using tags.</td><td class="tags"><span class="tag tag-feature">Feature</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Billing-and-Costing.html#3-cost-and-usage-reports">Cost and Usage Reports</a></strong></td><td>Most comprehensive set of cost and usage data.</td><td class="tags"><span class="tag tag-feature">Feature</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Billing-and-Costing.html#4-cost-explorer">Cost Explorer</a></strong></td><td>Visualize, understand and manage your costs and usage over time.</td><td class="tags"><span class="tag tag-global">Global</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Billing-and-Costing.html#1-billing-alarms-in-cloudwatch">Billing Alarms</a></strong></td><td>CloudWatch alarm on actual charges.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Billing-and-Costing.html#2-budgets">Budgets</a></strong></td><td>Alerts when cost or usage exceeds (or is forecast to exceed) a budget.</td><td class="tags"><span class="tag tag-global">Global</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Billing-and-Costing.html#aws-cost-anomaly-detection">Cost Anomaly Detection</a></strong></td><td>Detect unusual spend using machine learning.</td><td class="tags"><span class="tag tag-global">Global</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Billing-and-Costing.html#aws-service-quotas">Service Quotas</a></strong></td><td>Notify you when you are close to a service quota.</td><td class="tags"><span class="tag tag-region">Region</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Billing-and-Costing.html#aws-trusted-advisor">Trusted Advisor</a></strong></td><td>Recommendations on cost, performance, security and more.</td><td class="tags"><span class="tag tag-global">Global</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Support-Plans.html#aws-basic-support-plan">Basic Support</a></strong></td><td>Free plan with customer service and core Trusted Advisor checks.</td><td class="tags"><span class="tag tag-pricing">Pricing</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Support-Plans.html#aws-business-support-plan-247">Business Support+</a></strong></td><td>24/7 support for production workloads.</td><td class="tags"><span class="tag tag-pricing">Pricing</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Support-Plans.html#aws-enterprise-support-plan-247">Enterprise Support</a></strong></td><td>24/7 support for business and mission-critical workloads, with a TAM.</td><td class="tags"><span class="tag tag-pricing">Pricing</span></td></tr>
+      <tr><td><strong><a href="../account-billing-and-support/Support-Plans.html#aws-unified-operations-support-plan-247">Unified Operations Support</a></strong></td><td>Highest level of support for the most critical workloads.</td><td class="tags"><span class="tag tag-pricing">Pricing</span></td></tr>
+      </tbody>
+      </table>
+      </div>
+
+      </details>
+      <details class="chapter"><summary><h2 id="aws-architecting-and-ecosystem"><a href="../aws-architecting-and-ecosystem/AWS-Architecting.html">AWS Architecting and Ecosystem</a></h2></summary>
+      <div class="table-wrap service-table">
+      <table>
+      <thead><tr><th>Service</th><th>What it does</th><th>Tags</th></tr></thead>
+      <tbody>
+      <tr><td><strong><a href="../aws-architecting-and-ecosystem/AWS-Architecting.html#well-architected-framework">Well-Architected Framework</a></strong></td><td>6 pillars: Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../aws-architecting-and-ecosystem/AWS-Architecting.html#aws-well-architected-tool">Well-Architected Tool</a></strong></td><td>Free tool to review your architectures against the 6 pillars.</td><td class="tags"><span class="tag tag-tool">Tool</span></td></tr>
+      <tr><td><strong><a href="../aws-architecting-and-ecosystem/AWS-Architecting.html#aws-customer-carbon-footprint-tool">Customer Carbon Footprint Tool</a></strong></td><td>Track, measure and forecast the carbon emissions from your AWS usage.</td><td class="tags"><span class="tag tag-tool">Tool</span></td></tr>
+      <tr><td><strong><a href="../aws-architecting-and-ecosystem/AWS-CAF-and-Ecosystem.html#aws-cloud-adoption-framework-aws-caf">Cloud Adoption Framework (CAF)</a></strong></td><td>Plan for digital transformation, grouped in six perspectives.</td><td class="tags"><span class="tag tag-concept">Concept</span></td></tr>
+      <tr><td><strong><a href="../aws-architecting-and-ecosystem/AWS-CAF-and-Ecosystem.html#aws-marketplace">Marketplace</a></strong></td><td>Digital catalog of 3rd party software, billed through your AWS bill.</td><td class="tags"><span class="tag tag-program">Program</span></td></tr>
+      <tr><td><strong><a href="../aws-architecting-and-ecosystem/AWS-CAF-and-Ecosystem.html#aws-professional-services-and-partner-network">Partner Network (APN)</a></strong></td><td>Technology, Consulting and Training Partners.</td><td class="tags"><span class="tag tag-program">Program</span></td></tr>
+      <tr><td><strong><a href="../aws-architecting-and-ecosystem/AWS-CAF-and-Ecosystem.html#aws-repost">re:Post</a></strong></td><td>AWS-managed Q&amp;A service, the StackOverflow of AWS.</td><td class="tags"><span class="tag tag-program">Program</span></td></tr>
+      <tr><td><strong><a href="../aws-architecting-and-ecosystem/AWS-CAF-and-Ecosystem.html#aws-repost-knowledge-center">re:Post Knowledge Center</a></strong></td><td>The most frequent and common questions and requests.</td><td class="tags"><span class="tag tag-program">Program</span></td></tr>
+      <tr><td><strong><a href="../aws-architecting-and-ecosystem/AWS-CAF-and-Ecosystem.html#aws-managed-services-ams">Managed Services (AMS)</a></strong></td><td>AWS experts manage and operate your infrastructure.</td><td class="tags"><span class="tag tag-program">Program</span></td></tr>
+      </tbody>
+      </table>
+      </div>
+      </details>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

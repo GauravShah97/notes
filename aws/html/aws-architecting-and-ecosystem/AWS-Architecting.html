@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS Architecting | AWS Certified Cloud Practitioner (CLF-C02)</title>
+  <meta name="description" content="AWS Architecting, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../notes.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / AWS Architecting and Ecosystem / AWS Architecting</div>
+        <div class="title-row"><h1>AWS Architecting</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card">
+      <h2 id="aws-cloud-best-practices">AWS Cloud Best Practices</h2>
+      <ul>
+      <li><strong>Scalability</strong>: vertical and horizontal.
+      </li>
+      <li><strong>Disposable Resources</strong>: servers should be disposable and easily configured.
+      </li>
+      <li><strong>Automation</strong>: Serverless, Infrastructure as a Service, Auto Scaling, etc.
+      </li>
+      <li><strong>Loose Coupling</strong>:
+      <ul>
+      <li>Monoliths are applications that do more and more over time and become bigger.
+      </li>
+      <li>Break them down into smaller, loosely coupled components.
+      </li>
+      <li>A change or a failure in one component should not cascade to other components.
+      </li></ul>
+      </li>
+      <li><strong>Services, not Servers</strong>:
+      <ul>
+      <li>Don't use just EC2.
+      </li>
+      <li>Use managed services, databases, serverless, etc.
+      </li></ul>
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="well-architected-framework">Well-Architected Framework</h2>
+      <ul>
+      <li>The AWS Well-Architected Framework has 6 pillars.
+      </li></ul>
+      <h3 id="1-operational-excellence">1. Operational Excellence</h3>
+      <ul>
+      <li>This pillar is about <strong>running workloads well and getting better over time</strong>: automating changes, monitoring, responding to events, and learning from failures.
+      </li></ul>
+      <p><strong>Design principles</strong>:</p>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Principle</th><th>Description</th></tr></thead>
+      <tbody>
+      <tr><td><strong>Perform operations as code</strong></td><td>Infrastructure as Code.</td></tr>
+      <tr><td><strong>Make frequent, small, reversible changes</strong></td><td>In case of any failure, you can reverse the change.</td></tr>
+      <tr><td><strong>Refine operations procedures frequently</strong></td><td>Ensure that team members are familiar with them.</td></tr>
+      <tr><td><strong>Anticipate failure</strong></td><td></td></tr>
+      <tr><td><strong>Learn from all operational failures</strong></td><td></td></tr>
+      <tr><td><strong>Use managed services</strong></td><td>Reduces operational burden.</td></tr>
+      <tr><td><strong>Implement observability for actionable insights</strong></td><td>Performance, reliability, cost, etc.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <h3 id="2-security">2. Security</h3>
+      <ul>
+      <li>Protecting information and systems: managing <strong>who can do what</strong> (identity and access), protecting data <strong>in transit and at rest</strong> (encryption), detecting threats, and being able to respond to incidents.
+      </li></ul>
+      <p><strong>Design principles</strong>:</p>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Principle</th><th>Description</th></tr></thead>
+      <tbody>
+      <tr><td><strong>Implement a strong identity foundation</strong></td><td>Centralize privilege management and reduce (or even eliminate) reliance on long-term credentials. Principle of least privilege, IAM.</td></tr>
+      <tr><td><strong>Enable traceability</strong></td><td>Integrate logs and metrics with systems to automatically respond and take action.</td></tr>
+      <tr><td><strong>Apply security at all layers</strong></td><td>Like edge network, VPC, subnet, load balancer, every instance, operating system, and application.</td></tr>
+      <tr><td><strong>Automate security best practices</strong></td><td></td></tr>
+      <tr><td><strong>Protect data in transit and at rest</strong></td><td>Encryption, tokenization, and access control.</td></tr>
+      <tr><td><strong>Keep people away from data</strong></td><td>Reduce or eliminate the need for direct access or manual processing of data.</td></tr>
+      <tr><td><strong>Prepare for security events</strong></td><td>Run incident response simulations and use tools with automation to increase your speed for detection, investigation, and recovery.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <h3 id="3-reliability">3. Reliability</h3>
+      <ul>
+      <li>The ability of a system to <strong>do its job correctly and consistently</strong>, and to <strong>recover</strong> from failures automatically. This is where <strong>multiple AZs</strong>, backups, and auto scaling live.
+      </li></ul>
+      <p><strong>Design principles</strong>:</p>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Principle</th><th>Description</th></tr></thead>
+      <tbody>
+      <tr><td><strong>Test recovery procedures</strong></td><td>Use automation to simulate different failures or to recreate scenarios that led to failures before.</td></tr>
+      <tr><td><strong>Automatically recover from failure</strong></td><td>Anticipate and remediate failures before they occur.</td></tr>
+      <tr><td><strong>Scale horizontally to increase aggregate system availability</strong></td><td>Distribute requests across multiple, smaller resources to ensure that they don't share a common point of failure.</td></tr>
+      <tr><td><strong>Stop guessing capacity</strong></td><td>Maintain the optimal level to satisfy demand without over or under provisioning. Use Auto Scaling.</td></tr>
+      <tr><td><strong>Manage change in automation</strong></td><td>Use automation to make changes to infrastructure.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <aside class="tipbox careful"><div class="tipbox-label">Careful, Reliability vs. Performance Efficiency</div><p>Reliability = <em>staying up / recovering</em>. Performance = <em>being fast / using the right resources</em>. The exam plays these against each other.</p></aside>
+      <h3 id="4-performance-efficiency">4. Performance Efficiency</h3>
+      <ul>
+      <li>Using <strong>the right resources, sized correctly</strong>, and keeping that efficiency as demand and technology change. Picking the right instance type, using serverless where it fits, and not over/under-provisioning.
+      </li></ul>
+      <p><strong>Design principles</strong>:</p>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Principle</th><th>Description</th></tr></thead>
+      <tbody>
+      <tr><td><strong>Democratize advanced technologies</strong></td><td>Advanced technologies become services, so you can focus more on product development.</td></tr>
+      <tr><td><strong>Go global in minutes</strong></td><td>Easy deployment in multiple regions.</td></tr>
+      <tr><td><strong>Use serverless architectures</strong></td><td>Avoid the burden of managing servers.</td></tr>
+      <tr><td><strong>Experiment more often</strong></td><td>Easy to carry out comparative testing.</td></tr>
+      <tr><td><strong>Mechanical sympathy</strong></td><td>Be aware of all AWS services.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <h3 id="5-cost-optimization">5. Cost Optimization</h3>
+      <ul>
+      <li><strong>Running systems to deliver business value at the lowest price.</strong> Paying only for what you need, choosing the right pricing models, and turning off waste.
+      </li></ul>
+      <p><strong>Design principles</strong>:</p>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Principle</th><th>Description</th></tr></thead>
+      <tbody>
+      <tr><td><strong>Adopt a consumption model</strong></td><td>Pay only for what you use.</td></tr>
+      <tr><td><strong>Measure overall efficiency</strong></td><td>Use CloudWatch.</td></tr>
+      <tr><td><strong>Stop spending money on data center operations</strong></td><td>AWS does the infrastructure part and enables the customer to focus on organization projects.</td></tr>
+      <tr><td><strong>Analyze and attribute expenditure</strong></td><td>Accurate identification of system usage and costs helps measure return on investment (ROI). Make sure to use tags.</td></tr>
+      <tr><td><strong>Use managed and application level services to reduce cost of ownership</strong></td><td>As managed services operate at cloud scale, they can offer a lower cost per transaction or service.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <aside class="tipbox careful"><div class="tipbox-label">Careful, Cost Optimization vs. Performance Efficiency</div><p>Cost = <em>spending less</em>. Performance = <em>using the right, well-sized resources</em>. They overlap (right-sizing saves money) but the exam asks which the scenario emphasizes.</p></aside>
+      <h3 id="6-sustainability">6. Sustainability</h3>
+      <ul>
+      <li>The newest pillar: <strong>reducing the environmental impact</strong> of running cloud workloads, using energy efficiently, maximizing utilization, and choosing efficient options so you consume fewer resources.
+      </li></ul>
+      <p><strong>Design principles</strong>:</p>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Principle</th><th>Description</th></tr></thead>
+      <tbody>
+      <tr><td><strong>Understand your impact</strong></td><td>Establish performance indicators, evaluate improvements.</td></tr>
+      <tr><td><strong>Establish sustainability goals</strong></td><td>Set long-term goals for each workload, model return on investment (ROI).</td></tr>
+      <tr><td><strong>Maximize utilization</strong></td><td>Right size each workload to maximize the energy efficiency of the underlying hardware and minimize idle resources.</td></tr>
+      <tr><td><strong>Anticipate and adopt new, more efficient hardware and software offerings</strong></td><td>Design for flexibility to adopt new technologies over time.</td></tr>
+      <tr><td><strong>Use managed services</strong></td><td>Shared services reduce the amount of infrastructure. Managed services help automate sustainability best practices, such as moving infrequently accessed data to cold storage and adjusting compute capacity.</td></tr>
+      <tr><td><strong>Reduce the downstream impact of your cloud workloads</strong></td><td>Reduce the amount of energy or resources required to use your services.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-well-architected-tool">AWS Well-Architected Tool</h2>
+      <ul>
+      <li>A free tool to review your architectures against the 6 pillars of the Well-Architected Framework and adopt architectural best practices.
+      </li>
+      <li>It asks you a few questions for each pillar and, based on the answers you provide, it tells you the risks.
+      </li></ul>
+      <aside class="tipbox tip"><div class="tipbox-label">Exam tip</div><p>Review a workload against the 6 pillars → <strong>Well-Architected Tool</strong> (free).</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-customer-carbon-footprint-tool">AWS Customer Carbon Footprint Tool</h2>
+      <ul>
+      <li>Track, measure, review, and forecast the carbon emissions generated from your AWS usage.
+      </li>
+      <li>Helps you meet your own sustainability goals.
+      </li></ul>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

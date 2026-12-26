@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 240" role="img" aria-labelledby="iamg-t iamg-d">
+  <title id="iamg-t">IAM users and groups</title>
+  <desc id="iamg-d">Developers group contains Alice, Bob and Charles. Operations group contains David and Edward. Audit Team group contains Charles and David, so a user can belong to several groups. Fred belongs to no group.</desc>
+  <style>
+    .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+    .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+    .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+    .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+    .vpc-gw { fill: var(--accent, #0f766e); }
+    .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+    .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+    .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+    .vpc-mk { fill: var(--text-muted, #546967); }
+    .vpc-mka { fill: var(--accent, #0f766e); }
+    .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+    .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+    .vpc-badge { fill: var(--accent, #0f766e); }
+    .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+    .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+  
+    .g-dev { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.5; }
+    .g-aud { fill: none; stroke: var(--text, #1c2b2a); stroke-width: 2.5; stroke-dasharray: 8 5; }
+    .g-ops { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2.5; }
+    .g-user { fill: none; stroke: var(--text, #1c2b2a); stroke-width: 2; }
+</style>
+  <rect class="g-dev" x="20" y="36" width="320" height="150" rx="18"/>
+  <text class="vpc-l" x="36" y="26">Group: Developers</text>
+  <rect class="g-ops" x="390" y="36" width="200" height="150" rx="18"/>
+  <text class="vpc-l" x="406" y="26">Group: Operations</text>
+  <rect class="g-aud" x="250" y="56" width="230" height="150" rx="18"/>
+  <text class="vpc-l" x="365" y="226" text-anchor="middle">Group: Audit Team</text>
+  <circle class="g-user" cx="90" cy="86" r="12"/>
+  <path class="g-user" d="M70 124 a20 18 0 0 1 40 0 z"/>
+  <text class="vpc-t" x="90" y="152" text-anchor="middle">Alice</text>
+  <circle class="g-user" cx="180" cy="86" r="12"/>
+  <path class="g-user" d="M160 124 a20 18 0 0 1 40 0 z"/>
+  <text class="vpc-t" x="180" y="152" text-anchor="middle">Bob</text>
+  <circle class="g-user" cx="295" cy="86" r="12"/>
+  <path class="g-user" d="M275 124 a20 18 0 0 1 40 0 z"/>
+  <text class="vpc-t" x="295" y="152" text-anchor="middle">Charles</text>
+  <circle class="g-user" cx="435" cy="86" r="12"/>
+  <path class="g-user" d="M415 124 a20 18 0 0 1 40 0 z"/>
+  <text class="vpc-t" x="435" y="152" text-anchor="middle">David</text>
+  <circle class="g-user" cx="530" cy="86" r="12"/>
+  <path class="g-user" d="M510 124 a20 18 0 0 1 40 0 z"/>
+  <text class="vpc-t" x="530" y="152" text-anchor="middle">Edward</text>
+  <circle class="g-user" cx="650" cy="86" r="12"/>
+  <path class="g-user" d="M630 124 a20 18 0 0 1 40 0 z"/>
+  <text class="vpc-t" x="650" y="152" text-anchor="middle">Fred</text>
+  <text class="vpc-s" x="650" y="176" text-anchor="middle">no group</text>
+
+</svg>

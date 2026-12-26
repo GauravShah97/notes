@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="sg2-t sg2-d">
+  <title id="sg2-t">Security group inbound and outbound rules</title>
+  <desc id="sg2-d">Inbound: your computer on port 22 is allowed, another computer on port 22 is blocked. Outbound: the instance can reach any IP on any port by default.</desc>
+  <style>
+    .vpc-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+    .vpc-az { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+    .vpc-pub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+    .vpc-priv { fill: var(--surface-2, #dcebe9); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+    .vpc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+    .vpc-gw { fill: var(--accent, #0f766e); }
+    .vpc-rt { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .vpc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+    .vpc-gwt { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+    .vpc-m { font: 12px var(--font-mono, ui-monospace, monospace); fill: var(--text, #1c2b2a); }
+    .vpc-l { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+    .vpc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+    .vpc-nat { fill: none; stroke: var(--accent, #0f766e); stroke-width: 2.2; }
+    .vpc-mk { fill: var(--text-muted, #546967); }
+    .vpc-mka { fill: var(--accent, #0f766e); }
+    .vpc-sg { fill: none; stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+    .vpc-ok { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+    .vpc-badge { fill: var(--accent, #0f766e); }
+    .vpc-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+    .vpc-panel { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.5; }
+    .vpc-bold { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+  
+    .sg-ok { fill: none; stroke: var(--ok, #15803d); stroke-width: 3; }
+    .sg-bad { fill: none; stroke: var(--danger, #dc2626); stroke-width: 3; }
+    .sg-badt { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--danger, #dc2626); }
+    .sg-mkok { fill: var(--ok, #15803d); }
+    .sg-mkbad { fill: var(--danger, #dc2626); }
+</style>
+  <defs>
+    <marker id="sg2-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vpc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="sg2-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="sg-mkok" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="vpc-pub" x="20" y="20" width="140" height="300" rx="10"/>
+  <text class="vpc-t" x="90" y="170" text-anchor="middle">EC2 instance</text>
+  <text class="vpc-s" x="90" y="190" text-anchor="middle">IP XX.XX.XX.XX</text>
+  <rect class="vpc-box" x="140" y="30" width="270" height="130" rx="10"/>
+  <text class="vpc-t" x="275" y="92" text-anchor="middle">Security Group 1</text>
+  <text class="vpc-l" x="275" y="110" text-anchor="middle">Inbound</text>
+  <text class="vpc-s" x="275" y="128" text-anchor="middle">filter IP / port with rules</text>
+  <rect class="vpc-box" x="140" y="190" width="270" height="130" rx="10"/>
+  <text class="vpc-t" x="275" y="262" text-anchor="middle">Security Group 1</text>
+  <text class="vpc-l" x="275" y="280" text-anchor="middle">Outbound</text>
+  <text class="vpc-s" x="275" y="298" text-anchor="middle">filter IP / port with rules</text>
+  <rect class="vpc-box" x="540" y="30" width="200" height="56" rx="8"/>
+  <text class="vpc-t" x="640" y="54" text-anchor="middle">Your computer</text>
+  <text class="vpc-s" x="640" y="73" text-anchor="middle">authorized on port 22</text>
+  <rect class="vpc-box" x="540" y="104" width="200" height="56" rx="8"/>
+  <text class="vpc-t" x="640" y="128" text-anchor="middle">Other computer</text>
+  <text class="vpc-s" x="640" y="147" text-anchor="middle">not authorized on port 22</text>
+  <rect class="vpc-box" x="540" y="214" width="200" height="56" rx="8"/>
+  <text class="vpc-t" x="640" y="238" text-anchor="middle">WWW</text>
+  <text class="vpc-s" x="640" y="257" text-anchor="middle">any IP, any port</text>
+  <path class="sg-ok" d="M540 50 H40" marker-end="url(#sg2-g)"/>
+  <text class="vpc-ok" x="480" y="42" text-anchor="middle">port 22</text>
+  <path class="sg-bad" d="M540 132 H420"/>
+  <path class="sg-bad" d="M410 122 l-16 20 M394 122 l16 20" transform="translate(0 0)"/>
+  <text class="sg-badt" x="480" y="124" text-anchor="middle">port 22</text>
+  <text class="sg-badt" x="480" y="152" text-anchor="middle">blocked</text>
+  <path class="sg-ok" d="M40 242 H540" marker-end="url(#sg2-g)"/>
+  <text class="vpc-ok" x="480" y="234" text-anchor="middle">any port</text>
+
+</svg>

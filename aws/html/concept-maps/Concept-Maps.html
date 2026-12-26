@@ -1,0 +1,1440 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concept Maps | AWS Certified Cloud Practitioner (CLF-C02)</title>
+  <meta name="description" content="Concept Maps, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../notes.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / Concept Maps</div>
+        <div class="title-row"><h1>Concept Maps</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card">
+      <h2 id="learning-course-the-19-chapters">Learning course: the 19 chapters</h2>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 512" role="img" aria-labelledby="aa-tt aa-dd">
+        <title id="aa-tt">The 19 chapters of the notes in learning order, in seven parts</title>
+        <desc id="aa-dd">Foundations: Cloud Computing, IAM. Compute: EC2, Instance Storage, ELB and ASG, Other Compute. Storage and Databases: S3, Databases. Networking and Global Reach: VPC and Networking, Global Infrastructure. Building and Running Apps: Deploying, Cloud Integration, Cloud Monitoring, Machine Learning, Other Services. Security: Security and Compliance, Advanced Identity. Cost and Architecture: Account Billing and Support, Architecting.</desc>
+        <style>
+          .aa-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .aa-pick { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.6; }
+          .aa-bdg { fill: var(--accent, #0f766e); }
+          .aa-bt { font: 700 9.5px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .aa-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .aa-mk { fill: var(--text-muted, #546967); }
+          .aa-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .aa-t { font: 700 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .aa-pn { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .aa-cs { font: 11px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+        </style>
+        <defs>
+          <marker id="aa-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="aa-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+
+        <text class="aa-h" x="20" y="32">Part</text>
+        <text class="aa-h" x="175" y="32">Chapters, in learning order</text>
+
+        <rect class="aa-box" x="20" y="44" width="140" height="56" rx="10"/>
+        <text class="aa-t" x="90" y="77" text-anchor="middle">Foundations</text>
+        <path class="aa-line" d="M160 72 H175" marker-end="url(#aa-a)"/>
+        <rect class="aa-pick" x="175" y="44" width="115" height="56" rx="10"/>
+        <circle class="aa-bdg" cx="188" cy="57" r="8"/><text class="aa-bt" x="188" y="60.5" text-anchor="middle">1</text>
+        <text class="aa-pn" x="232.5" y="81" text-anchor="middle">Cloud Computing</text>
+        <text class="aa-cs" x="232.5" y="94" text-anchor="middle">IaaS, PaaS, SaaS</text>
+        <rect class="aa-pick" x="297.5" y="44" width="115" height="56" rx="10"/>
+        <circle class="aa-bdg" cx="310.5" cy="57" r="8"/><text class="aa-bt" x="310.5" y="60.5" text-anchor="middle">2</text>
+        <text class="aa-pn" x="355" y="81" text-anchor="middle">IAM</text>
+        <text class="aa-cs" x="355" y="94" text-anchor="middle">users, policies</text>
+
+        <rect class="aa-box" x="20" y="110" width="140" height="56" rx="10"/>
+        <text class="aa-t" x="90" y="143" text-anchor="middle">Compute</text>
+        <path class="aa-line" d="M160 138 H175" marker-end="url(#aa-a)"/>
+        <rect class="aa-pick" x="175" y="110" width="115" height="56" rx="10"/>
+        <circle class="aa-bdg" cx="188" cy="123" r="8"/><text class="aa-bt" x="188" y="126.5" text-anchor="middle">3</text>
+        <text class="aa-pn" x="232.5" y="147" text-anchor="middle">EC2</text>
+        <text class="aa-cs" x="232.5" y="160" text-anchor="middle">instances, AMI</text>
+        <rect class="aa-pick" x="297.5" y="110" width="115" height="56" rx="10"/>
+        <circle class="aa-bdg" cx="310.5" cy="123" r="8"/><text class="aa-bt" x="310.5" y="126.5" text-anchor="middle">4</text>
+        <text class="aa-pn" x="355" y="147" text-anchor="middle">Instance Storage</text>
+        <text class="aa-cs" x="355" y="160" text-anchor="middle">EBS, EFS, FSx</text>
+        <rect class="aa-pick" x="420" y="110" width="115" height="56" rx="10"/>
+        <circle class="aa-bdg" cx="433" cy="123" r="8"/><text class="aa-bt" x="433" y="126.5" text-anchor="middle">5</text>
+        <text class="aa-pn" x="477.5" y="147" text-anchor="middle">ELB and ASG</text>
+        <text class="aa-cs" x="477.5" y="160" text-anchor="middle">balance and scale</text>
+        <rect class="aa-pick" x="542.5" y="110" width="115" height="56" rx="10"/>
+        <circle class="aa-bdg" cx="555.5" cy="123" r="8"/><text class="aa-bt" x="555.5" y="126.5" text-anchor="middle">6</text>
+        <text class="aa-pn" x="600" y="147" text-anchor="middle">Other Compute</text>
+        <text class="aa-cs" x="600" y="160" text-anchor="middle">Lambda, containers</text>
+
+        <rect class="aa-box" x="20" y="176" width="140" height="56" rx="10"/>
+        <text class="aa-t" x="90" y="201" text-anchor="middle">Storage and</text>
+        <text class="aa-t" x="90" y="219" text-anchor="middle">Databases</text>
+        <path class="aa-line" d="M160 204 H175" marker-end="url(#aa-a)"/>
+        <rect class="aa-pick" x="175" y="176" width="115" height="56" rx="10"/>
+        <circle class="aa-bdg" cx="188" cy="189" r="8"/><text class="aa-bt" x="188" y="192.5" text-anchor="middle">7</text>
+        <text class="aa-pn" x="232.5" y="213" text-anchor="middle">S3</text>
+        <text class="aa-cs" x="232.5" y="226" text-anchor="middle">buckets, classes</text>
+        <rect class="aa-pick" x="297.5" y="176" width="115" height="56" rx="10"/>
+        <circle class="aa-bdg" cx="310.5" cy="189" r="8"/><text class="aa-bt" x="310.5" y="192.5" text-anchor="middle">8</text>
+        <text class="aa-pn" x="355" y="213" text-anchor="middle">Databases</text>
+        <text class="aa-cs" x="355" y="226" text-anchor="middle">RDS, DynamoDB</text>
+
+        <rect class="aa-box" x="20" y="242" width="140" height="56" rx="10"/>
+        <text class="aa-t" x="90" y="267" text-anchor="middle">Networking and</text>
+        <text class="aa-t" x="90" y="285" text-anchor="middle">Global Reach</text>
+        <path class="aa-line" d="M160 270 H175" marker-end="url(#aa-a)"/>
+        <rect class="aa-pick" x="175" y="242" width="115" height="56" rx="10"/>
+        <circle class="aa-bdg" cx="188" cy="255" r="8"/><text class="aa-bt" x="188" y="258.5" text-anchor="middle">9</text>
+        <text class="aa-pn" x="232.5" y="279" text-anchor="middle">VPC, Networking</text>
+        <text class="aa-cs" x="232.5" y="292" text-anchor="middle">subnets, gateways</text>
+        <rect class="aa-pick" x="297.5" y="242" width="115" height="56" rx="10"/>
+        <circle class="aa-bdg" cx="310.5" cy="255" r="8"/><text class="aa-bt" x="310.5" y="258.5" text-anchor="middle">10</text>
+        <text class="aa-pn" x="355" y="279" text-anchor="middle">Global Infra</text>
+        <text class="aa-cs" x="355" y="292" text-anchor="middle">DNS, CDN</text>
+
+        <rect class="aa-box" x="20" y="308" width="140" height="56" rx="10"/>
+        <text class="aa-t" x="90" y="333" text-anchor="middle">Building and</text>
+        <text class="aa-t" x="90" y="351" text-anchor="middle">Running Apps</text>
+        <path class="aa-line" d="M160 336 H175" marker-end="url(#aa-a)"/>
+        <rect class="aa-pick" x="175" y="308" width="115" height="56" rx="10"/>
+        <circle class="aa-bdg" cx="188" cy="321" r="8"/><text class="aa-bt" x="188" y="324.5" text-anchor="middle">11</text>
+        <text class="aa-pn" x="232.5" y="345" text-anchor="middle">Deploying</text>
+        <text class="aa-cs" x="232.5" y="358" text-anchor="middle">IaC, SSM</text>
+        <rect class="aa-pick" x="297.5" y="308" width="115" height="56" rx="10"/>
+        <circle class="aa-bdg" cx="310.5" cy="321" r="8"/><text class="aa-bt" x="310.5" y="324.5" text-anchor="middle">12</text>
+        <text class="aa-pn" x="355" y="345" text-anchor="middle">Integration</text>
+        <text class="aa-cs" x="355" y="358" text-anchor="middle">SQS, SNS</text>
+        <rect class="aa-pick" x="420" y="308" width="115" height="56" rx="10"/>
+        <circle class="aa-bdg" cx="433" cy="321" r="8"/><text class="aa-bt" x="433" y="324.5" text-anchor="middle">13</text>
+        <text class="aa-pn" x="477.5" y="345" text-anchor="middle">Monitoring</text>
+        <text class="aa-cs" x="477.5" y="358" text-anchor="middle">CloudWatch</text>
+        <rect class="aa-pick" x="542.5" y="308" width="115" height="56" rx="10"/>
+        <circle class="aa-bdg" cx="555.5" cy="321" r="8"/><text class="aa-bt" x="555.5" y="324.5" text-anchor="middle">14</text>
+        <text class="aa-pn" x="600" y="345" text-anchor="middle">Machine Learning</text>
+        <text class="aa-cs" x="600" y="358" text-anchor="middle">Rekognition</text>
+        <rect class="aa-pick" x="665" y="308" width="115" height="56" rx="10"/>
+        <circle class="aa-bdg" cx="678" cy="321" r="8"/><text class="aa-bt" x="678" y="324.5" text-anchor="middle">15</text>
+        <text class="aa-pn" x="722.5" y="345" text-anchor="middle">Other Services</text>
+        <text class="aa-cs" x="722.5" y="358" text-anchor="middle">WorkSpaces, IoT</text>
+
+        <rect class="aa-box" x="20" y="374" width="140" height="56" rx="10"/>
+        <text class="aa-t" x="90" y="407" text-anchor="middle">Security</text>
+        <path class="aa-line" d="M160 402 H175" marker-end="url(#aa-a)"/>
+        <rect class="aa-pick" x="175" y="374" width="115" height="56" rx="10"/>
+        <circle class="aa-bdg" cx="188" cy="387" r="8"/><text class="aa-bt" x="188" y="390.5" text-anchor="middle">16</text>
+        <text class="aa-pn" x="232.5" y="411" text-anchor="middle">Security</text>
+        <text class="aa-cs" x="232.5" y="424" text-anchor="middle">Shield, WAF, KMS</text>
+        <rect class="aa-pick" x="297.5" y="374" width="115" height="56" rx="10"/>
+        <circle class="aa-bdg" cx="310.5" cy="387" r="8"/><text class="aa-bt" x="310.5" y="390.5" text-anchor="middle">17</text>
+        <text class="aa-pn" x="355" y="411" text-anchor="middle">Adv. Identity</text>
+        <text class="aa-cs" x="355" y="424" text-anchor="middle">STS, Cognito</text>
+
+        <rect class="aa-box" x="20" y="440" width="140" height="56" rx="10"/>
+        <text class="aa-t" x="90" y="465" text-anchor="middle">Cost and</text>
+        <text class="aa-t" x="90" y="483" text-anchor="middle">Architecture</text>
+        <path class="aa-line" d="M160 468 H175" marker-end="url(#aa-a)"/>
+        <rect class="aa-pick" x="175" y="440" width="115" height="56" rx="10"/>
+        <circle class="aa-bdg" cx="188" cy="453" r="8"/><text class="aa-bt" x="188" y="456.5" text-anchor="middle">18</text>
+        <text class="aa-pn" x="232.5" y="477" text-anchor="middle">Billing, Support</text>
+        <text class="aa-cs" x="232.5" y="490" text-anchor="middle">Organizations</text>
+        <rect class="aa-pick" x="297.5" y="440" width="115" height="56" rx="10"/>
+        <circle class="aa-bdg" cx="310.5" cy="453" r="8"/><text class="aa-bt" x="310.5" y="456.5" text-anchor="middle">19</text>
+        <text class="aa-pn" x="355" y="477" text-anchor="middle">Architecting</text>
+        <text class="aa-cs" x="355" y="490" text-anchor="middle">Well-Architected</text>
+      </svg><figcaption>The 19 chapters in learning order, grouped into seven parts: Foundations, Compute, Storage and Databases, Networking and Global Reach, Building and Running Apps, Security, and Cost and Architecture.</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="cloud-computing-deployment-models"><a href="../cloud-computing/Cloud-Computing.html">Cloud Computing: deployment models</a></h2>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-labelledby="cc-tt cc-dd">
+        <title id="cc-tt">The three deployment models of the cloud</title>
+        <desc id="cc-dd">A private cloud runs only in your own data center. A public cloud runs only at a cloud provider and is reached over the Internet. A hybrid cloud keeps sensitive assets on premises and extends other capacity to the public cloud, with the two connected.</desc>
+        <style>
+          .cc-on { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.6; }
+          .cc-off { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.4; stroke-dasharray: 6 4; }
+          .cc-hd { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .cc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .cc-mk { fill: var(--text-muted, #546967); }
+          .cc-l { font: 700 15px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .cc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .cc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+        </style>
+        <defs>
+          <marker id="cc-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="cc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+
+        <rect class="cc-hd" x="190" y="12" width="255" height="36" rx="18"/>
+        <text class="cc-t" x="317.5" y="35" text-anchor="middle">Your data center (on premises)</text>
+        <rect class="cc-hd" x="485" y="12" width="255" height="36" rx="18"/>
+        <text class="cc-t" x="612.5" y="35" text-anchor="middle">Cloud provider (public cloud)</text>
+
+        <text class="cc-l" x="20" y="106">Private cloud</text>
+        <text class="cc-s" x="20" y="124">one organization only</text>
+        <rect class="cc-on" x="190" y="64" width="255" height="88" rx="10"/>
+        <text class="cc-t" x="317.5" y="106" text-anchor="middle">Your servers</text>
+        <text class="cc-s" x="317.5" y="125" text-anchor="middle">complete control, not public</text>
+        <rect class="cc-off" x="485" y="64" width="255" height="88" rx="10"/>
+        <text class="cc-s" x="612.5" y="112" text-anchor="middle">not used</text>
+
+        <text class="cc-l" x="20" y="214">Public cloud</text>
+        <text class="cc-s" x="20" y="232">over the Internet</text>
+        <rect class="cc-off" x="190" y="172" width="255" height="88" rx="10"/>
+        <text class="cc-s" x="317.5" y="220" text-anchor="middle">not used</text>
+        <rect class="cc-on" x="485" y="172" width="255" height="88" rx="10"/>
+        <text class="cc-t" x="612.5" y="214" text-anchor="middle">Provider's resources</text>
+        <text class="cc-s" x="612.5" y="233" text-anchor="middle">pay as you go</text>
+
+        <text class="cc-l" x="20" y="322">Hybrid cloud</text>
+        <text class="cc-s" x="20" y="340">on premises plus cloud</text>
+        <rect class="cc-on" x="190" y="280" width="255" height="88" rx="10"/>
+        <text class="cc-t" x="317.5" y="322" text-anchor="middle">Sensitive assets</text>
+        <text class="cc-s" x="317.5" y="341" text-anchor="middle">stay on premises</text>
+        <rect class="cc-on" x="485" y="280" width="255" height="88" rx="10"/>
+        <text class="cc-t" x="612.5" y="322" text-anchor="middle">Extra capacity</text>
+        <text class="cc-s" x="612.5" y="341" text-anchor="middle">flexibility of the public cloud</text>
+        <path class="cc-line" d="M445 324 H485" marker-start="url(#cc-a)" marker-end="url(#cc-a)"/>
+      </svg><figcaption>Private cloud runs only in your own data center, public cloud runs only at a cloud provider, and hybrid cloud keeps sensitive assets on premises and extends other capacity to the public cloud.</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="iam-how-a-request-is-checked"><a href="../iam/Identity-and-Access-Management.html">IAM: how a request is checked</a></h2>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 392" role="img" aria-labelledby="ia-tt ia-dd">
+        <title id="ia-tt">How a request is checked in IAM</title>
+        <desc id="ia-dd">An IAM user signs in to the Management Console with a password and MFA. A user or code calls the CLI or SDK with access keys. An AWS service uses an IAM role. Every request is checked against IAM policies, which allow or deny it, and only then reaches the AWS resources. The root user has full access and should not be used or shared.</desc>
+        <style>
+          .ia-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .ia-how { fill: var(--surface, #f8fcfb); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+          .ia-pol { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.8; }
+          .ia-root { fill: none; stroke: var(--danger, #b91c1c); stroke-width: 1.5; stroke-dasharray: 6 4; }
+          .ia-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .ia-mk { fill: var(--text-muted, #546967); }
+          .ia-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .ia-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .ia-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .ia-w { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--danger, #b91c1c); }
+        </style>
+        <defs>
+          <marker id="ia-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ia-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+
+        <text class="ia-h" x="100" y="32" text-anchor="middle">Who</text>
+        <text class="ia-h" x="310" y="32" text-anchor="middle">How they sign in</text>
+        <text class="ia-h" x="515" y="32" text-anchor="middle">What is allowed</text>
+        <text class="ia-h" x="682" y="32" text-anchor="middle">What they reach</text>
+
+        <rect class="ia-box" x="20" y="48" width="160" height="80" rx="10"/>
+        <text class="ia-t" x="100" y="85" text-anchor="middle">IAM user</text>
+        <text class="ia-s" x="100" y="104" text-anchor="middle">a person, in groups or not</text>
+        <path class="ia-line" d="M180 88 H215" marker-end="url(#ia-a)"/>
+        <rect class="ia-how" x="215" y="48" width="190" height="80" rx="10"/>
+        <text class="ia-t" x="310" y="85" text-anchor="middle">Management Console</text>
+        <text class="ia-s" x="310" y="104" text-anchor="middle">password + MFA</text>
+        <path class="ia-line" d="M405 88 H440" marker-end="url(#ia-a)"/>
+
+        <rect class="ia-box" x="20" y="140" width="160" height="80" rx="10"/>
+        <text class="ia-t" x="100" y="177" text-anchor="middle">IAM user or code</text>
+        <text class="ia-s" x="100" y="196" text-anchor="middle">scripts and applications</text>
+        <path class="ia-line" d="M180 180 H215" marker-end="url(#ia-a)"/>
+        <rect class="ia-how" x="215" y="140" width="190" height="80" rx="10"/>
+        <text class="ia-t" x="310" y="177" text-anchor="middle">AWS CLI and SDK</text>
+        <text class="ia-s" x="310" y="196" text-anchor="middle">access keys</text>
+        <path class="ia-line" d="M405 180 H440" marker-end="url(#ia-a)"/>
+
+        <rect class="ia-box" x="20" y="232" width="160" height="80" rx="10"/>
+        <text class="ia-t" x="100" y="269" text-anchor="middle">AWS service</text>
+        <text class="ia-s" x="100" y="288" text-anchor="middle">EC2, Lambda</text>
+        <path class="ia-line" d="M180 272 H215" marker-end="url(#ia-a)"/>
+        <rect class="ia-how" x="215" y="232" width="190" height="80" rx="10"/>
+        <text class="ia-t" x="310" y="269" text-anchor="middle">IAM role</text>
+        <text class="ia-s" x="310" y="288" text-anchor="middle">no keys stored</text>
+        <path class="ia-line" d="M405 272 H440" marker-end="url(#ia-a)"/>
+
+        <rect class="ia-pol" x="440" y="48" width="150" height="260" rx="10"/>
+        <text class="ia-t" x="515" y="150" text-anchor="middle">IAM policies</text>
+        <text class="ia-s" x="515" y="172" text-anchor="middle">JSON documents</text>
+        <text class="ia-s" x="515" y="190" text-anchor="middle">allow or deny</text>
+        <text class="ia-s" x="515" y="208" text-anchor="middle">least privilege</text>
+        <path class="ia-line" d="M590 178 H625" marker-end="url(#ia-a)"/>
+        <rect class="ia-box" x="625" y="48" width="115" height="260" rx="10"/>
+        <text class="ia-t" x="682" y="170" text-anchor="middle">AWS</text>
+        <text class="ia-t" x="682" y="190" text-anchor="middle">resources</text>
+
+        <rect class="ia-root" x="20" y="332" width="720" height="44" rx="10"/>
+        <text class="ia-w" x="380" y="359" text-anchor="middle">Root user: full access to the account, do not use or share it</text>
+      </svg><figcaption>A user, code or an AWS service signs in with a password and MFA, access keys or an IAM role. IAM policies then allow or deny the request before it reaches the AWS resources. The root user has full access and should not be used.</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="ec2-purchasing-options"><a href="../elastic-compute-cloud/EC2-Purchasing-Options.html">EC2: purchasing options</a></h2>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 428" role="img" aria-labelledby="ec-tt ec-dd">
+        <title id="ec-tt">Which EC2 purchasing option fits which need</title>
+        <desc id="ec-dd">Short-term unpredictable usage fits On-Demand. Steady usage for one or three years fits Reserved Instances or Savings Plans, up to about 72 percent off. Work that can be interrupted fits Spot Instances, up to about 90 percent off. Complex licences or strict compliance fit Dedicated Hosts, the most expensive option. Hardware dedicated to your account fits Dedicated Instances. Guaranteed capacity in one Availability Zone fits Capacity Reservations.</desc>
+        <style>
+          .ec-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .ec-pick { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.6; }
+          .ec-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .ec-mk { fill: var(--text-muted, #546967); }
+          .ec-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .ec-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .ec-s { font: 13px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .ec-c { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+        </style>
+        <defs>
+          <marker id="ec-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ec-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+
+        <text class="ec-h" x="36" y="32">If you need</text>
+        <text class="ec-h" x="452.5" y="32" text-anchor="middle">Choose</text>
+        <text class="ec-h" x="575" y="32">Cost</text>
+
+        <rect class="ec-box" x="20" y="48" width="290" height="50" rx="10"/>
+        <text class="ec-s" x="36" y="78">Short-term, unpredictable usage</text>
+        <path class="ec-line" d="M310 73 H345" marker-end="url(#ec-a)"/>
+        <rect class="ec-pick" x="345" y="48" width="215" height="50" rx="10"/>
+        <text class="ec-t" x="452.5" y="78" text-anchor="middle">On-Demand</text>
+        <text class="ec-c" x="575" y="78">no upfront, no commitment</text>
+
+        <rect class="ec-box" x="20" y="110" width="290" height="50" rx="10"/>
+        <text class="ec-s" x="36" y="140">Steady usage for 1 or 3 years</text>
+        <path class="ec-line" d="M310 135 H345" marker-end="url(#ec-a)"/>
+        <rect class="ec-pick" x="345" y="110" width="215" height="50" rx="10"/>
+        <text class="ec-t" x="452.5" y="140" text-anchor="middle">Reserved / Savings Plans</text>
+        <text class="ec-c" x="575" y="140">up to ~72% off</text>
+
+        <rect class="ec-box" x="20" y="172" width="290" height="50" rx="10"/>
+        <text class="ec-s" x="36" y="202">Work that can be interrupted</text>
+        <path class="ec-line" d="M310 197 H345" marker-end="url(#ec-a)"/>
+        <rect class="ec-pick" x="345" y="172" width="215" height="50" rx="10"/>
+        <text class="ec-t" x="452.5" y="202" text-anchor="middle">Spot Instances</text>
+        <text class="ec-c" x="575" y="202">up to ~90% off</text>
+
+        <rect class="ec-box" x="20" y="234" width="290" height="50" rx="10"/>
+        <text class="ec-s" x="36" y="264">Complex licences or strict compliance</text>
+        <path class="ec-line" d="M310 259 H345" marker-end="url(#ec-a)"/>
+        <rect class="ec-pick" x="345" y="234" width="215" height="50" rx="10"/>
+        <text class="ec-t" x="452.5" y="264" text-anchor="middle">Dedicated Hosts</text>
+        <text class="ec-c" x="575" y="264">most expensive</text>
+
+        <rect class="ec-box" x="20" y="296" width="290" height="50" rx="10"/>
+        <text class="ec-s" x="36" y="326">Hardware dedicated to your account</text>
+        <path class="ec-line" d="M310 321 H345" marker-end="url(#ec-a)"/>
+        <rect class="ec-pick" x="345" y="296" width="215" height="50" rx="10"/>
+        <text class="ec-t" x="452.5" y="326" text-anchor="middle">Dedicated Instances</text>
+        <text class="ec-c" x="575" y="326">On-Demand plus a fee</text>
+
+        <rect class="ec-box" x="20" y="358" width="290" height="50" rx="10"/>
+        <text class="ec-s" x="36" y="388">Capacity guaranteed in one AZ</text>
+        <path class="ec-line" d="M310 383 H345" marker-end="url(#ec-a)"/>
+        <rect class="ec-pick" x="345" y="358" width="215" height="50" rx="10"/>
+        <text class="ec-t" x="452.5" y="388" text-anchor="middle">Capacity Reservations</text>
+        <text class="ec-c" x="575" y="388">On-Demand rate, no discount</text>
+      </svg><figcaption>Which EC2 purchasing option fits which need: On-Demand for short unpredictable usage, Reserved Instances or Savings Plans for steady usage, Spot for interruptible work, Dedicated Hosts for licensing or compliance, Dedicated Instances for dedicated hardware, and Capacity Reservations for guaranteed capacity in one AZ.</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="ec2-instance-storage-storage-options"><a href="../ec2-instance-storage/EBS-Volume.html">EC2 Instance Storage: storage options</a></h2>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 412" role="img" aria-labelledby="st-tt st-dd">
+        <title id="st-tt">Storage choices for an EC2 instance</title>
+        <desc id="st-dd">An EC2 instance runs on a physical host. The Instance Store is a hardware disk on that host: very fast but lost when the instance stops. Over the network the instance can use an EBS volume locked to one Availability Zone, an EFS shared file system for many Linux instances across AZs, or an FSx managed file system such as Windows File Server or Lustre.</desc>
+        <style>
+          .st-host { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.8; }
+          .st-box { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .st-tmp { fill: var(--surface, #f8fcfb); stroke: var(--danger, #b91c1c); stroke-width: 1.5; stroke-dasharray: 6 4; }
+          .st-net { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.6; }
+          .st-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .st-mk { fill: var(--text-muted, #546967); }
+          .st-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .st-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .st-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+        </style>
+        <defs>
+          <marker id="st-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="st-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+
+        <text class="st-h" x="160" y="32" text-anchor="middle">On the host</text>
+        <text class="st-h" x="570" y="32" text-anchor="middle">Over the network</text>
+
+        <rect class="st-host" x="20" y="48" width="280" height="348" rx="14"/>
+        <text class="st-s" x="36" y="70">Physical host</text>
+        <rect class="st-box" x="60" y="100" width="200" height="70" rx="10"/>
+        <text class="st-t" x="160" y="140" text-anchor="middle">EC2 instance</text>
+        <path class="st-line" d="M160 170 V250" marker-start="url(#st-a)" marker-end="url(#st-a)"/>
+        <rect class="st-tmp" x="60" y="250" width="200" height="110" rx="10"/>
+        <text class="st-t" x="160" y="290" text-anchor="middle">Instance Store</text>
+        <text class="st-s" x="160" y="310" text-anchor="middle">hardware disk, best I/O</text>
+        <text class="st-s" x="160" y="328" text-anchor="middle">lost when the instance stops</text>
+        <text class="st-s" x="160" y="346" text-anchor="middle">cache, scratch, temporary data</text>
+
+        <path class="st-line" d="M260 135 L400 98" marker-end="url(#st-a)"/>
+        <rect class="st-net" x="400" y="48" width="340" height="100" rx="10"/>
+        <text class="st-t" x="570" y="88" text-anchor="middle">EBS volume</text>
+        <text class="st-s" x="570" y="107" text-anchor="middle">network drive for one instance</text>
+        <text class="st-s" x="570" y="125" text-anchor="middle">locked to one AZ, keeps data after a stop</text>
+
+        <path class="st-line" d="M260 135 L400 214" marker-end="url(#st-a)"/>
+        <rect class="st-net" x="400" y="164" width="340" height="100" rx="10"/>
+        <text class="st-t" x="570" y="204" text-anchor="middle">EFS</text>
+        <text class="st-s" x="570" y="223" text-anchor="middle">shared file system, mounted by many</text>
+        <text class="st-s" x="570" y="241" text-anchor="middle">Linux instances, across AZs</text>
+
+        <path class="st-line" d="M260 135 L400 330" marker-end="url(#st-a)"/>
+        <rect class="st-net" x="400" y="280" width="340" height="100" rx="10"/>
+        <text class="st-t" x="570" y="320" text-anchor="middle">FSx</text>
+        <text class="st-s" x="570" y="339" text-anchor="middle">managed third-party file systems</text>
+        <text class="st-s" x="570" y="357" text-anchor="middle">Windows File Server or Lustre (HPC)</text>
+      </svg><figcaption>An EC2 instance uses the Instance Store on its own host (fast, lost on stop), or reaches an EBS volume (one AZ), an EFS shared file system (many instances, across AZs) or an FSx file system over the network.</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="elb-and-asg-load-balancer-types"><a href="../elb-and-asg/ELB-and-ASG.html">ELB and ASG: load balancer types</a></h2>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 392" role="img" aria-labelledby="lb-tt lb-dd">
+        <title id="lb-tt">The four AWS load balancers by network layer</title>
+        <desc id="lb-dd">The Application Load Balancer works at layer 7 with HTTP, HTTPS and gRPC. The Network Load Balancer works at layer 4 with TCP and UDP. The Gateway Load Balancer works at layer 3 with GENEVE on IP packets and sends traffic to firewalls. The Classic Load Balancer worked at layers 4 and 7 and was retired in 2023.</desc>
+        <style>
+          .lb-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .lb-pick { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.6; }
+          .lb-off { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.4; stroke-dasharray: 6 4; }
+          .lb-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .lb-mk { fill: var(--text-muted, #546967); }
+          .lb-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .lb-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .lb-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+        </style>
+        <defs>
+          <marker id="lb-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="lb-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+
+        <text class="lb-h" x="75" y="32" text-anchor="middle">Layer</text>
+        <text class="lb-h" x="235" y="32" text-anchor="middle">Protocols</text>
+        <text class="lb-h" x="450" y="32" text-anchor="middle">Load balancer</text>
+        <text class="lb-h" x="565" y="32">Key features</text>
+
+        <rect class="lb-box" x="20" y="48" width="110" height="72" rx="10"/>
+        <text class="lb-t" x="75" y="89" text-anchor="middle">Layer 7</text>
+        <rect class="lb-box" x="140" y="48" width="190" height="72" rx="10"/>
+        <text class="lb-s" x="235" y="89" text-anchor="middle">HTTP, HTTPS, gRPC</text>
+        <path class="lb-line" d="M330 84 H355" marker-end="url(#lb-a)"/>
+        <rect class="lb-pick" x="355" y="48" width="190" height="72" rx="10"/>
+        <text class="lb-t" x="450" y="82" text-anchor="middle">Application Load</text>
+        <text class="lb-t" x="450" y="100" text-anchor="middle">Balancer (ALB)</text>
+        <text class="lb-s" x="565" y="83">HTTP routing features,</text>
+        <text class="lb-s" x="565" y="101">static DNS (URL)</text>
+
+        <rect class="lb-box" x="20" y="132" width="110" height="72" rx="10"/>
+        <text class="lb-t" x="75" y="173" text-anchor="middle">Layer 4</text>
+        <rect class="lb-box" x="140" y="132" width="190" height="72" rx="10"/>
+        <text class="lb-s" x="235" y="173" text-anchor="middle">TCP, UDP</text>
+        <path class="lb-line" d="M330 168 H355" marker-end="url(#lb-a)"/>
+        <rect class="lb-pick" x="355" y="132" width="190" height="72" rx="10"/>
+        <text class="lb-t" x="450" y="166" text-anchor="middle">Network Load</text>
+        <text class="lb-t" x="450" y="184" text-anchor="middle">Balancer (NLB)</text>
+        <text class="lb-s" x="565" y="167">millions of requests/s,</text>
+        <text class="lb-s" x="565" y="185">static IP (Elastic IP)</text>
+
+        <rect class="lb-box" x="20" y="216" width="110" height="72" rx="10"/>
+        <text class="lb-t" x="75" y="257" text-anchor="middle">Layer 3</text>
+        <rect class="lb-box" x="140" y="216" width="190" height="72" rx="10"/>
+        <text class="lb-s" x="235" y="257" text-anchor="middle">GENEVE on IP packets</text>
+        <path class="lb-line" d="M330 252 H355" marker-end="url(#lb-a)"/>
+        <rect class="lb-pick" x="355" y="216" width="190" height="72" rx="10"/>
+        <text class="lb-t" x="450" y="250" text-anchor="middle">Gateway Load</text>
+        <text class="lb-t" x="450" y="268" text-anchor="middle">Balancer (GWLB)</text>
+        <text class="lb-s" x="565" y="251">routes to your firewalls,</text>
+        <text class="lb-s" x="565" y="269">intrusion detection</text>
+
+        <rect class="lb-off" x="20" y="300" width="110" height="72" rx="10"/>
+        <text class="lb-t" x="75" y="341" text-anchor="middle">Layer 4 + 7</text>
+        <rect class="lb-off" x="140" y="300" width="190" height="72" rx="10"/>
+        <text class="lb-s" x="235" y="341" text-anchor="middle">not applicable</text>
+        <path class="lb-line" d="M330 336 H355" marker-end="url(#lb-a)"/>
+        <rect class="lb-off" x="355" y="300" width="190" height="72" rx="10"/>
+        <text class="lb-t" x="450" y="334" text-anchor="middle">Classic Load</text>
+        <text class="lb-t" x="450" y="352" text-anchor="middle">Balancer</text>
+        <text class="lb-s" x="565" y="341">retired in 2023</text>
+        <text class="lb-s" x="565" y="353"></text>
+      </svg><figcaption>The four AWS load balancers by network layer: Application at layer 7, Network at layer 4, Gateway at layer 3, and the retired Classic.</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="other-compute-options-which-service-runs-what"><a href="../other-compute-options/Containers-Batch-and-Lightsail.html">Other Compute Options: which service runs what</a></h2>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" role="img" aria-labelledby="oc-tt oc-dd">
+        <title id="oc-tt">Which AWS service runs which kind of code, beyond plain EC2</title>
+        <desc id="oc-dd">Docker containers are stored in ECR and run on ECS where you manage the EC2 instances, on Fargate with no servers, or on EKS for Kubernetes. A short event-driven function runs in Lambda, with API Gateway as the REST front door. Long batch jobs packaged as Docker images go to AWS Batch, which runs them on ECS, EKS or Fargate. A simple website with predictable price fits Lightsail.</desc>
+        <style>
+          .oc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .oc-pick { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.6; }
+          .oc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .oc-mk { fill: var(--text-muted, #546967); }
+          .oc-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .oc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .oc-pn { font: 600 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .oc-cs { font: 11.5px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+        </style>
+        <defs>
+          <marker id="oc-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="oc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+
+        <text class="oc-h" x="110" y="32" text-anchor="middle">What you have</text>
+        <text class="oc-h" x="225" y="32">What runs it</text>
+
+        <rect class="oc-box" x="20" y="44" width="180" height="66" rx="10"/>
+        <text class="oc-t" x="110" y="75" text-anchor="middle">Docker containers</text>
+        <text class="oc-cs" x="110" y="92" text-anchor="middle">packaged apps</text>
+        <path class="oc-line" d="M200 77 H225" marker-end="url(#oc-a)"/>
+        <rect class="oc-pick" x="225" y="52" width="112" height="50" rx="10"/>
+        <text class="oc-pn" x="281" y="74" text-anchor="middle">ECR</text>
+        <text class="oc-cs" x="281" y="91" text-anchor="middle">stores images</text>
+        <path class="oc-line" d="M337 77 H363" marker-end="url(#oc-a)"/>
+        <rect class="oc-pick" x="363" y="52" width="112" height="50" rx="10"/>
+        <text class="oc-pn" x="419" y="74" text-anchor="middle">ECS</text>
+        <text class="oc-cs" x="419" y="91" text-anchor="middle">you manage EC2</text>
+        <text class="oc-cs" x="488" y="81" text-anchor="middle">or</text>
+        <rect class="oc-pick" x="501" y="52" width="112" height="50" rx="10"/>
+        <text class="oc-pn" x="557" y="74" text-anchor="middle">Fargate</text>
+        <text class="oc-cs" x="557" y="91" text-anchor="middle">no servers</text>
+        <text class="oc-cs" x="626" y="81" text-anchor="middle">or</text>
+        <rect class="oc-pick" x="639" y="52" width="112" height="50" rx="10"/>
+        <text class="oc-pn" x="695" y="74" text-anchor="middle">EKS</text>
+        <text class="oc-cs" x="695" y="91" text-anchor="middle">Kubernetes</text>
+
+        <rect class="oc-box" x="20" y="128" width="180" height="66" rx="10"/>
+        <text class="oc-t" x="110" y="159" text-anchor="middle">Short function</text>
+        <text class="oc-cs" x="110" y="176" text-anchor="middle">event-driven, up to 15 min</text>
+        <path class="oc-line" d="M200 161 H225" marker-end="url(#oc-a)"/>
+        <rect class="oc-pick" x="225" y="136" width="112" height="50" rx="10"/>
+        <text class="oc-pn" x="281" y="158" text-anchor="middle">API Gateway</text>
+        <text class="oc-cs" x="281" y="175" text-anchor="middle">REST front door</text>
+        <path class="oc-line" d="M337 161 H363" marker-end="url(#oc-a)"/>
+        <rect class="oc-pick" x="363" y="136" width="112" height="50" rx="10"/>
+        <text class="oc-pn" x="419" y="158" text-anchor="middle">Lambda</text>
+        <text class="oc-cs" x="419" y="175" text-anchor="middle">serverless code</text>
+
+        <rect class="oc-box" x="20" y="212" width="180" height="66" rx="10"/>
+        <text class="oc-t" x="110" y="243" text-anchor="middle">Long batch jobs</text>
+        <text class="oc-cs" x="110" y="260" text-anchor="middle">packaged as Docker images</text>
+        <path class="oc-line" d="M200 245 H225" marker-end="url(#oc-a)"/>
+        <rect class="oc-pick" x="225" y="220" width="130" height="50" rx="10"/>
+        <text class="oc-pn" x="290" y="242" text-anchor="middle">AWS Batch</text>
+        <text class="oc-cs" x="290" y="259" text-anchor="middle">launches the compute</text>
+        <path class="oc-line" d="M355 245 H381" marker-end="url(#oc-a)"/>
+        <rect class="oc-pick" x="381" y="220" width="150" height="50" rx="10"/>
+        <text class="oc-pn" x="456" y="242" text-anchor="middle">ECS / EKS / Fargate</text>
+        <text class="oc-cs" x="456" y="259" text-anchor="middle">runs the Docker job</text>
+
+        <rect class="oc-box" x="20" y="296" width="180" height="66" rx="10"/>
+        <text class="oc-t" x="110" y="327" text-anchor="middle">Simple website</text>
+        <text class="oc-cs" x="110" y="344" text-anchor="middle">little cloud experience</text>
+        <path class="oc-line" d="M200 329 H225" marker-end="url(#oc-a)"/>
+        <rect class="oc-pick" x="225" y="304" width="112" height="50" rx="10"/>
+        <text class="oc-pn" x="281" y="326" text-anchor="middle">Lightsail</text>
+        <text class="oc-cs" x="281" y="343" text-anchor="middle">predictable price</text>
+        <text class="oc-cs" x="355" y="333">no auto-scaling, limited AWS integrations</text>
+      </svg><figcaption>Which AWS service runs which kind of code: containers are stored in ECR and run on ECS, Fargate or EKS, a short function runs in Lambda behind API Gateway, long batch jobs go to AWS Batch, and a simple website fits Lightsail.</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="s3-storage-classes"><a href="../s3/S3-Storage-Classes.html">S3: storage classes</a></h2>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" role="img" aria-labelledby="s3-tt s3-dd">
+        <title id="s3-tt">S3 storage classes from frequent access to deep archive</title>
+        <desc id="s3-dd">Six storage classes ordered from most to least frequently accessed, with storage getting cheaper down the list. S3 Standard for frequently accessed data. Standard-IA for disaster recovery and backups. One Zone-IA for data you can recreate. Glacier Instant Retrieval for archives read once a quarter, in milliseconds. Glacier Flexible Retrieval for archives you can wait minutes to hours for. Glacier Deep Archive for long-term storage retrieved in 12 to 48 hours. Intelligent-Tiering moves objects between tiers automatically, and Express One Zone is a high-performance single-AZ class.</desc>
+        <style>
+          .s3-pick { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.6; }
+          .s3-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .s3-dash { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 6 4; }
+          .s3-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .s3-mk { fill: var(--text-muted, #546967); }
+          .s3-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .s3-t { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .s3-s { font: 13px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .s3-cs { font: 11px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+        </style>
+        <defs>
+          <marker id="s3-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="s3-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+
+        <text class="s3-h" x="50" y="32">Storage class</text>
+        <text class="s3-h" x="285" y="32">Best for</text>
+        <text class="s3-h" x="555" y="32">Getting data back</text>
+        <path class="s3-line" d="M26 48 V380" marker-end="url(#s3-a)"/>
+        <text class="s3-cs" transform="translate(16 214) rotate(-90)" text-anchor="middle">accessed less often, storage costs less</text>
+
+        <rect class="s3-pick" x="50" y="44" width="220" height="48" rx="10"/>
+        <text class="s3-t" x="160" y="66" text-anchor="middle">S3 Standard</text>
+        <text class="s3-cs" x="160" y="82" text-anchor="middle">99.99% available</text>
+        <rect class="s3-box" x="285" y="44" width="255" height="48" rx="10"/>
+        <text class="s3-s" x="302" y="73">frequently accessed data</text>
+        <rect class="s3-box" x="555" y="44" width="185" height="48" rx="10"/>
+        <text class="s3-s" x="572" y="73">low latency</text>
+
+        <rect class="s3-pick" x="50" y="102" width="220" height="48" rx="10"/>
+        <text class="s3-t" x="160" y="124" text-anchor="middle">S3 Standard-IA</text>
+        <text class="s3-cs" x="160" y="140" text-anchor="middle">99.9% available</text>
+        <rect class="s3-box" x="285" y="102" width="255" height="48" rx="10"/>
+        <text class="s3-s" x="302" y="131">disaster recovery, backups</text>
+        <rect class="s3-box" x="555" y="102" width="185" height="48" rx="10"/>
+        <text class="s3-s" x="572" y="131">rapid access</text>
+
+        <rect class="s3-pick" x="50" y="160" width="220" height="48" rx="10"/>
+        <text class="s3-t" x="160" y="182" text-anchor="middle">S3 One Zone-IA</text>
+        <text class="s3-cs" x="160" y="198" text-anchor="middle">99.5%, one AZ only</text>
+        <rect class="s3-box" x="285" y="160" width="255" height="48" rx="10"/>
+        <text class="s3-s" x="302" y="189">data you can recreate</text>
+        <rect class="s3-box" x="555" y="160" width="185" height="48" rx="10"/>
+        <text class="s3-s" x="572" y="189">rapid access</text>
+
+        <rect class="s3-pick" x="50" y="218" width="220" height="48" rx="10"/>
+        <text class="s3-t" x="160" y="240" text-anchor="middle">Glacier Instant Retrieval</text>
+        <text class="s3-cs" x="160" y="256" text-anchor="middle">90 days minimum</text>
+        <rect class="s3-box" x="285" y="218" width="255" height="48" rx="10"/>
+        <text class="s3-s" x="302" y="247">archive read once a quarter</text>
+        <rect class="s3-box" x="555" y="218" width="185" height="48" rx="10"/>
+        <text class="s3-s" x="572" y="247">milliseconds</text>
+
+        <rect class="s3-pick" x="50" y="276" width="220" height="48" rx="10"/>
+        <text class="s3-t" x="160" y="298" text-anchor="middle">Glacier Flexible Retrieval</text>
+        <text class="s3-cs" x="160" y="314" text-anchor="middle">90 days minimum</text>
+        <rect class="s3-box" x="285" y="276" width="255" height="48" rx="10"/>
+        <text class="s3-s" x="302" y="305">archive you can wait for</text>
+        <rect class="s3-box" x="555" y="276" width="185" height="48" rx="10"/>
+        <text class="s3-s" x="572" y="305">minutes to hours</text>
+
+        <rect class="s3-pick" x="50" y="334" width="220" height="48" rx="10"/>
+        <text class="s3-t" x="160" y="356" text-anchor="middle">Glacier Deep Archive</text>
+        <text class="s3-cs" x="160" y="372" text-anchor="middle">180 days minimum</text>
+        <rect class="s3-box" x="285" y="334" width="255" height="48" rx="10"/>
+        <text class="s3-s" x="302" y="363">long-term storage</text>
+        <rect class="s3-box" x="555" y="334" width="185" height="48" rx="10"/>
+        <text class="s3-s" x="572" y="363">12 to 48 hours</text>
+
+        <rect class="s3-dash" x="50" y="400" width="345" height="44" rx="10"/>
+        <text class="s3-t" x="222.5" y="419" text-anchor="middle">Intelligent-Tiering</text>
+        <text class="s3-cs" x="222.5" y="435" text-anchor="middle">moves objects between tiers for you</text>
+        <rect class="s3-dash" x="405" y="400" width="335" height="44" rx="10"/>
+        <text class="s3-t" x="572.5" y="419" text-anchor="middle">Express One Zone</text>
+        <text class="s3-cs" x="572.5" y="435" text-anchor="middle">fastest class, one AZ, Directory Bucket</text>
+      </svg><figcaption>S3 storage classes from frequently accessed to deep archive: Standard, Standard-IA, One Zone-IA, Glacier Instant Retrieval, Glacier Flexible Retrieval and Glacier Deep Archive, plus Intelligent-Tiering and Express One Zone.</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="databases-services-by-purpose"><a href="../databases/Databases.html">Databases: services by purpose</a></h2>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" role="img" aria-labelledby="db-tt db-dd">
+        <title id="db-tt">AWS database services grouped by purpose</title>
+        <desc id="db-dd">Five groups. Relational: RDS, Aurora and Aurora Serverless. NoSQL: DynamoDB and DocumentDB. Caching: ElastiCache and DAX. Other: Neptune, Timestream, Managed Blockchain and DMS. Analytics: Redshift, EMR, Athena, Quick Sight and Glue.</desc>
+        <style>
+          .db-row { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+          .db-chip { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.4; }
+          .db-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .db-l { font: 700 15px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .db-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .db-cn { font: 600 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .db-cs { font: 11px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+        </style>
+        <text class="db-h" x="36" y="30">Type</text>
+        <text class="db-h" x="200" y="30">AWS services</text>
+
+        <rect class="db-row" x="20" y="44" width="740" height="62" rx="10"/>
+        <text class="db-l" x="36" y="71">Relational</text>
+        <text class="db-s" x="36" y="89">fixed schema, SQL</text>
+        <rect class="db-chip" x="200" y="53" width="173.333" height="44" rx="8"/>
+        <text class="db-cn" x="286.667" y="72" text-anchor="middle">RDS</text>
+        <text class="db-cs" x="286.667" y="88" text-anchor="middle">managed SQL</text>
+        <rect class="db-chip" x="383.333" y="53" width="173.333" height="44" rx="8"/>
+        <text class="db-cn" x="470" y="72" text-anchor="middle">Aurora</text>
+        <text class="db-cs" x="470" y="88" text-anchor="middle">AWS-optimized</text>
+        <rect class="db-chip" x="566.667" y="53" width="173.333" height="44" rx="8"/>
+        <text class="db-cn" x="653.333" y="72" text-anchor="middle">Aurora Serverless</text>
+        <text class="db-cs" x="653.333" y="88" text-anchor="middle">auto scaling</text>
+
+        <rect class="db-row" x="20" y="118" width="740" height="62" rx="10"/>
+        <text class="db-l" x="36" y="145">NoSQL</text>
+        <text class="db-s" x="36" y="163">flexible schema</text>
+        <rect class="db-chip" x="200" y="127" width="265" height="44" rx="8"/>
+        <text class="db-cn" x="332.5" y="146" text-anchor="middle">DynamoDB</text>
+        <text class="db-cs" x="332.5" y="162" text-anchor="middle">key/value, serverless</text>
+        <rect class="db-chip" x="475" y="127" width="265" height="44" rx="8"/>
+        <text class="db-cn" x="607.5" y="146" text-anchor="middle">DocumentDB</text>
+        <text class="db-cs" x="607.5" y="162" text-anchor="middle">MongoDB compatible</text>
+
+        <rect class="db-row" x="20" y="192" width="740" height="62" rx="10"/>
+        <text class="db-l" x="36" y="219">Caching</text>
+        <text class="db-s" x="36" y="237">in memory, cuts DB load</text>
+        <rect class="db-chip" x="200" y="201" width="265" height="44" rx="8"/>
+        <text class="db-cn" x="332.5" y="220" text-anchor="middle">ElastiCache</text>
+        <text class="db-cs" x="332.5" y="236" text-anchor="middle">Redis, Valkey, Memcached</text>
+        <rect class="db-chip" x="475" y="201" width="265" height="44" rx="8"/>
+        <text class="db-cn" x="607.5" y="220" text-anchor="middle">DAX</text>
+        <text class="db-cs" x="607.5" y="236" text-anchor="middle">cache for DynamoDB</text>
+
+        <rect class="db-row" x="20" y="266" width="740" height="62" rx="10"/>
+        <text class="db-l" x="36" y="293">Other</text>
+        <text class="db-s" x="36" y="311">special purpose</text>
+        <rect class="db-chip" x="200" y="275" width="127.5" height="44" rx="8"/>
+        <text class="db-cn" x="263.75" y="294" text-anchor="middle">Neptune</text>
+        <text class="db-cs" x="263.75" y="310" text-anchor="middle">graph</text>
+        <rect class="db-chip" x="337.5" y="275" width="127.5" height="44" rx="8"/>
+        <text class="db-cn" x="401.25" y="294" text-anchor="middle">Timestream</text>
+        <text class="db-cs" x="401.25" y="310" text-anchor="middle">time series</text>
+        <rect class="db-chip" x="475" y="275" width="127.5" height="44" rx="8"/>
+        <text class="db-cn" x="538.75" y="294" text-anchor="middle">Managed Blockchain</text>
+        <text class="db-cs" x="538.75" y="310" text-anchor="middle">blockchain networks</text>
+        <rect class="db-chip" x="612.5" y="275" width="127.5" height="44" rx="8"/>
+        <text class="db-cn" x="676.25" y="294" text-anchor="middle">DMS</text>
+        <text class="db-cs" x="676.25" y="310" text-anchor="middle">migrate databases</text>
+
+        <rect class="db-row" x="20" y="340" width="740" height="62" rx="10"/>
+        <text class="db-l" x="36" y="367">Analytics</text>
+        <text class="db-s" x="36" y="385">query and report</text>
+        <rect class="db-chip" x="200" y="349" width="100" height="44" rx="8"/>
+        <text class="db-cn" x="250" y="368" text-anchor="middle">Redshift</text>
+        <text class="db-cs" x="250" y="384" text-anchor="middle">data warehouse</text>
+        <rect class="db-chip" x="310" y="349" width="100" height="44" rx="8"/>
+        <text class="db-cn" x="360" y="368" text-anchor="middle">EMR</text>
+        <text class="db-cs" x="360" y="384" text-anchor="middle">Hadoop, Spark</text>
+        <rect class="db-chip" x="420" y="349" width="100" height="44" rx="8"/>
+        <text class="db-cn" x="470" y="368" text-anchor="middle">Athena</text>
+        <text class="db-cs" x="470" y="384" text-anchor="middle">SQL on S3</text>
+        <rect class="db-chip" x="530" y="349" width="100" height="44" rx="8"/>
+        <text class="db-cn" x="580" y="368" text-anchor="middle">Quick Sight</text>
+        <text class="db-cs" x="580" y="384" text-anchor="middle">dashboards</text>
+        <rect class="db-chip" x="640" y="349" width="100" height="44" rx="8"/>
+        <text class="db-cn" x="690" y="368" text-anchor="middle">Glue</text>
+        <text class="db-cs" x="690" y="384" text-anchor="middle">ETL</text>
+      </svg><figcaption>AWS database services grouped by purpose: relational, NoSQL, caching, other special-purpose databases, and analytics.</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="vpc-and-networking-connectivity-options"><a href="../vpc-and-networking/Networking-Basics.html">VPC and Networking: connectivity options</a></h2>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-labelledby="vc-t vc-d">
+        <title id="vc-t">Ways in and out of a VPC</title>
+        <desc id="vc-d">A VPC with a public and a private subnet connects to four places. To the internet through an Internet Gateway or a NAT Gateway. To AWS services through gateway or interface endpoints. To other VPCs through VPC Peering or a Transit Gateway. To on-premises networks and remote users through Site-to-Site VPN, Direct Connect or Client VPN.</desc>
+        <style>
+          .vc-vpc { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.8; }
+          .vc-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .vc-dest { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.6; }
+          .vc-pill { fill: var(--surface, #f8fcfb); stroke: var(--accent, #0f766e); stroke-width: 1.4; }
+          .vc-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .vc-mk { fill: var(--text-muted, #546967); }
+          .vc-l { font: 700 15px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .vc-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .vc-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .vc-pn { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .vc-ps { font: 11px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+        </style>
+        <defs>
+          <marker id="vc-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vc-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+
+        <!-- VPC -->
+        <rect class="vc-vpc" x="20" y="24" width="170" height="392" rx="14"/>
+        <text class="vc-l" x="105" y="52" text-anchor="middle">VPC</text>
+        <text class="vc-s" x="105" y="70" text-anchor="middle">10.0.0.0/16</text>
+        <rect class="vc-box" x="38" y="130" width="134" height="64" rx="8"/>
+        <text class="vc-t" x="105" y="158" text-anchor="middle">Public subnet</text>
+        <text class="vc-s" x="105" y="176" text-anchor="middle">route to the IGW</text>
+        <rect class="vc-box" x="38" y="234" width="134" height="64" rx="8"/>
+        <text class="vc-t" x="105" y="262" text-anchor="middle">Private subnet</text>
+        <text class="vc-s" x="105" y="280" text-anchor="middle">no direct route in</text>
+
+        <!-- Internet -->
+        <path class="vc-line" d="M190 64 H580" marker-start="url(#vc-a)" marker-end="url(#vc-a)"/>
+        <rect class="vc-dest" x="580" y="24" width="160" height="80" rx="10"/>
+        <text class="vc-t" x="660" y="61" text-anchor="middle">Internet</text>
+        <text class="vc-s" x="660" y="80" text-anchor="middle">traffic from anywhere</text>
+        <rect class="vc-pill" x="256.0" y="42" width="124" height="44" rx="8"/>
+        <text class="vc-pn" x="318.0" y="61" text-anchor="middle">Internet Gateway</text>
+        <text class="vc-ps" x="318.0" y="77" text-anchor="middle">in and out</text>
+        <rect class="vc-pill" x="390.0" y="42" width="124" height="44" rx="8"/>
+        <text class="vc-pn" x="452.0" y="61" text-anchor="middle">NAT Gateway</text>
+        <text class="vc-ps" x="452.0" y="77" text-anchor="middle">outbound only</text>
+
+        <!-- AWS services -->
+        <path class="vc-line" d="M190 168 H580" marker-start="url(#vc-a)" marker-end="url(#vc-a)"/>
+        <rect class="vc-dest" x="580" y="128" width="160" height="80" rx="10"/>
+        <text class="vc-t" x="660" y="165" text-anchor="middle">AWS services</text>
+        <text class="vc-s" x="660" y="184" text-anchor="middle">over the AWS network</text>
+        <rect class="vc-pill" x="256.0" y="146" width="124" height="44" rx="8"/>
+        <text class="vc-pn" x="318.0" y="165" text-anchor="middle">Gateway endpoint</text>
+        <text class="vc-ps" x="318.0" y="181" text-anchor="middle">S3, DynamoDB</text>
+        <rect class="vc-pill" x="390.0" y="146" width="124" height="44" rx="8"/>
+        <text class="vc-pn" x="452.0" y="165" text-anchor="middle">Interface endpoint</text>
+        <text class="vc-ps" x="452.0" y="181" text-anchor="middle">most other services</text>
+
+        <!-- Other VPCs -->
+        <path class="vc-line" d="M190 272 H580" marker-start="url(#vc-a)" marker-end="url(#vc-a)"/>
+        <rect class="vc-dest" x="580" y="232" width="160" height="80" rx="10"/>
+        <text class="vc-t" x="660" y="269" text-anchor="middle">Other VPCs</text>
+        <text class="vc-s" x="660" y="288" text-anchor="middle">private IP traffic</text>
+        <rect class="vc-pill" x="256.0" y="250" width="124" height="44" rx="8"/>
+        <text class="vc-pn" x="318.0" y="269" text-anchor="middle">VPC Peering</text>
+        <text class="vc-ps" x="318.0" y="285" text-anchor="middle">one to one</text>
+        <rect class="vc-pill" x="390.0" y="250" width="124" height="44" rx="8"/>
+        <text class="vc-pn" x="452.0" y="269" text-anchor="middle">Transit Gateway</text>
+        <text class="vc-ps" x="452.0" y="285" text-anchor="middle">hub for many</text>
+
+        <!-- On-premises -->
+        <path class="vc-line" d="M190 376 H580" marker-start="url(#vc-a)" marker-end="url(#vc-a)"/>
+        <rect class="vc-dest" x="580" y="336" width="160" height="80" rx="10"/>
+        <text class="vc-t" x="660" y="373" text-anchor="middle">On-premises</text>
+        <text class="vc-s" x="660" y="392" text-anchor="middle">data center, remote users</text>
+        <rect class="vc-pill" x="209" y="354" width="112" height="44" rx="8"/>
+        <text class="vc-pn" x="265" y="373" text-anchor="middle">Site-to-Site VPN</text>
+        <text class="vc-ps" x="265" y="389" text-anchor="middle">encrypted, internet</text>
+        <rect class="vc-pill" x="329" y="354" width="112" height="44" rx="8"/>
+        <text class="vc-pn" x="385" y="373" text-anchor="middle">Direct Connect</text>
+        <text class="vc-ps" x="385" y="389" text-anchor="middle">dedicated line</text>
+        <rect class="vc-pill" x="449" y="354" width="112" height="44" rx="8"/>
+        <text class="vc-pn" x="505" y="373" text-anchor="middle">Client VPN</text>
+        <text class="vc-ps" x="505" y="389" text-anchor="middle">remote laptops</text>
+      </svg><figcaption>A VPC connects to the internet through an Internet Gateway or NAT Gateway, to AWS services through gateway and interface endpoints, to other VPCs through VPC Peering or a Transit Gateway, and to on-premises networks and remote users through Site-to-Site VPN, Direct Connect or Client VPN.</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="global-infrastructure-regions-azs-and-edge"><a href="../global-infrastructure/AWS-Global-Infrastructure.html">Global Infrastructure: Regions, AZs and edge</a></h2>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-labelledby="gi-tt gi-dd">
+        <title id="gi-tt">AWS global infrastructure: Regions, Availability Zones and ways to get closer to users</title>
+        <desc id="gi-dd">An AWS Region contains several Availability Zones, and each Availability Zone is made of several data centers. Applications are deployed in a Region. Edge Locations, Local Zones, Wavelength Zones and Outposts extend AWS closer to users and connect back to the Region.</desc>
+        <style>
+          .gi-reg { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.8; }
+          .gi-az { fill: var(--bg, #eaf3f2); stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+          .gi-dc { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .gi-ext { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.6; }
+          .gi-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .gi-mk { fill: var(--text-muted, #546967); }
+          .gi-l { font: 700 15px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .gi-t { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .gi-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .gi-pn { font: 600 12px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+        </style>
+        <defs>
+          <marker id="gi-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gi-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+
+        <!-- Region -->
+        <rect class="gi-reg" x="20" y="20" width="420" height="400" rx="14"/>
+        <text class="gi-l" x="36" y="46">AWS Region</text>
+        <text class="gi-s" x="36" y="64">where you deploy applications and infrastructure</text>
+        <rect class="gi-az" x="36" y="84" width="120" height="256" rx="10"/>
+        <text class="gi-t" x="96" y="108" text-anchor="middle">AZ A</text>
+        <rect class="gi-dc" x="48" y="130" width="96" height="52" rx="8"/>
+        <text class="gi-pn" x="96" y="161" text-anchor="middle">Data center</text>
+        <rect class="gi-dc" x="48" y="198" width="96" height="52" rx="8"/>
+        <text class="gi-pn" x="96" y="229" text-anchor="middle">Data center</text>
+        <rect class="gi-dc" x="48" y="266" width="96" height="52" rx="8"/>
+        <text class="gi-pn" x="96" y="297" text-anchor="middle">Data center</text>
+        <rect class="gi-az" x="170" y="84" width="120" height="256" rx="10"/>
+        <text class="gi-t" x="230" y="108" text-anchor="middle">AZ B</text>
+        <rect class="gi-dc" x="182" y="130" width="96" height="52" rx="8"/>
+        <text class="gi-pn" x="230" y="161" text-anchor="middle">Data center</text>
+        <rect class="gi-dc" x="182" y="198" width="96" height="52" rx="8"/>
+        <text class="gi-pn" x="230" y="229" text-anchor="middle">Data center</text>
+        <rect class="gi-dc" x="182" y="266" width="96" height="52" rx="8"/>
+        <text class="gi-pn" x="230" y="297" text-anchor="middle">Data center</text>
+        <rect class="gi-az" x="304" y="84" width="120" height="256" rx="10"/>
+        <text class="gi-t" x="364" y="108" text-anchor="middle">AZ C</text>
+        <rect class="gi-dc" x="316" y="130" width="96" height="52" rx="8"/>
+        <text class="gi-pn" x="364" y="161" text-anchor="middle">Data center</text>
+        <rect class="gi-dc" x="316" y="198" width="96" height="52" rx="8"/>
+        <text class="gi-pn" x="364" y="229" text-anchor="middle">Data center</text>
+        <rect class="gi-dc" x="316" y="266" width="96" height="52" rx="8"/>
+        <text class="gi-pn" x="364" y="297" text-anchor="middle">Data center</text>
+
+        <path class="gi-line" d="M440 80 H540" marker-start="url(#gi-a)" marker-end="url(#gi-a)"/>
+        <rect class="gi-ext" x="540" y="40" width="200" height="80" rx="10"/>
+        <text class="gi-t" x="640" y="77" text-anchor="middle">Edge Locations</text>
+        <text class="gi-s" x="640" y="96" text-anchor="middle">content delivered near users</text>
+
+        <path class="gi-line" d="M440 180 H540" marker-start="url(#gi-a)" marker-end="url(#gi-a)"/>
+        <rect class="gi-ext" x="540" y="140" width="200" height="80" rx="10"/>
+        <text class="gi-t" x="640" y="177" text-anchor="middle">Local Zones</text>
+        <text class="gi-s" x="640" y="196" text-anchor="middle">selected services in a city</text>
+
+        <path class="gi-line" d="M440 280 H540" marker-start="url(#gi-a)" marker-end="url(#gi-a)"/>
+        <rect class="gi-ext" x="540" y="240" width="200" height="80" rx="10"/>
+        <text class="gi-t" x="640" y="277" text-anchor="middle">Wavelength Zones</text>
+        <text class="gi-s" x="640" y="296" text-anchor="middle">inside 5G provider networks</text>
+
+        <path class="gi-line" d="M440 380 H540" marker-start="url(#gi-a)" marker-end="url(#gi-a)"/>
+        <rect class="gi-ext" x="540" y="340" width="200" height="80" rx="10"/>
+        <text class="gi-t" x="640" y="377" text-anchor="middle">Outposts</text>
+        <text class="gi-s" x="640" y="396" text-anchor="middle">AWS racks in your data center</text>
+
+        <text class="gi-s" x="230" y="368" text-anchor="middle">Spread across AZs: high availability</text>
+        <text class="gi-s" x="230" y="390" text-anchor="middle">Spread across Regions: lower latency, disaster recovery</text>
+      </svg><figcaption>An AWS Region holds several Availability Zones, each made of data centers. Edge Locations, Local Zones, Wavelength Zones and Outposts extend AWS closer to users and connect back to the Region.</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="cloud-integration-how-applications-talk"><a href="../cloud-integration/Cloud-Integrations.html">Cloud Integration: how applications talk</a></h2>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 460" role="img" aria-labelledby="ci-tt ci-dd">
+        <title id="ci-tt">How applications talk to each other in AWS</title>
+        <desc id="ci-dd">A direct synchronous call can be overloaded by traffic spikes. To decouple, a producer sends messages to an SQS queue and consumers pull them. SNS publishes one message to a topic and every subscriber gets it. Kinesis Data Streams carries real-time data and Data Firehose loads it into S3, Redshift or OpenSearch. Amazon MQ replaces RabbitMQ or ActiveMQ brokers. Step Functions orchestrates a visual workflow across services.</desc>
+        <style>
+          .ci-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .ci-pick { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.6; }
+          .ci-plain { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .ci-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .ci-mk { fill: var(--text-muted, #546967); }
+          .ci-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .ci-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .ci-pn { font: 600 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .ci-cs { font: 11.5px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+        </style>
+        <defs>
+          <marker id="ci-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ci-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+
+        <text class="ci-h" x="110" y="32" text-anchor="middle">What you need</text>
+        <text class="ci-h" x="225" y="32">How the message flows (highlighted: the AWS service)</text>
+
+        <rect class="ci-box" x="20" y="44" width="180" height="56" rx="10"/>
+        <text class="ci-t" x="110" y="70" text-anchor="middle">Direct call</text>
+        <text class="ci-cs" x="110" y="86" text-anchor="middle">synchronous</text>
+        <path class="ci-line" d="M200 72 H225" marker-end="url(#ci-a)"/>
+        <rect class="ci-plain" x="225" y="47" width="140" height="50" rx="10"/>
+        <text class="ci-pn" x="295" y="69" text-anchor="middle">Application</text>
+        <text class="ci-cs" x="295" y="86" text-anchor="middle">sender</text>
+        <path class="ci-line" d="M365 72 H391" marker-end="url(#ci-a)"/>
+        <rect class="ci-plain" x="391" y="47" width="140" height="50" rx="10"/>
+        <text class="ci-pn" x="461" y="69" text-anchor="middle">Application</text>
+        <text class="ci-cs" x="461" y="86" text-anchor="middle">receiver</text>
+        <text class="ci-cs" x="557" y="76">traffic spikes can overload the receiver</text>
+
+        <rect class="ci-box" x="20" y="112" width="180" height="56" rx="10"/>
+        <text class="ci-t" x="110" y="138" text-anchor="middle">Decouple</text>
+        <text class="ci-cs" x="110" y="154" text-anchor="middle">queue, consumers pull</text>
+        <path class="ci-line" d="M200 140 H225" marker-end="url(#ci-a)"/>
+        <rect class="ci-plain" x="225" y="115" width="140" height="50" rx="10"/>
+        <text class="ci-pn" x="295" y="137" text-anchor="middle">Producer</text>
+        <text class="ci-cs" x="295" y="154" text-anchor="middle">sends messages</text>
+        <path class="ci-line" d="M365 140 H391" marker-end="url(#ci-a)"/>
+        <rect class="ci-pick" x="391" y="115" width="140" height="50" rx="10"/>
+        <text class="ci-pn" x="461" y="137" text-anchor="middle">SQS queue</text>
+        <text class="ci-cs" x="461" y="154" text-anchor="middle">4 days, up to 14</text>
+        <path class="ci-line" d="M531 140 H557" marker-end="url(#ci-a)"/>
+        <rect class="ci-plain" x="557" y="115" width="140" height="50" rx="10"/>
+        <text class="ci-pn" x="627" y="137" text-anchor="middle">Consumers</text>
+        <text class="ci-cs" x="627" y="154" text-anchor="middle">read, then delete</text>
+
+        <rect class="ci-box" x="20" y="180" width="180" height="56" rx="10"/>
+        <text class="ci-t" x="110" y="206" text-anchor="middle">One to many</text>
+        <text class="ci-cs" x="110" y="222" text-anchor="middle">pub/sub, push</text>
+        <path class="ci-line" d="M200 208 H225" marker-end="url(#ci-a)"/>
+        <rect class="ci-plain" x="225" y="183" width="150" height="50" rx="10"/>
+        <text class="ci-pn" x="300" y="205" text-anchor="middle">Publisher</text>
+        <text class="ci-cs" x="300" y="222" text-anchor="middle">sends to one topic</text>
+        <path class="ci-line" d="M375 208 H401" marker-end="url(#ci-a)"/>
+        <rect class="ci-pick" x="401" y="183" width="140" height="50" rx="10"/>
+        <text class="ci-pn" x="471" y="205" text-anchor="middle">SNS topic</text>
+        <text class="ci-cs" x="471" y="222" text-anchor="middle">pub/sub</text>
+        <path class="ci-line" d="M541 208 H567" marker-end="url(#ci-a)"/>
+        <rect class="ci-plain" x="567" y="183" width="170" height="50" rx="10"/>
+        <text class="ci-pn" x="652" y="205" text-anchor="middle">Subscribers</text>
+        <text class="ci-cs" x="652" y="222" text-anchor="middle">each gets every message</text>
+
+        <rect class="ci-box" x="20" y="248" width="180" height="56" rx="10"/>
+        <text class="ci-t" x="110" y="274" text-anchor="middle">Streaming data</text>
+        <text class="ci-cs" x="110" y="290" text-anchor="middle">real time</text>
+        <path class="ci-line" d="M200 276 H225" marker-end="url(#ci-a)"/>
+        <rect class="ci-pick" x="225" y="251" width="140" height="50" rx="10"/>
+        <text class="ci-pn" x="295" y="273" text-anchor="middle">Data Streams</text>
+        <text class="ci-cs" x="295" y="290" text-anchor="middle">real-time stream</text>
+        <path class="ci-line" d="M365 276 H391" marker-end="url(#ci-a)"/>
+        <rect class="ci-pick" x="391" y="251" width="140" height="50" rx="10"/>
+        <text class="ci-pn" x="461" y="273" text-anchor="middle">Data Firehose</text>
+        <text class="ci-cs" x="461" y="290" text-anchor="middle">loads the data</text>
+        <path class="ci-line" d="M531 276 H557" marker-end="url(#ci-a)"/>
+        <rect class="ci-plain" x="557" y="251" width="180" height="50" rx="10"/>
+        <text class="ci-pn" x="647" y="273" text-anchor="middle">S3, Redshift, OpenSearch</text>
+        <text class="ci-cs" x="647" y="290" text-anchor="middle">destinations</text>
+
+        <rect class="ci-box" x="20" y="316" width="180" height="56" rx="10"/>
+        <text class="ci-t" x="110" y="342" text-anchor="middle">RabbitMQ / ActiveMQ</text>
+        <text class="ci-cs" x="110" y="358" text-anchor="middle">move on-premises apps</text>
+        <path class="ci-line" d="M200 344 H225" marker-end="url(#ci-a)"/>
+        <rect class="ci-plain" x="225" y="319" width="140" height="50" rx="10"/>
+        <text class="ci-pn" x="295" y="341" text-anchor="middle">On-premises app</text>
+        <text class="ci-cs" x="295" y="358" text-anchor="middle">uses a broker</text>
+        <path class="ci-line" d="M365 344 H391" marker-end="url(#ci-a)"/>
+        <rect class="ci-pick" x="391" y="319" width="170" height="50" rx="10"/>
+        <text class="ci-pn" x="476" y="341" text-anchor="middle">Amazon MQ</text>
+        <text class="ci-cs" x="476" y="358" text-anchor="middle">managed message broker</text>
+        <text class="ci-cs" x="587" y="348">queue and topic features</text>
+
+        <rect class="ci-box" x="20" y="384" width="180" height="56" rx="10"/>
+        <text class="ci-t" x="110" y="410" text-anchor="middle">Workflow</text>
+        <text class="ci-cs" x="110" y="426" text-anchor="middle">orchestrate steps</text>
+        <path class="ci-line" d="M200 412 H225" marker-end="url(#ci-a)"/>
+        <rect class="ci-pick" x="225" y="387" width="140" height="50" rx="10"/>
+        <text class="ci-pn" x="295" y="409" text-anchor="middle">Step Functions</text>
+        <text class="ci-cs" x="295" y="426" text-anchor="middle">visual workflow</text>
+        <path class="ci-line" d="M365 412 H391" marker-end="url(#ci-a)"/>
+        <rect class="ci-plain" x="391" y="387" width="170" height="50" rx="10"/>
+        <text class="ci-pn" x="476" y="409" text-anchor="middle">Your services</text>
+        <text class="ci-cs" x="476" y="426" text-anchor="middle">Lambda, EC2, ECS, SQS...</text>
+        <text class="ci-cs" x="587" y="416">human approval possible</text>
+      </svg><figcaption>How applications talk to each other: a direct call, an SQS queue, an SNS topic, a Kinesis stream with Data Firehose, Amazon MQ for RabbitMQ or ActiveMQ apps, and Step Functions for workflows.</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="cloud-monitoring-who-watches-what"><a href="../cloud-monitoring/Cloud-Monitoring.html">Cloud Monitoring: who watches what</a></h2>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" role="img" aria-labelledby="cm-tt cm-dd">
+        <title id="cm-tt">How monitoring works in AWS</title>
+        <desc id="cm-dd">AWS resources send metrics, servers with the CloudWatch agent send logs, and events and schedules feed EventBridge, all inside Amazon CloudWatch. Alarms are raised from metrics, and EventBridge triggers targets such as Lambda, SQS and SNS. Beyond CloudWatch, CloudTrail answers who made an API call, X-Ray finds bottlenecks across services, and the Health Dashboard shows whether AWS itself has a problem.</desc>
+        <style>
+          .cm-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .cm-pick { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.6; }
+          .cm-plain { fill: var(--surface, #f8fcfb); stroke: var(--text-muted, #546967); stroke-width: 1.4; }
+          .cm-cw { fill: none; stroke: var(--accent, #0f766e); stroke-width: 1.5; stroke-dasharray: 8 5; }
+          .cm-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .cm-mk { fill: var(--text-muted, #546967); }
+          .cm-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .cm-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .cm-pn { font: 13px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .cm-cs { font: 11.5px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+        </style>
+        <defs>
+          <marker id="cm-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="cm-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+
+        <text class="cm-h" x="105" y="32" text-anchor="middle">What you watch</text>
+        <rect class="cm-cw" x="230" y="44" width="270" height="220" rx="14"/>
+        <text class="cm-h" x="365" y="64" text-anchor="middle">Amazon CloudWatch</text>
+        <text class="cm-h" x="650" y="32" text-anchor="middle">What happens next</text>
+
+        <rect class="cm-box" x="20" y="76" width="170" height="56" rx="10"/>
+        <text class="cm-t" x="105" y="102" text-anchor="middle">AWS resources</text>
+        <text class="cm-cs" x="105" y="118" text-anchor="middle">EC2, EBS, S3, billing</text>
+        <path class="cm-line" d="M190 104 H240" marker-end="url(#cm-a)"/>
+        <rect class="cm-pick" x="240" y="76" width="250" height="56" rx="10"/>
+        <text class="cm-t" x="365" y="102" text-anchor="middle">Metrics</text>
+        <text class="cm-cs" x="365" y="118" text-anchor="middle">default every 5 min, custom metrics</text>
+
+        <rect class="cm-box" x="20" y="144" width="170" height="56" rx="10"/>
+        <text class="cm-t" x="105" y="170" text-anchor="middle">Servers</text>
+        <text class="cm-cs" x="105" y="186" text-anchor="middle">needs the CloudWatch agent</text>
+        <path class="cm-line" d="M190 172 H240" marker-end="url(#cm-a)"/>
+        <rect class="cm-pick" x="240" y="144" width="250" height="56" rx="10"/>
+        <text class="cm-t" x="365" y="170" text-anchor="middle">Logs</text>
+        <text class="cm-cs" x="365" y="186" text-anchor="middle">real time, retention adjustable</text>
+
+        <rect class="cm-box" x="20" y="212" width="170" height="56" rx="10"/>
+        <text class="cm-t" x="105" y="238" text-anchor="middle">Events and schedules</text>
+        <text class="cm-cs" x="105" y="254" text-anchor="middle">AWS, SaaS partners, cron</text>
+        <path class="cm-line" d="M190 240 H240" marker-end="url(#cm-a)"/>
+        <rect class="cm-pick" x="240" y="212" width="250" height="56" rx="10"/>
+        <text class="cm-t" x="365" y="238" text-anchor="middle">EventBridge</text>
+        <text class="cm-cs" x="365" y="254" text-anchor="middle">schedule or event pattern</text>
+        <path class="cm-line" d="M490 104 H540" marker-end="url(#cm-a)"/>
+        <rect class="cm-box" x="540" y="76" width="220" height="56" rx="10"/>
+        <text class="cm-t" x="650" y="102" text-anchor="middle">Alarms</text>
+        <text class="cm-cs" x="650" y="118" text-anchor="middle">OK, INSUFFICIENT_DATA, ALARM</text>
+        <path class="cm-line" d="M490 240 H540" marker-end="url(#cm-a)"/>
+        <rect class="cm-box" x="540" y="212" width="220" height="56" rx="10"/>
+        <text class="cm-t" x="650" y="238" text-anchor="middle">Targets</text>
+        <text class="cm-cs" x="650" y="254" text-anchor="middle">Lambda, SQS, SNS</text>
+
+        <rect class="cm-plain" x="20" y="332" width="240" height="68" rx="10"/>
+        <text class="cm-t" x="140" y="354" text-anchor="middle">CloudTrail</text>
+        <text class="cm-pn" x="140" y="372" text-anchor="middle">Who made this API call?</text>
+        <text class="cm-cs" x="140" y="389" text-anchor="middle">console, SDK, CLI, services</text>
+
+        <rect class="cm-plain" x="270" y="332" width="240" height="68" rx="10"/>
+        <text class="cm-t" x="390" y="354" text-anchor="middle">X-Ray</text>
+        <text class="cm-pn" x="390" y="372" text-anchor="middle">Where is the bottleneck?</text>
+        <text class="cm-cs" x="390" y="389" text-anchor="middle">traces requests across services</text>
+
+        <rect class="cm-plain" x="520" y="332" width="240" height="68" rx="10"/>
+        <text class="cm-t" x="640" y="354" text-anchor="middle">Health Dashboard</text>
+        <text class="cm-pn" x="640" y="372" text-anchor="middle">Is AWS having a problem?</text>
+        <text class="cm-cs" x="640" y="389" text-anchor="middle">Service History, Your Account</text>
+
+        <text class="cm-h" x="20" y="320">Beyond CloudWatch</text>
+      </svg><figcaption>Monitoring in AWS: CloudWatch collects metrics, logs and events, alarms and EventBridge targets react to them, while CloudTrail, X-Ray and the Health Dashboard answer who did it, where the bottleneck is and whether AWS has a problem.</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="machine-learning-services-by-data-type"><a href="../machine-learning/Machine-Learning.html">Machine Learning: services by data type</a></h2>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 466" role="img" aria-labelledby="ml-tt ml-dd">
+        <title id="ml-tt">AWS machine learning services by the kind of data</title>
+        <desc id="ml-dd">Ready-made ML services that need no ML expertise, grouped by input. Images and video: Rekognition. Documents: Textract and Kendra. Text: Comprehend and Translate. Speech and voice: Transcribe, Polly, Lex and Connect. Users and products: Personalize. To build, train and deploy your own models, use SageMaker AI.</desc>
+        <style>
+          .ml-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .ml-pick { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.6; }
+          .ml-own { fill: var(--surface, #f8fcfb); stroke: var(--accent, #0f766e); stroke-width: 1.8; stroke-dasharray: 6 4; }
+          .ml-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .ml-mk { fill: var(--text-muted, #546967); }
+          .ml-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .ml-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .ml-pn { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .ml-cs { font: 11.5px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+        </style>
+        <defs>
+          <marker id="ml-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ml-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+
+        <text class="ml-h" x="20" y="32">What you have</text>
+        <text class="ml-h" x="235" y="32">Ready-made services (no ML expertise needed)</text>
+        <text class="ml-h" x="235" y="384">Or build your own models</text>
+
+        <rect class="ml-box" x="20" y="44" width="190" height="56" rx="10"/>
+        <text class="ml-t" x="115" y="70" text-anchor="middle">Images and video</text>
+        <text class="ml-cs" x="115" y="86" text-anchor="middle">find things in pictures</text>
+        <path class="ml-line" d="M210 72 H235" marker-end="url(#ml-a)"/>
+        <rect class="ml-pick" x="235" y="44" width="124" height="56" rx="10"/>
+        <text class="ml-pn" x="297" y="70" text-anchor="middle">Rekognition</text>
+        <text class="ml-cs" x="297" y="86" text-anchor="middle">objects, faces, text</text>
+
+        <rect class="ml-box" x="20" y="108" width="190" height="56" rx="10"/>
+        <text class="ml-t" x="115" y="134" text-anchor="middle">Documents</text>
+        <text class="ml-cs" x="115" y="150" text-anchor="middle">scanned or stored</text>
+        <path class="ml-line" d="M210 136 H235" marker-end="url(#ml-a)"/>
+        <rect class="ml-pick" x="235" y="108" width="124" height="56" rx="10"/>
+        <text class="ml-pn" x="297" y="134" text-anchor="middle">Textract</text>
+        <text class="ml-cs" x="297" y="150" text-anchor="middle">text, forms, tables</text>
+        <rect class="ml-pick" x="372" y="108" width="124" height="56" rx="10"/>
+        <text class="ml-pn" x="434" y="134" text-anchor="middle">Kendra</text>
+        <text class="ml-cs" x="434" y="150" text-anchor="middle">search documents</text>
+
+        <rect class="ml-box" x="20" y="172" width="190" height="56" rx="10"/>
+        <text class="ml-t" x="115" y="198" text-anchor="middle">Text</text>
+        <text class="ml-cs" x="115" y="214" text-anchor="middle">written language</text>
+        <path class="ml-line" d="M210 200 H235" marker-end="url(#ml-a)"/>
+        <rect class="ml-pick" x="235" y="172" width="124" height="56" rx="10"/>
+        <text class="ml-pn" x="297" y="198" text-anchor="middle">Comprehend</text>
+        <text class="ml-cs" x="297" y="214" text-anchor="middle">sentiment, topics</text>
+        <rect class="ml-pick" x="372" y="172" width="124" height="56" rx="10"/>
+        <text class="ml-pn" x="434" y="198" text-anchor="middle">Translate</text>
+        <text class="ml-cs" x="434" y="214" text-anchor="middle">localize content</text>
+
+        <rect class="ml-box" x="20" y="236" width="190" height="56" rx="10"/>
+        <text class="ml-t" x="115" y="262" text-anchor="middle">Speech and voice</text>
+        <text class="ml-cs" x="115" y="278" text-anchor="middle">calls and bots</text>
+        <path class="ml-line" d="M210 264 H235" marker-end="url(#ml-a)"/>
+        <rect class="ml-pick" x="235" y="236" width="124" height="56" rx="10"/>
+        <text class="ml-pn" x="297" y="262" text-anchor="middle">Transcribe</text>
+        <text class="ml-cs" x="297" y="278" text-anchor="middle">speech to text</text>
+        <rect class="ml-pick" x="372" y="236" width="124" height="56" rx="10"/>
+        <text class="ml-pn" x="434" y="262" text-anchor="middle">Polly</text>
+        <text class="ml-cs" x="434" y="278" text-anchor="middle">text to speech</text>
+        <rect class="ml-pick" x="509" y="236" width="124" height="56" rx="10"/>
+        <text class="ml-pn" x="571" y="262" text-anchor="middle">Lex</text>
+        <text class="ml-cs" x="571" y="278" text-anchor="middle">chatbots, voice bots</text>
+        <rect class="ml-pick" x="646" y="236" width="124" height="56" rx="10"/>
+        <text class="ml-pn" x="708" y="262" text-anchor="middle">Connect</text>
+        <text class="ml-cs" x="708" y="278" text-anchor="middle">contact center</text>
+
+        <rect class="ml-box" x="20" y="300" width="190" height="56" rx="10"/>
+        <text class="ml-t" x="115" y="326" text-anchor="middle">Users and products</text>
+        <text class="ml-cs" x="115" y="342" text-anchor="middle">what to suggest</text>
+        <path class="ml-line" d="M210 328 H235" marker-end="url(#ml-a)"/>
+        <rect class="ml-pick" x="235" y="300" width="124" height="56" rx="10"/>
+        <text class="ml-pn" x="297" y="326" text-anchor="middle">Personalize</text>
+        <text class="ml-cs" x="297" y="342" text-anchor="middle">recommendations</text>
+
+        <rect class="ml-box" x="20" y="394" width="190" height="56" rx="10"/>
+        <text class="ml-t" x="115" y="420" text-anchor="middle">Your own data</text>
+        <text class="ml-cs" x="115" y="436" text-anchor="middle">you bring the expertise</text>
+        <path class="ml-line" d="M210 422 H235" marker-end="url(#ml-a)"/>
+        <rect class="ml-own" x="235" y="394" width="124" height="56" rx="10"/>
+        <text class="ml-pn" x="297" y="420" text-anchor="middle">SageMaker AI</text>
+        <text class="ml-cs" x="297" y="436" text-anchor="middle">build, train, deploy</text>
+      </svg><figcaption>AWS machine learning services by the kind of data: Rekognition for images and video, Textract and Kendra for documents, Comprehend and Translate for text, Transcribe, Polly, Lex and Connect for speech and voice, Personalize for recommendations, and SageMaker AI to build your own models.</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="other-services-by-what-you-want-to-do"><a href="../other-services/Other-Services.html">Other Services: by what you want to do</a></h2>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 316" role="img" aria-labelledby="os-tt os-dd">
+        <title id="os-tt">AWS services in the Other Services chapter by what you want to do</title>
+        <desc id="os-dd">To give users a desktop or an application: WorkSpaces for a full virtual desktop, AppStream 2.0 to stream one app to a browser. To connect things: IoT Core for IoT devices and Ground Station for satellite data. To build and test an app: Amplify for full-stack apps, AppSync for GraphQL with real-time sync, Device Farm to test on real devices. To message customers: Pinpoint, whose support ended on 30 October 2026.</desc>
+        <style>
+          .os-box { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .os-pick { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.6; }
+          .os-old { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.4; stroke-dasharray: 6 4; }
+          .os-line { fill: none; stroke: var(--text-muted, #546967); stroke-width: 1.8; }
+          .os-mk { fill: var(--text-muted, #546967); }
+          .os-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .os-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .os-pn { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .os-cs { font: 11.5px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+        </style>
+        <defs>
+          <marker id="os-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="os-mk" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+
+        <text class="os-h" x="20" y="32">What you want to do</text>
+        <text class="os-h" x="235" y="32">AWS service</text>
+
+        <rect class="os-box" x="20" y="44" width="190" height="56" rx="10"/>
+        <text class="os-t" x="115" y="70" text-anchor="middle">Give users a desktop</text>
+        <text class="os-cs" x="115" y="86" text-anchor="middle">or an application</text>
+        <path class="os-line" d="M210 72 H235" marker-end="url(#os-a)"/>
+        <rect class="os-pick" x="235" y="44" width="124" height="56" rx="10"/>
+        <text class="os-pn" x="297" y="70" text-anchor="middle">WorkSpaces</text>
+        <text class="os-cs" x="297" y="86" text-anchor="middle">full virtual desktop</text>
+        <rect class="os-pick" x="372" y="44" width="124" height="56" rx="10"/>
+        <text class="os-pn" x="434" y="70" text-anchor="middle">AppStream 2.0</text>
+        <text class="os-cs" x="434" y="86" text-anchor="middle">one app in browser</text>
+
+        <rect class="os-box" x="20" y="108" width="190" height="56" rx="10"/>
+        <text class="os-t" x="115" y="134" text-anchor="middle">Connect things</text>
+        <text class="os-cs" x="115" y="150" text-anchor="middle">devices and satellites</text>
+        <path class="os-line" d="M210 136 H235" marker-end="url(#os-a)"/>
+        <rect class="os-pick" x="235" y="108" width="124" height="56" rx="10"/>
+        <text class="os-pn" x="297" y="134" text-anchor="middle">IoT Core</text>
+        <text class="os-cs" x="297" y="150" text-anchor="middle">IoT devices to AWS</text>
+        <rect class="os-pick" x="372" y="108" width="124" height="56" rx="10"/>
+        <text class="os-pn" x="434" y="134" text-anchor="middle">Ground Station</text>
+        <text class="os-cs" x="434" y="150" text-anchor="middle">satellite data</text>
+
+        <rect class="os-box" x="20" y="172" width="190" height="56" rx="10"/>
+        <text class="os-t" x="115" y="198" text-anchor="middle">Build and test an app</text>
+        <text class="os-cs" x="115" y="214" text-anchor="middle">web and mobile</text>
+        <path class="os-line" d="M210 200 H235" marker-end="url(#os-a)"/>
+        <rect class="os-pick" x="235" y="172" width="124" height="56" rx="10"/>
+        <text class="os-pn" x="297" y="198" text-anchor="middle">Amplify</text>
+        <text class="os-cs" x="297" y="214" text-anchor="middle">full-stack apps</text>
+        <rect class="os-pick" x="372" y="172" width="124" height="56" rx="10"/>
+        <text class="os-pn" x="434" y="198" text-anchor="middle">AppSync</text>
+        <text class="os-cs" x="434" y="214" text-anchor="middle">GraphQL, real-time</text>
+        <rect class="os-pick" x="509" y="172" width="124" height="56" rx="10"/>
+        <text class="os-pn" x="571" y="198" text-anchor="middle">Device Farm</text>
+        <text class="os-cs" x="571" y="214" text-anchor="middle">test on real devices</text>
+
+        <rect class="os-box" x="20" y="236" width="190" height="56" rx="10"/>
+        <text class="os-t" x="115" y="262" text-anchor="middle">Message customers</text>
+        <text class="os-cs" x="115" y="278" text-anchor="middle">email, SMS, push</text>
+        <path class="os-line" d="M210 264 H235" marker-end="url(#os-a)"/>
+        <rect class="os-old" x="235" y="236" width="124" height="56" rx="10"/>
+        <text class="os-pn" x="297" y="262" text-anchor="middle">Pinpoint</text>
+        <text class="os-cs" x="297" y="278" text-anchor="middle">marketing messages</text>
+        <text class="os-cs" x="372" y="268">support ended 30 Oct 2026</text>
+      </svg><figcaption>AWS services in this chapter by what you want to do: WorkSpaces and AppStream 2.0 for desktops and apps, IoT Core and Ground Station to connect things, Amplify, AppSync and Device Farm to build and test apps, and Pinpoint for customer messaging.</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="security-and-compliance-protection-by-layer"><a href="../security-and-compliance/DDoS-Protection-and-Firewalls.html">Security and Compliance: protection by layer</a></h2>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 472" role="img" aria-labelledby="sec-t sec-d">
+        <title id="sec-t">What protects each layer: account, VPC, subnet and EC2 instance</title>
+        <desc id="sec-d">Four nested layers. The AWS account is protected by IAM, Organizations SCPs, CloudTrail and GuardDuty. Inside it the VPC is protected by Network Firewall, VPC Endpoints and VPC Flow Logs. Inside the VPC the subnet is protected by a Network ACL and its route table. Inside the subnet the EC2 instance is protected by a Security Group, an IAM role, Inspector and EBS encryption.</desc>
+        <style>
+          .sec-acc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+          .sec-vpc { fill: none; stroke: var(--text-muted, #546967); stroke-width: 2; }
+          .sec-sub { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.5; }
+          .sec-ec2 { fill: var(--bg, #eaf3f2); stroke: var(--ok, #15803d); stroke-width: 1.8; stroke-dasharray: 6 4; }
+          .sec-chip { fill: var(--surface, #f8fcfb); stroke: var(--border, #cfe0de); stroke-width: 1.4; }
+          .sec-l { font: 700 14px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .sec-lg { font: 700 14px var(--font-sans, system-ui, sans-serif); fill: var(--ok, #15803d); }
+          .sec-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .sec-cn { font: 600 13px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .sec-cs { font: 11px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+        </style>
+
+        <!-- account -->
+        <rect class="sec-acc" x="10" y="10" width="740" height="450" rx="14"/>
+        <text class="sec-l" x="26" y="32">AWS account</text>
+        <text class="sec-s" x="734" y="32" text-anchor="end">who can do what, and the audit trail</text>
+        <rect class="sec-chip" x="26" y="42" width="168" height="44" rx="8"/>
+        <text class="sec-cn" x="110.0" y="61" text-anchor="middle">IAM</text>
+        <text class="sec-cs" x="110.0" y="77" text-anchor="middle">users, roles, policies</text>
+        <rect class="sec-chip" x="206" y="42" width="168" height="44" rx="8"/>
+        <text class="sec-cn" x="290.0" y="61" text-anchor="middle">Organizations SCPs</text>
+        <text class="sec-cs" x="290.0" y="77" text-anchor="middle">limit whole accounts</text>
+        <rect class="sec-chip" x="386" y="42" width="168" height="44" rx="8"/>
+        <text class="sec-cn" x="470.0" y="61" text-anchor="middle">CloudTrail</text>
+        <text class="sec-cs" x="470.0" y="77" text-anchor="middle">logs every API call</text>
+        <rect class="sec-chip" x="566" y="42" width="168" height="44" rx="8"/>
+        <text class="sec-cn" x="650.0" y="61" text-anchor="middle">GuardDuty</text>
+        <text class="sec-cs" x="650.0" y="77" text-anchor="middle">detects threats</text>
+
+        <!-- VPC -->
+        <rect class="sec-vpc" x="30" y="104" width="700" height="332" rx="12"/>
+        <text class="sec-l" x="46" y="126">VPC</text>
+        <text class="sec-s" x="714" y="126" text-anchor="end">what enters, leaves and travels inside the network</text>
+        <rect class="sec-chip" x="46" y="136" width="214" height="44" rx="8"/>
+        <text class="sec-cn" x="153.0" y="155" text-anchor="middle">Network Firewall</text>
+        <text class="sec-cs" x="153.0" y="171" text-anchor="middle">inspects traffic in and out</text>
+        <rect class="sec-chip" x="273" y="136" width="214" height="44" rx="8"/>
+        <text class="sec-cn" x="380.0" y="155" text-anchor="middle">VPC Endpoints</text>
+        <text class="sec-cs" x="380.0" y="171" text-anchor="middle">reach AWS services privately</text>
+        <rect class="sec-chip" x="500" y="136" width="214" height="44" rx="8"/>
+        <text class="sec-cn" x="607.0" y="155" text-anchor="middle">VPC Flow Logs</text>
+        <text class="sec-cs" x="607.0" y="171" text-anchor="middle">records IP traffic</text>
+
+        <!-- subnet -->
+        <rect class="sec-sub" x="50" y="198" width="660" height="214" rx="12"/>
+        <text class="sec-l" x="66" y="220">Subnet</text>
+        <text class="sec-s" x="694" y="220" text-anchor="end">every instance in the subnet</text>
+        <rect class="sec-chip" x="66" y="230" width="308" height="44" rx="8"/>
+        <text class="sec-cn" x="220.0" y="249" text-anchor="middle">Network ACL</text>
+        <text class="sec-cs" x="220.0" y="265" text-anchor="middle">stateless, allow and deny rules</text>
+        <rect class="sec-chip" x="386" y="230" width="308" height="44" rx="8"/>
+        <text class="sec-cn" x="540.0" y="249" text-anchor="middle">Route table</text>
+        <text class="sec-cs" x="540.0" y="265" text-anchor="middle">controls where traffic can go</text>
+
+        <!-- EC2 -->
+        <rect class="sec-ec2" x="70" y="292" width="620" height="96" rx="12"/>
+        <text class="sec-lg" x="86" y="314">EC2 instance</text>
+        <text class="sec-s" x="674" y="314" text-anchor="end">one instance and its data</text>
+        <rect class="sec-chip" x="86" y="324" width="138" height="44" rx="8"/>
+        <text class="sec-cn" x="155.0" y="343" text-anchor="middle">Security Group</text>
+        <text class="sec-cs" x="155.0" y="359" text-anchor="middle">stateful firewall</text>
+        <rect class="sec-chip" x="236" y="324" width="138" height="44" rx="8"/>
+        <text class="sec-cn" x="305.0" y="343" text-anchor="middle">IAM role</text>
+        <text class="sec-cs" x="305.0" y="359" text-anchor="middle">AWS access without keys</text>
+        <rect class="sec-chip" x="386" y="324" width="138" height="44" rx="8"/>
+        <text class="sec-cn" x="455.0" y="343" text-anchor="middle">Inspector</text>
+        <text class="sec-cs" x="455.0" y="359" text-anchor="middle">scans for vulnerabilities</text>
+        <rect class="sec-chip" x="536" y="324" width="138" height="44" rx="8"/>
+        <text class="sec-cn" x="605.0" y="343" text-anchor="middle">EBS encryption</text>
+        <text class="sec-cs" x="605.0" y="359" text-anchor="middle">data at rest, KMS</text>
+      </svg><figcaption>What protects each layer: IAM, SCPs, CloudTrail and GuardDuty protect the account, Network Firewall, VPC Endpoints and Flow Logs protect the VPC, a Network ACL and route table protect the subnet, and a Security Group, IAM role, Inspector and EBS encryption protect the EC2 instance.</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="account-billing-and-support-support-plans"><a href="../account-billing-and-support/Support-Plans.html">Account, Billing and Support: support plans</a></h2>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 440" role="img" aria-labelledby="sp-tt sp-dd">
+        <title id="sp-tt">AWS Support plans, each step adds to the one before</title>
+        <desc id="sp-dd">Four support plans as steps. Basic is free and gives 24x7 customer service, core Trusted Advisor checks and the Health Dashboard. Business Support+ for production workloads adds full Trusted Advisor with API, 24x7 phone, web and chat, a maximum 30 minute wait for system down cases, and third-party software support. Enterprise for business-critical workloads adds a designated Technical Account Manager, under 15 minute response for critical cases, Security Incident Response and business reviews. Unified Operations for mission-critical workloads adds architecture guidance, named specialist engineers, Countdown Premium, CIRT and critical workload reviews.</desc>
+        <style>
+          .sp-step { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .sp-top { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.8; }
+          .sp-h { font: 700 13px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .sp-t { font: 700 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .sp-s { font: 12px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .sp-it { font: italic 11.5px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+          .sp-cs { font: 11.5px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+        </style>
+        <text class="sp-h" x="20" y="32">More help, step by step. Each plan includes the one before it.</text>
+
+        <rect class="sp-step" x="20" y="250" width="175" height="170" rx="12"/>
+        <text class="sp-t" x="107.5" y="276" text-anchor="middle">Basic</text>
+        <text class="sp-cs" x="107.5" y="294" text-anchor="middle">free, any account</text>
+        <text class="sp-s" x="34" y="322">24x7 customer service</text>
+        <text class="sp-s" x="34" y="344">Core Trusted Advisor</text>
+        <text class="sp-s" x="34" y="366">Health Dashboard</text>
+
+        <rect class="sp-step" x="207" y="190" width="175" height="230" rx="12"/>
+        <text class="sp-t" x="294.5" y="216" text-anchor="middle">Business Support+</text>
+        <text class="sp-cs" x="294.5" y="234" text-anchor="middle">production workloads</text>
+        <text class="sp-it" x="221" y="262">Basic, plus:</text>
+        <text class="sp-s" x="221" y="284">Full Trusted Advisor + API</text>
+        <text class="sp-s" x="221" y="306">24x7 phone, web, chat</text>
+        <text class="sp-s" x="221" y="328">30 min max, system down</text>
+        <text class="sp-s" x="221" y="350">3rd-party software support</text>
+
+        <rect class="sp-step" x="394" y="130" width="175" height="290" rx="12"/>
+        <text class="sp-t" x="481.5" y="156" text-anchor="middle">Enterprise</text>
+        <text class="sp-cs" x="481.5" y="174" text-anchor="middle">business-critical</text>
+        <text class="sp-it" x="408" y="202">Business+, plus:</text>
+        <text class="sp-s" x="408" y="224">Designated TAM</text>
+        <text class="sp-s" x="408" y="246">Under 15 min, critical cases</text>
+        <text class="sp-s" x="408" y="268">Security Incident Response</text>
+        <text class="sp-s" x="408" y="290">Business reviews</text>
+
+        <rect class="sp-step sp-top" x="581" y="70" width="175" height="350" rx="12"/>
+        <text class="sp-t" x="668.5" y="96" text-anchor="middle">Unified Operations</text>
+        <text class="sp-cs" x="668.5" y="114" text-anchor="middle">mission-critical</text>
+        <text class="sp-it" x="595" y="142">Enterprise, plus:</text>
+        <text class="sp-s" x="595" y="164">Architecture guidance</text>
+        <text class="sp-s" x="595" y="186">Specialist engineers</text>
+        <text class="sp-s" x="595" y="208">Countdown Premium, CIRT</text>
+        <text class="sp-s" x="595" y="230">Critical workload reviews</text>
+      </svg><figcaption>AWS Support plans as steps: Basic is free, Business Support+ is for production workloads, Enterprise for business-critical workloads and Unified Operations for mission-critical workloads, each adding to the plan before it.</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="aws-architecting-the-six-pillars"><a href="../aws-architecting-and-ecosystem/AWS-Architecting.html">AWS Architecting: the six pillars</a></h2>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" role="img" aria-labelledby="ar-tt ar-dd">
+        <title id="ar-tt">The Well-Architected Framework: six pillars on top of cloud best practices</title>
+        <desc id="ar-dd">The Well-Architected Framework as a building with six pillars: Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization and Sustainability. It stands on AWS cloud best practices: scalability, disposable resources, automation, loose coupling, and services not servers. The Well-Architected Tool reviews an architecture against the six pillars.</desc>
+        <style>
+          .ar-roof { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.8; }
+          .ar-pil { fill: var(--bg, #eaf3f2); stroke: var(--text-muted, #546967); stroke-width: 1.5; }
+          .ar-base { fill: var(--accent-soft, #d3ebe8); stroke: var(--accent, #0f766e); stroke-width: 1.8; }
+          .ar-bdg { fill: var(--accent, #0f766e); }
+          .ar-bt { font: 700 12px var(--font-sans, system-ui, sans-serif); fill: var(--bg, #eaf3f2); }
+          .ar-h { font: 700 15px var(--font-sans, system-ui, sans-serif); fill: var(--accent-text, #0b5f58); }
+          .ar-t { font: 700 13.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .ar-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1c2b2a); }
+          .ar-cs { font: 11.5px var(--font-sans, system-ui, sans-serif); fill: var(--text-muted, #546967); }
+        </style>
+
+        <rect class="ar-roof" x="16" y="30" width="748" height="64" rx="12"/>
+        <text class="ar-h" x="390" y="58" text-anchor="middle">Well-Architected Framework</text>
+        <text class="ar-cs" x="390" y="78" text-anchor="middle">6 pillars. The Well-Architected Tool reviews your architecture against all of them.</text>
+
+        <rect class="ar-pil" x="16" y="106" width="118" height="156" rx="10"/>
+        <circle class="ar-bdg" cx="75" cy="128" r="11"/><text class="ar-bt" x="75" y="132" text-anchor="middle">1</text>
+        <text class="ar-t" x="75" y="160" text-anchor="middle">Operational</text>
+        <text class="ar-t" x="75" y="178" text-anchor="middle">Excellence</text>
+        <text class="ar-cs" x="75" y="210" text-anchor="middle">run workloads</text>
+        <text class="ar-cs" x="75" y="228" text-anchor="middle">well, keep</text>
+        <text class="ar-cs" x="75" y="246" text-anchor="middle">improving</text>
+
+        <rect class="ar-pil" x="142" y="106" width="118" height="156" rx="10"/>
+        <circle class="ar-bdg" cx="201" cy="128" r="11"/><text class="ar-bt" x="201" y="132" text-anchor="middle">2</text>
+        <text class="ar-t" x="201" y="160" text-anchor="middle">Security</text>
+        <text class="ar-cs" x="201" y="192" text-anchor="middle">who can do what,</text>
+        <text class="ar-cs" x="201" y="210" text-anchor="middle">encryption,</text>
+        <text class="ar-cs" x="201" y="228" text-anchor="middle">detect and respond</text>
+
+        <rect class="ar-pil" x="268" y="106" width="118" height="156" rx="10"/>
+        <circle class="ar-bdg" cx="327" cy="128" r="11"/><text class="ar-bt" x="327" y="132" text-anchor="middle">3</text>
+        <text class="ar-t" x="327" y="160" text-anchor="middle">Reliability</text>
+        <text class="ar-cs" x="327" y="192" text-anchor="middle">do the job and</text>
+        <text class="ar-cs" x="327" y="210" text-anchor="middle">recover from</text>
+        <text class="ar-cs" x="327" y="228" text-anchor="middle">failure</text>
+
+        <rect class="ar-pil" x="394" y="106" width="118" height="156" rx="10"/>
+        <circle class="ar-bdg" cx="453" cy="128" r="11"/><text class="ar-bt" x="453" y="132" text-anchor="middle">4</text>
+        <text class="ar-t" x="453" y="160" text-anchor="middle">Performance</text>
+        <text class="ar-t" x="453" y="178" text-anchor="middle">Efficiency</text>
+        <text class="ar-cs" x="453" y="210" text-anchor="middle">right resources,</text>
+        <text class="ar-cs" x="453" y="228" text-anchor="middle">sized correctly</text>
+
+        <rect class="ar-pil" x="520" y="106" width="118" height="156" rx="10"/>
+        <circle class="ar-bdg" cx="579" cy="128" r="11"/><text class="ar-bt" x="579" y="132" text-anchor="middle">5</text>
+        <text class="ar-t" x="579" y="160" text-anchor="middle">Cost</text>
+        <text class="ar-t" x="579" y="178" text-anchor="middle">Optimization</text>
+        <text class="ar-cs" x="579" y="210" text-anchor="middle">lowest price for</text>
+        <text class="ar-cs" x="579" y="228" text-anchor="middle">business value</text>
+
+        <rect class="ar-pil" x="646" y="106" width="118" height="156" rx="10"/>
+        <circle class="ar-bdg" cx="705" cy="128" r="11"/><text class="ar-bt" x="705" y="132" text-anchor="middle">6</text>
+        <text class="ar-t" x="705" y="160" text-anchor="middle">Sustainability</text>
+        <text class="ar-cs" x="705" y="192" text-anchor="middle">reduce the</text>
+        <text class="ar-cs" x="705" y="210" text-anchor="middle">environmental</text>
+        <text class="ar-cs" x="705" y="228" text-anchor="middle">impact</text>
+
+        <rect class="ar-base" x="16" y="274" width="748" height="84" rx="12"/>
+        <text class="ar-h" x="390" y="302" text-anchor="middle">AWS Cloud best practices</text>
+        <text class="ar-s" x="390" y="330" text-anchor="middle">Scalability  ·  Disposable resources  ·  Automation  ·  Loose coupling  ·  Services, not servers</text>
+      </svg><figcaption>The Well-Architected Framework as six pillars (Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability) standing on AWS cloud best practices.</figcaption></figure>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>
