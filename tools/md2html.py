@@ -261,6 +261,11 @@ def convert(lines, title):
     while i < len(lines):
         raw = lines[i].rstrip(); l = raw.strip()
         if not l: close(); i += 1; continue
+        if l.startswith("```"):   # fenced code block; newlines become entities so page indentation cannot shift the code
+            close(); code = []; i += 1
+            while i < len(lines) and not lines[i].strip().startswith("```"): code.append(lines[i]); i += 1
+            out.append("<pre><code>" + E("\n".join(code)).replace("\n", "&#10;") + "</code></pre>")
+            first = False; i += 1; continue
         if l.startswith("Next Page:"): i += 1; continue   # the pager buttons replace it
         im = re.fullmatch(r"!\[(.*)\]\((.+\.svg)\)", l)
         if im:   # an SVG diagram kept next to the notes: drawn inline so it follows the light/dark theme
@@ -344,6 +349,9 @@ CSS_FOLD = """
 .fold-tools svg { width: 13px; height: 13px; }
 """
 
+def code_suffix(cfg):   # " (CLF-C02)" for subjects that have an exam code
+    return f" ({cfg['CODE']})" if cfg.get("CODE") else ""
+
 def shell(up, title, crumbs, head_extra, body, sidebar=True, doc_title=None, title_extra=""):
     doc_title = doc_title or title
     root = up + "/../.."
@@ -352,7 +360,7 @@ def shell(up, title, crumbs, head_extra, body, sidebar=True, doc_title=None, tit
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{doc_title} | {cfg['TITLE']} ({cfg['CODE']})</title>
+  <title>{doc_title} | {cfg['TITLE']}{code_suffix(cfg)}</title>
   <meta name="description" content="{doc_title}, from the course notes.">
   <link rel="stylesheet" href="{root}/assets/style.css">
   <script src="{up}/nav.js" defer></script>
@@ -365,7 +373,7 @@ def shell(up, title, crumbs, head_extra, body, sidebar=True, doc_title=None, tit
       <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
         {MENU}
       </button>
-      <a class="brand" href="{root}/notes.html" title="All notes">
+      <a class="brand" href="{root}/index.html" title="All notes">
         <span class="brand-mark" aria-hidden="true">N</span>
         <span>Study Notes</span>
       </a>
@@ -505,7 +513,7 @@ with open(f"{ASSETS}/style.css", "a") as f:
     f.write("\n/* h4 for third-level headings in the Fresh-notes pages */\n.prose h4 { font-family: var(--font-serif, Georgia, serif); font-size: 1.05rem; margin: 20px 0 6px; }\n/* section headings in the accent teal */\n.prose h2 { color: var(--accent-text); }\n" + CSS_PAGER + CSS_COLLAPSE + CSS_CHAPTER + CSS_PENDING + CSS_THEME + CSS_CALLOUT + _dark(CSS_CALLOUT_DARK) + CSS_TAGS + _dark(CSS_TAGS_DARK) + CSS_FOLD)
 
 CSS_LANDING = """
-/* landing page (notes.html): gradient header and footer; every rule is scoped to .landing */
+/* landing page (index.html): gradient header and footer; every rule is scoped to .landing */
 .landing { --grad: linear-gradient(100deg, #0e1827 0%, #14243a 20%, #1d3558 55%, #2d476d 72%, #42618c 100%);
   --accent: #2d476d; --accent-text: #1d3558; --accent-soft: #e1e8f3; --page-edge: max(24px, calc((100% - 1040px) / 2 + 24px));
   min-height: 100vh; display: flex; flex-direction: column; background-repeat: no-repeat;
@@ -603,7 +611,7 @@ window.COURSE_NAV = {{
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Index | {cfg['TITLE']} ({cfg['CODE']})</title>
+  <title>Index | {cfg['TITLE']}{code_suffix(cfg)}</title>
   <meta name="description" content="Index of the {cfg['TITLE']} notes.">
   <link rel="stylesheet" href="../../assets/style.css">
   <script src="nav.js" defer></script>
@@ -616,7 +624,7 @@ window.COURSE_NAV = {{
       <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
         {MENU}
       </button>
-      <a class="brand" href="../../notes.html" title="All notes">
+      <a class="brand" href="../../index.html" title="All notes">
         <span class="brand-mark" aria-hidden="true">N</span>
         <span>Study Notes</span>
       </a>
@@ -657,7 +665,7 @@ window.COURSE_NAV = {{
         <h2>{cfg["TITLE"]}</h2>
         <p>{cfg["BLURB"]}</p>
         <div class="course-meta">
-          <span class="chip">{cfg["CODE"]}</span>
+          {f'<span class="chip">{cfg["CODE"]}</span>' if cfg.get("CODE") else ""}
           <span class="chip">{n_chap} chapters</span>
           <span class="chip">{n_pages} pages</span>
         </div>
@@ -666,8 +674,8 @@ window.COURSE_NAV = {{
     </div>
 """)
 
-# ---------- Landing page: notes.html, one card per subject ----------
-open(f"{BASE}/notes.html", "w", encoding="utf-8").write(f"""<!doctype html>
+# ---------- Landing page: index.html, one card per subject ----------
+open(f"{BASE}/index.html", "w", encoding="utf-8").write(f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -680,7 +688,7 @@ open(f"{BASE}/notes.html", "w", encoding="utf-8").write(f"""<!doctype html>
 <body class="landing">
 
   <header class="topbar">
-    <a class="brand" href="notes.html">
+    <a class="brand" href="index.html">
       <span class="brand-mark" aria-hidden="true">N</span>
       <span>Study Notes</span>
     </a>
@@ -706,4 +714,4 @@ open(f"{BASE}/notes.html", "w", encoding="utf-8").write(f"""<!doctype html>
 </body>
 </html>
 """)
-print("wrote notes.html")
+print("wrote index.html")

@@ -645,7 +645,7 @@ details.tag-panel[open] > summary .btn { display: none; }
 .fold-tools button:hover { background: var(--surface-2); color: var(--text); }
 .fold-tools svg { width: 13px; height: 13px; }
 
-/* landing page (notes.html): gradient header and footer; every rule is scoped to .landing */
+/* landing page (index.html): gradient header and footer; every rule is scoped to .landing */
 .landing { --grad: linear-gradient(100deg, #0e1827 0%, #14243a 20%, #1d3558 55%, #2d476d 72%, #42618c 100%);
   --accent: #2d476d; --accent-text: #1d3558; --accent-soft: #e1e8f3; --page-edge: max(24px, calc((100% - 1040px) / 2 + 24px));
   min-height: 100vh; display: flex; flex-direction: column; background-repeat: no-repeat;
