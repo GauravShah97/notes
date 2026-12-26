@@ -1,4 +1,4 @@
-# The AWS subject: card text for notes.html, chapter list and index groups. tools/md2html.py reads this.
+# The AWS subject: card text for index.html, chapter list and index groups. tools/md2html.py reads this.
 ORDER = 1
 LABEL = "AWS notes"
 ICON = "AWS"
