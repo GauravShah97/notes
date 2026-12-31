@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isolation Levels | Relational Databases (SQL)</title>
+  <meta name="description" content="Isolation Levels, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../index.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / Fundamentals / Isolation Levels</div>
+        <div class="title-row"><h1>Isolation Levels</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card intro">
+      <p>The isolation level controls how much one transaction can see of another that runs at the same time. Stronger isolation is safer but allows less to happen in parallel.</p>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 210" role="img" aria-label="Two transactions reading and changing the same row">
+        <style>
+          .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+          .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+          .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+          .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+          .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+          .db-dash { stroke-dasharray: 7 4; }
+          .db-head { fill: var(--text-muted, #64748b); }
+        </style>
+        <defs><marker id="isolation-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+        <path class="db-line" d="M110 80 L238 150" marker-end="url(#isolation-a)"/>
+        <path class="db-line" d="M570 80 L442 150" marker-end="url(#isolation-a)"/>
+        <rect class="db-box" x="10" y="20" width="200" height="60" rx="10"/>
+        <text class="db-t" x="110.0" y="46.0" text-anchor="middle">Transaction A</text>
+        <text class="db-s" x="110.0" y="65.0" text-anchor="middle">reads balance twice</text>
+        <rect class="db-box" x="470" y="20" width="200" height="60" rx="10"/>
+        <text class="db-t" x="570.0" y="46.0" text-anchor="middle">Transaction B</text>
+        <text class="db-s" x="570.0" y="65.0" text-anchor="middle">updates balance</text>
+        <rect class="db-plain" x="240" y="130" width="200" height="60" rx="10"/>
+        <text class="db-t" x="340.0" y="156.0" text-anchor="middle">Row</text>
+        <text class="db-s" x="340.0" y="175.0" text-anchor="middle">balance = 500</text>
+        <text class="db-s" x="340" y="55" text-anchor="middle">Does A see B&#x27;s change?</text>
+      </svg><figcaption>Two transactions reading and changing the same row</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="why-it-exists">Why it exists</h2>
+      <ul>
+      <li>Many transactions run at once, and full separation between them would be slow.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="read-problems">Read problems</h2>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Problem</th><th>What happens</th></tr></thead>
+      <tbody>
+      <tr><td><strong>Dirty read</strong></td><td>You read a change that has not been committed, and may be rolled back.</td></tr>
+      <tr><td><strong>Non-repeatable read</strong></td><td>You read a row twice and its value has changed.</td></tr>
+      <tr><td><strong>Phantom read</strong></td><td>You run a query twice and new rows appear, or rows disappear.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      </section>
+      <section class="note-card">
+      <h2 id="the-four-levels">The four levels</h2>
+      <p>This is what the SQL standard allows at each level.</p>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Level</th><th>Dirty read</th><th>Non-repeatable read</th><th>Phantom read</th></tr></thead>
+      <tbody>
+      <tr><td>Read Uncommitted</td><td>Possible</td><td>Possible</td><td>Possible</td></tr>
+      <tr><td>Read Committed</td><td>Prevented</td><td>Possible</td><td>Possible</td></tr>
+      <tr><td>Repeatable Read</td><td>Prevented</td><td>Prevented</td><td>Possible</td></tr>
+      <tr><td>Serializable</td><td>Prevented</td><td>Prevented</td><td>Prevented</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <pre><code>SET TRANSACTION ISOLATION LEVEL READ COMMITTED;&#10;START TRANSACTION;&#10;SELECT balance FROM accounts WHERE id = 1;&#10;COMMIT;</code></pre>
+      </section>
+      <section class="note-card">
+      <h2 id="in-real-databases">In real databases</h2>
+      <ul>
+      <li><strong>MySQL (InnoDB)</strong>: the default is Repeatable Read. Plain reads use one snapshot, so they do not see phantoms.
+      </li>
+      <li><strong>PostgreSQL</strong>: the default is Read Committed. Read Uncommitted behaves the same as Read Committed.
+      </li>
+      <li><strong>Oracle</strong>: offers Read Committed (the default) and Serializable.
+      </li>
+      <li><strong>Serializable</strong>: a transaction may be blocked or fail, so be ready to retry it.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="practical-applications">Practical applications</h2>
+      <ul>
+      <li>Money transfers and account balances.
+      </li>
+      <li>Stock levels and seat booking.
+      </li>
+      <li>Reports that must see one consistent snapshot.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="lost-update">Lost update</h2>
+      <p>Two transactions read a balance of 500. Each subtracts 100 and writes 400, so one withdrawal is lost.</p>
+      <pre><code>START TRANSACTION;&#10;SELECT balance FROM accounts WHERE id = 1 FOR UPDATE;&#10;UPDATE accounts SET balance = balance - 100 WHERE id = 1;&#10;COMMIT;</code></pre>
+      <ul>
+      <li><strong>Pessimistic locking</strong>: <code>FOR UPDATE</code> locks the row, so others wait.
+      </li>
+      <li><strong>Optimistic locking</strong>: keep a version column, and update only if the version has not changed.
+      </li>
+      <li><strong>Atomic update</strong>: <code>SET balance = balance - 100</code> in one statement avoids reading first.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="related">Related</h2>
+      <ul>
+      <li>HLD: <a href="../../../hld/html/microservices/Distributed-Transactions.html">Distributed Transactions</a>
+      </li></ul>
+      <aside class="tipbox remember"><div class="tipbox-label">Remember</div><p>Use the default level unless you can name the problem you need to prevent.</p></aside>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

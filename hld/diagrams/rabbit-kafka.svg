@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img" aria-label="RabbitMQ exchange routing to queues and Kafka partitions read by a consumer group">
+  <style>
+    .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+    .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+    .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+    .db-dash { stroke-dasharray: 7 4; }
+    .db-head { fill: var(--text-muted, #64748b); }
+  </style>
+  <defs><marker id="rabbit-kafka-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+  <path class="db-line" d="M120 53 H188" marker-end="url(#rabbit-kafka-a)"/>
+  <path class="db-line" d="M320 45 L398 27" marker-end="url(#rabbit-kafka-a)"/>
+  <path class="db-line" d="M320 62 L398 80" marker-end="url(#rabbit-kafka-a)"/>
+  <path class="db-line" d="M120 195 L228 162" marker-end="url(#rabbit-kafka-a)"/>
+  <path class="db-line" d="M120 210 L228 225" marker-end="url(#rabbit-kafka-a)"/>
+  <path class="db-line" d="M380 160 H528" marker-end="url(#rabbit-kafka-a)"/>
+  <path class="db-line" d="M380 225 H528" marker-end="url(#rabbit-kafka-a)"/>
+  <rect class="db-box" x="10" y="30" width="110" height="46" rx="10"/>
+  <text class="db-t" x="65.0" y="58.0" text-anchor="middle">Producer</text>
+  <rect class="db-box" x="190" y="30" width="130" height="46" rx="10"/>
+  <text class="db-t" x="255.0" y="58.0" text-anchor="middle">Exchange</text>
+  <rect class="db-plain" x="400" y="5" width="110" height="40" rx="10"/>
+  <text class="db-t" x="455.0" y="30.0" text-anchor="middle">Queue 1</text>
+  <rect class="db-plain" x="400" y="62" width="110" height="40" rx="10"/>
+  <text class="db-t" x="455.0" y="87.0" text-anchor="middle">Queue 2</text>
+  <rect class="db-box" x="10" y="180" width="110" height="46" rx="10"/>
+  <text class="db-t" x="65.0" y="208.0" text-anchor="middle">Producer</text>
+  <rect class="db-plain" x="230" y="140" width="150" height="40" rx="10"/>
+  <text class="db-t" x="305.0" y="165.0" text-anchor="middle">Partition 0</text>
+  <rect class="db-plain" x="230" y="205" width="150" height="40" rx="10"/>
+  <text class="db-t" x="305.0" y="230.0" text-anchor="middle">Partition 1</text>
+  <rect class="db-box" x="530" y="140" width="140" height="40" rx="10"/>
+  <text class="db-t" x="600.0" y="165.0" text-anchor="middle">Consumer A</text>
+  <rect class="db-box" x="530" y="205" width="140" height="40" rx="10"/>
+  <text class="db-t" x="600.0" y="230.0" text-anchor="middle">Consumer B</text>
+  <text class="db-s" x="600" y="58" text-anchor="middle">RabbitMQ</text>
+  <text class="db-s" x="455" y="130" text-anchor="middle">Kafka consumer group</text>
+</svg>

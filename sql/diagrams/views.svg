@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 190" role="img" aria-label="A view reading from two tables when it is queried">
+  <style>
+    .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+    .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+    .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+    .db-dash { stroke-dasharray: 7 4; }
+    .db-head { fill: var(--text-muted, #64748b); }
+  </style>
+  <defs><marker id="views-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+  <path class="db-line" d="M150 95 H238" marker-end="url(#views-a)"/>
+  <path class="db-line" d="M440 84 L518 45" marker-end="url(#views-a)"/>
+  <path class="db-line" d="M440 106 L518 148" marker-end="url(#views-a)"/>
+  <rect class="db-box" x="10" y="65" width="140" height="60" rx="10"/>
+  <text class="db-t" x="80.0" y="100.0" text-anchor="middle">Query</text>
+  <rect class="db-plain" x="240" y="65" width="200" height="60" rx="10"/>
+  <text class="db-t" x="340.0" y="91.0" text-anchor="middle">View</text>
+  <text class="db-s" x="340.0" y="110.0" text-anchor="middle">stores no data</text>
+  <rect class="db-box" x="520" y="10" width="150" height="56" rx="10"/>
+  <text class="db-t" x="595.0" y="43.0" text-anchor="middle">employees</text>
+  <rect class="db-box" x="520" y="124" width="150" height="56" rx="10"/>
+  <text class="db-t" x="595.0" y="157.0" text-anchor="middle">departments</text>
+</svg>

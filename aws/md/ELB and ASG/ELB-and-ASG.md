@@ -63,3 +63,6 @@ There are 4 kinds of load balancers offered by AWS:
 > Exam tip: Known peak at a fixed time → **Scheduled scaling**. Keep a metric like CPU at a target value → **Target tracking**. Learn the traffic pattern and scale ahead of time → **Predictive scaling**.
 
 Next Page: [Other Compute Options](../Other%20Compute%20Options/Containers-Batch-and-Lightsail.md)
+
+# Related
+- HLD: [Networking Basics](../../../hld/html/foundations/Networking-Basics.md)

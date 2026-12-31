@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 210" role="img" aria-label="One document holding an order with its items">
+  <style>
+    .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+    .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+    .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+    .db-dash { stroke-dasharray: 7 4; }
+    .db-head { fill: var(--text-muted, #64748b); }
+  </style>
+  <defs><marker id="document-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+  <path class="db-line" d="M160 100 H298" marker-end="url(#document-a)"/>
+  <rect class="db-box" x="20" y="70" width="140" height="60" rx="10"/>
+  <text class="db-t" x="90.0" y="105.0" text-anchor="middle">Application</text>
+  <rect class="db-plain" x="300" y="14" width="360" height="182" rx="10"/>
+  <text class="db-t" x="480.0" y="110.0" text-anchor="middle"></text>
+  <rect class="db-plain" x="320" y="30" width="320" height="34" rx="10"/>
+  <text class="db-t" x="480.0" y="52.0" text-anchor="middle">Order 901 (PAID)</text>
+  <rect class="db-box" x="320" y="76" width="320" height="40" rx="10"/>
+  <text class="db-t" x="480.0" y="101.0" text-anchor="middle">customer: Asha</text>
+  <rect class="db-box" x="320" y="128" width="320" height="56" rx="10"/>
+  <text class="db-t" x="480.0" y="152.0" text-anchor="middle">items</text>
+  <text class="db-s" x="480.0" y="171.0" text-anchor="middle">PEN x 10, BOOK x 1</text>
+  <text class="db-s" x="230" y="90" text-anchor="middle">one read</text>
+</svg>

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Message Queues | High Level Design</title>
+  <meta name="description" content="Message Queues, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../index.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / Reliability and Communication / Message Queues</div>
+        <div class="title-row"><h1>Message Queues</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card intro">
+      <p>A message queue lets parts of a system communicate asynchronously: messages are sent, stored and processed later, so the parts do not depend on each other being available.</p>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 140" role="img" aria-label="Producers sending to a broker that feeds consumers">
+        <style>
+          .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+          .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+          .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+          .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+          .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+          .db-dash { stroke-dasharray: 7 4; }
+          .db-head { fill: var(--text-muted, #64748b); }
+        </style>
+        <defs><marker id="queue-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+        <path class="db-line" d="M206 65 H240" marker-end="url(#queue-a)"/>
+        <path class="db-line" d="M438 65 H472" marker-end="url(#queue-a)"/>
+        <rect class="db-box" x="10" y="30" width="196" height="70" rx="10"/>
+        <text class="db-t" x="108.0" y="70.0" text-anchor="middle">Producer</text>
+        <rect class="db-box" x="242" y="30" width="196" height="70" rx="10"/>
+        <text class="db-t" x="340.0" y="61.0" text-anchor="middle">Broker</text>
+        <text class="db-s" x="340.0" y="80.0" text-anchor="middle">queue</text>
+        <rect class="db-box" x="474" y="30" width="196" height="70" rx="10"/>
+        <text class="db-t" x="572.0" y="70.0" text-anchor="middle">Consumer</text>
+        <text class="db-s" x="340" y="128" text-anchor="middle">acknowledgment goes back to the broker</text>
+      </svg><figcaption>Producers sending to a broker that feeds consumers</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="why-it-exists">Why it exists</h2>
+      <ul>
+      <li><strong>Decoupling</strong>: producers and consumers work independently.
+      </li>
+      <li><strong>Scaling</strong>: add consumers to process more.
+      </li>
+      <li><strong>Reliability</strong>: failed messages are retried, so data is not lost when a consumer crashes.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="models">Models</h2>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Model</th><th>Delivery</th></tr></thead>
+      <tbody>
+      <tr><td><strong>Point to point</strong></td><td>Each message is processed by one consumer, then removed.</td></tr>
+      <tr><td><strong>Publish and subscribe</strong></td><td>A message on a topic reaches every subscriber.</td></tr>
+      <tr><td><strong>Priority queue</strong></td><td>Higher priority messages are consumed first.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      </section>
+      <section class="note-card">
+      <h2 id="how-a-message-flows">How a message flows</h2>
+      <ol>
+      <li>A <strong>producer</strong> creates a message: data, a task, an event or a command.</li>
+      <li>The <strong>broker</strong> stores it, in memory or on disk.</li>
+      <li>A <strong>consumer</strong> receives it, by polling or by being pushed to.</li>
+      <li>The consumer sends an <strong>acknowledgment</strong>.</li>
+      <li>On failure the message is retried, or moved to a <strong>dead-letter queue</strong>.</li>
+      </ol>
+      </section>
+      <section class="note-card">
+      <h2 id="delivery-guarantees">Delivery guarantees</h2>
+      <ul>
+      <li><strong>At most once</strong>: may be lost, never repeated.
+      </li>
+      <li><strong>At least once</strong>: never lost, may be repeated.
+      </li>
+      <li><strong>Exactly once</strong>: only within limits, so consumers should be idempotent.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="push-and-pull">Push and pull</h2>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th></th><th>RabbitMQ (mainly push)</th><th>Kafka (pull)</th></tr></thead>
+      <tbody>
+      <tr><td><strong>Who sets the pace</strong></td><td>The broker, limited by the prefetch setting</td><td>The consumer</td></tr>
+      <tr><td><strong>Good for</strong></td><td>Flexible routing and task queues</td><td>High volume, batches and replay</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img" aria-label="RabbitMQ exchange routing to queues and Kafka partitions read by a consumer group">
+        <style>
+          .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+          .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+          .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+          .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+          .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+          .db-dash { stroke-dasharray: 7 4; }
+          .db-head { fill: var(--text-muted, #64748b); }
+        </style>
+        <defs><marker id="rabbit-kafka-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+        <path class="db-line" d="M120 53 H188" marker-end="url(#rabbit-kafka-a)"/>
+        <path class="db-line" d="M320 45 L398 27" marker-end="url(#rabbit-kafka-a)"/>
+        <path class="db-line" d="M320 62 L398 80" marker-end="url(#rabbit-kafka-a)"/>
+        <path class="db-line" d="M120 195 L228 162" marker-end="url(#rabbit-kafka-a)"/>
+        <path class="db-line" d="M120 210 L228 225" marker-end="url(#rabbit-kafka-a)"/>
+        <path class="db-line" d="M380 160 H528" marker-end="url(#rabbit-kafka-a)"/>
+        <path class="db-line" d="M380 225 H528" marker-end="url(#rabbit-kafka-a)"/>
+        <rect class="db-box" x="10" y="30" width="110" height="46" rx="10"/>
+        <text class="db-t" x="65.0" y="58.0" text-anchor="middle">Producer</text>
+        <rect class="db-box" x="190" y="30" width="130" height="46" rx="10"/>
+        <text class="db-t" x="255.0" y="58.0" text-anchor="middle">Exchange</text>
+        <rect class="db-plain" x="400" y="5" width="110" height="40" rx="10"/>
+        <text class="db-t" x="455.0" y="30.0" text-anchor="middle">Queue 1</text>
+        <rect class="db-plain" x="400" y="62" width="110" height="40" rx="10"/>
+        <text class="db-t" x="455.0" y="87.0" text-anchor="middle">Queue 2</text>
+        <rect class="db-box" x="10" y="180" width="110" height="46" rx="10"/>
+        <text class="db-t" x="65.0" y="208.0" text-anchor="middle">Producer</text>
+        <rect class="db-plain" x="230" y="140" width="150" height="40" rx="10"/>
+        <text class="db-t" x="305.0" y="165.0" text-anchor="middle">Partition 0</text>
+        <rect class="db-plain" x="230" y="205" width="150" height="40" rx="10"/>
+        <text class="db-t" x="305.0" y="230.0" text-anchor="middle">Partition 1</text>
+        <rect class="db-box" x="530" y="140" width="140" height="40" rx="10"/>
+        <text class="db-t" x="600.0" y="165.0" text-anchor="middle">Consumer A</text>
+        <rect class="db-box" x="530" y="205" width="140" height="40" rx="10"/>
+        <text class="db-t" x="600.0" y="230.0" text-anchor="middle">Consumer B</text>
+        <text class="db-s" x="600" y="58" text-anchor="middle">RabbitMQ</text>
+        <text class="db-s" x="455" y="130" text-anchor="middle">Kafka consumer group</text>
+      </svg><figcaption>RabbitMQ exchange routing to queues and Kafka partitions read by a consumer group</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="rabbitmq-parts">RabbitMQ parts</h2>
+      <ul>
+      <li><strong>Producer</strong>: sends to an exchange.
+      </li>
+      <li><strong>Exchange</strong>: routes messages to queues using <strong>bindings</strong>.
+      <ul>
+      <li><strong>Direct</strong>: the routing key must equal the binding key.
+      </li>
+      <li><strong>Topic</strong>: the routing key is matched against a pattern with wildcards.
+      </li>
+      <li><strong>Fanout</strong>: every bound queue gets the message.
+      </li></ul>
+      </li>
+      <li><strong>Queue</strong>: stores messages until a consumer acknowledges them.
+      </li>
+      <li><strong>Requeue</strong>: a failed message can be put back, or sent to a dead-letter exchange.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="kafka-parts">Kafka parts</h2>
+      <ul>
+      <li><strong>Cluster</strong>: several brokers holding topics split into <strong>partitions</strong>.
+      </li>
+      <li><strong>Partition</strong>: an ordered log. Within one consumer group, only one consumer reads a partition; other groups read it independently.
+      </li>
+      <li><strong>Offset</strong>: the position a group has reached, stored in Kafka itself.
+      </li>
+      <li><strong>KRaft</strong>: manages cluster metadata. Older versions used ZooKeeper, removed in Kafka 4.0.
+      </li>
+      <li><strong>Dead-letter topic</strong>: with ordinary consumer groups, the application or a framework builds it.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="example-order-processing">Example: order processing</h2>
+      <ol>
+      <li>The shop publishes an order message.</li>
+      <li>The queue holds it until a worker is free.</li>
+      <li>The worker charges the customer, updates inventory and informs shipping.</li>
+      <li>The worker acknowledges, and the message is done.</li>
+      <li>In a rush, add more workers.</li>
+      </ol>
+      </section>
+      <section class="note-card">
+      <h2 id="in-aws">In AWS</h2>
+      <ul>
+      <li><strong>SQS</strong>: queue (point to point), with dead-letter queues.
+      </li>
+      <li><strong>SNS</strong>: publish and subscribe.
+      </li>
+      <li><strong>EventBridge</strong>: routes events to the targets that want them, for example with rules.
+      </li>
+      <li><strong>Kinesis Data Streams</strong> or <strong>MSK</strong> (managed Kafka): streams that can be replayed.
+      </li>
+      <li><strong>Amazon MQ</strong>: managed RabbitMQ or ActiveMQ.
+      </li>
+      <li><strong>In AWS notes</strong>: <a href="../../../aws/html/cloud-integration/Cloud-Integrations.html">Cloud Integrations</a>.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="related">Related</h2>
+      <ul>
+      <li>API: <a href="../../../api/html/asynchronous/Message-Queues.html">Message Queues and Streams</a>
+      </li>
+      <li>API: <a href="../../../api/html/asynchronous/Webhooks.html">Webhooks</a>
+      </li>
+      <li>LLD: <a href="../../../lld/html/behavioral/Observer-Pattern.html">Observer Pattern</a>
+      </li></ul>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

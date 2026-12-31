@@ -45,4 +45,7 @@ X-Signature: sha256=5d41...
 - Code push events from GitHub that start a build.
 - Delivery status of messages and emails.
 
+# Related
+- HLD: [Message Queues](../../../hld/html/reliability/Message-Queues.md)
+
 > Remember: If you let your users register webhook URLs, block internal addresses, or your server can be tricked into calling them (SSRF, Server-Side Request Forgery).

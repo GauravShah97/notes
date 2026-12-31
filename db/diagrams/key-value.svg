@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 210" role="img" aria-label="An application reading a cache before the database">
+  <style>
+    .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+    .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+    .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+    .db-dash { stroke-dasharray: 7 4; }
+    .db-head { fill: var(--text-muted, #64748b); }
+  </style>
+  <defs><marker id="key-value-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+  <path class="db-line" d="M170 92 L428 45" marker-end="url(#key-value-a)"/>
+  <path class="db-line db-dash" d="M170 118 L428 160" marker-end="url(#key-value-a)"/>
+  <rect class="db-box" x="20" y="74" width="150" height="60" rx="10"/>
+  <text class="db-t" x="95.0" y="109.0" text-anchor="middle">Application</text>
+  <rect class="db-box" x="430" y="14" width="230" height="70" rx="10"/>
+  <text class="db-t" x="545.0" y="45.0" text-anchor="middle">Redis (cache)</text>
+  <text class="db-s" x="545.0" y="64.0" text-anchor="middle">key to value, in memory</text>
+  <rect class="db-plain" x="430" y="126" width="230" height="70" rx="10"/>
+  <text class="db-t" x="545.0" y="157.0" text-anchor="middle">Database</text>
+  <text class="db-s" x="545.0" y="176.0" text-anchor="middle">source of truth</text>
+  <text class="db-s" x="285" y="50" text-anchor="middle">1. get by key</text>
+  <text class="db-s" x="270" y="165" text-anchor="middle">2. only on a miss</text>
+</svg>

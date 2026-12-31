@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAP Theorem | High Level Design</title>
+  <meta name="description" content="CAP Theorem, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../index.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / Foundations / CAP Theorem</div>
+        <div class="title-row"><h1>CAP Theorem</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card intro">
+      <p>The CAP theorem (Brewer's theorem) is about a distributed data system: when the network splits it (a <strong>partition</strong>), it cannot stay both fully <strong>consistent</strong> and fully <strong>available</strong>.</p>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 130" role="img" aria-label="Two nodes that can no longer reach each other">
+        <style>
+          .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+          .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+          .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+          .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+          .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+          .db-dash { stroke-dasharray: 7 4; }
+          .db-head { fill: var(--text-muted, #64748b); }
+        </style>
+        <defs><marker id="cap-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+        <rect class="db-box" x="30" y="30" width="220" height="70" rx="10"/>
+        <text class="db-t" x="140.0" y="61.0" text-anchor="middle">Node A</text>
+        <text class="db-s" x="140.0" y="80.0" text-anchor="middle">new value</text>
+        <rect class="db-box" x="430" y="30" width="220" height="70" rx="10"/>
+        <text class="db-t" x="540.0" y="61.0" text-anchor="middle">Node B</text>
+        <text class="db-s" x="540.0" y="80.0" text-anchor="middle">old value</text>
+        <text class="db-s" x="340" y="60" text-anchor="middle">partition</text>
+        <text class="db-s" x="340" y="80" text-anchor="middle">✕</text>
+      </svg><figcaption>Two nodes that can no longer reach each other</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="the-three-properties">The three properties</h2>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Property</th><th>Meaning</th></tr></thead>
+      <tbody>
+      <tr><td><strong>Consistency</strong></td><td>Every read gets the most recent write, or an error.</td></tr>
+      <tr><td><strong>Availability</strong></td><td>Every request to a working node gets a response.</td></tr>
+      <tr><td><strong>Partition tolerance</strong></td><td>The system keeps working when nodes cannot reach each other.</td></tr>
+      </tbody>
+      </table>
+      </div>
+      </section>
+      <section class="note-card">
+      <h2 id="the-choice-during-a-partition">The choice during a partition</h2>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Choice</th><th>Behavior</th><th>Examples</th><th>Use when</th></tr></thead>
+      <tbody>
+      <tr><td><strong>CP</strong></td><td>Rejects some requests rather than serve stale data</td><td>HBase, ZooKeeper, MongoDB with majority concerns</td><td>Money, stock, locks</td></tr>
+      <tr><td><strong>AP</strong></td><td>Answers, possibly with old data, and catches up later</td><td>Cassandra, DynamoDB (default reads), CouchDB</td><td>Feeds, likes, recommendations</td></tr>
+      </tbody>
+      </table>
+      </div>
+      </section>
+      <section class="note-card">
+      <h2 id="design-points-to-know">Design points to know</h2>
+      <ul>
+      <li><strong>Not two of three</strong>: partitions will happen in a distributed system, so the real choice is C or A while one lasts.
+      </li>
+      <li><strong>CA</strong>: only possible where there is no partition to tolerate, such as a single-node database.
+      </li>
+      <li><strong>Tunable</strong>: many databases let you choose per request.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="in-aws">In AWS</h2>
+      <ul>
+      <li><strong>DynamoDB</strong>: reads are eventually consistent by default; ask for a strongly consistent read when you need the latest value.
+      </li>
+      <li><strong>In AWS notes</strong>: <a href="../../../aws/html/databases/NoSQL-Databases.html">NoSQL Databases</a>.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="related">Related</h2>
+      <ul>
+      <li>Database: <a href="../../../db/html/overview/ACID-BASE-and-CAP.html">ACID, BASE and CAP</a>
+      </li></ul>
+      <aside class="tipbox remember"><div class="tipbox-label">Remember</div><p>Choose per feature. One system can be CP for payments and AP for the product feed.</p></aside>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

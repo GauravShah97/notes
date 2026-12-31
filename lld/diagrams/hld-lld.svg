@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 120" role="img" aria-label="Requirements leading to high-level design, then low-level design, then code">
+  <style>
+    .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+    .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+    .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+    .db-dash { stroke-dasharray: 7 4; }
+    .db-head { fill: var(--text-muted, #64748b); }
+  </style>
+  <defs><marker id="hld-lld-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+  <path class="db-line" d="M148 65 H182" marker-end="url(#hld-lld-a)"/>
+  <path class="db-line" d="M322 65 H356" marker-end="url(#hld-lld-a)"/>
+  <path class="db-line" d="M496 65 H530" marker-end="url(#hld-lld-a)"/>
+  <rect class="db-box" x="10" y="30" width="138" height="70" rx="10"/>
+  <text class="db-t" x="79.0" y="70.0" text-anchor="middle">Requirements</text>
+  <rect class="db-box" x="184" y="30" width="138" height="70" rx="10"/>
+  <text class="db-t" x="253.0" y="61.0" text-anchor="middle">HLD</text>
+  <text class="db-s" x="253.0" y="80.0" text-anchor="middle">components</text>
+  <rect class="db-box" x="358" y="30" width="138" height="70" rx="10"/>
+  <text class="db-t" x="427.0" y="61.0" text-anchor="middle">LLD</text>
+  <text class="db-s" x="427.0" y="80.0" text-anchor="middle">classes, APIs</text>
+  <rect class="db-box" x="532" y="30" width="138" height="70" rx="10"/>
+  <text class="db-t" x="601.0" y="70.0" text-anchor="middle">Code</text>
+</svg>

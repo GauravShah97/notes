@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 210" role="img" aria-label="A question being turned into a vector and matched to near documents">
+  <style>
+    .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+    .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+    .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+    .db-dash { stroke-dasharray: 7 4; }
+    .db-head { fill: var(--text-muted, #64748b); }
+  </style>
+  <defs><marker id="vector-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+  <path class="db-line" d="M180 100 H248" marker-end="url(#vector-a)"/>
+  <path class="db-line" d="M410 90 L488 48" marker-end="url(#vector-a)"/>
+  <path class="db-line db-dash" d="M410 112 L488 160" marker-end="url(#vector-a)"/>
+  <rect class="db-box" x="10" y="70" width="170" height="60" rx="10"/>
+  <text class="db-t" x="95.0" y="96.0" text-anchor="middle">Question</text>
+  <text class="db-s" x="95.0" y="115.0" text-anchor="middle">&quot;cannot sign in&quot;</text>
+  <rect class="db-box" x="250" y="70" width="160" height="60" rx="10"/>
+  <text class="db-t" x="330.0" y="96.0" text-anchor="middle">Embedding</text>
+  <text class="db-s" x="330.0" y="115.0" text-anchor="middle">[0.21, -0.7, ...]</text>
+  <rect class="db-box" x="490" y="14" width="180" height="60" rx="10"/>
+  <text class="db-t" x="580.0" y="40.0" text-anchor="middle">Login failure help</text>
+  <text class="db-s" x="580.0" y="59.0" text-anchor="middle">near</text>
+  <rect class="db-plain" x="490" y="136" width="180" height="60" rx="10"/>
+  <text class="db-t" x="580.0" y="162.0" text-anchor="middle">Refund policy</text>
+  <text class="db-s" x="580.0" y="181.0" text-anchor="middle">far</text>
+</svg>

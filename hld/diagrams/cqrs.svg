@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 190" role="img" aria-label="Write APIs sending commands to a write database that feeds a read database by events">
+  <style>
+    .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+    .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+    .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+    .db-dash { stroke-dasharray: 7 4; }
+    .db-head { fill: var(--text-muted, #64748b); }
+  </style>
+  <defs><marker id="cqrs-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+  <path class="db-line" d="M120 60 V118" marker-end="url(#cqrs-a)"/>
+  <path class="db-line" d="M560 60 V118" marker-end="url(#cqrs-a)"/>
+  <path class="db-line" d="M210 147 H468" marker-end="url(#cqrs-a)"/>
+  <rect class="db-box" x="30" y="10" width="180" height="50" rx="10"/>
+  <text class="db-t" x="120.0" y="40.0" text-anchor="middle">Write APIs</text>
+  <rect class="db-box" x="470" y="10" width="180" height="50" rx="10"/>
+  <text class="db-t" x="560.0" y="40.0" text-anchor="middle">Read APIs</text>
+  <rect class="db-plain" x="30" y="120" width="180" height="55" rx="10"/>
+  <text class="db-t" x="120.0" y="152.5" text-anchor="middle">Write database</text>
+  <rect class="db-plain" x="470" y="120" width="180" height="55" rx="10"/>
+  <text class="db-t" x="560.0" y="152.5" text-anchor="middle">Read database</text>
+  <text class="db-s" x="165" y="95" text-anchor="middle">command</text>
+  <text class="db-s" x="595" y="95" text-anchor="middle">query</text>
+  <text class="db-s" x="340" y="138" text-anchor="middle">events</text>
+</svg>

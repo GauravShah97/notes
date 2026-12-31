@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keys | Relational Databases (SQL)</title>
+  <meta name="description" content="Keys, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../index.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / Fundamentals / Keys</div>
+        <div class="title-row"><h1>Keys</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card intro">
+      <p>In SQL, <strong>keys</strong> are critical for uniquely identifying records and establishing relationships between tables.</p>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 180" role="img" aria-label="A primary key in one table referenced by a foreign key in another">
+        <style>
+          .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+          .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+          .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+          .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+          .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+          .db-dash { stroke-dasharray: 7 4; }
+          .db-head { fill: var(--text-muted, #64748b); }
+        </style>
+        <defs><marker id="keys-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+        <path class="db-line" d="M420 105 H262" marker-end="url(#keys-a)"/>
+        <rect class="db-box" x="20" y="30" width="240" height="110" rx="10"/>
+        <text class="db-t" x="140.0" y="72.0" text-anchor="middle">users</text>
+        <text class="db-s" x="140.0" y="91.0" text-anchor="middle">user_id (primary key)</text>
+        <text class="db-s" x="140.0" y="110.0" text-anchor="middle">email (unique)</text>
+        <rect class="db-box" x="420" y="30" width="240" height="110" rx="10"/>
+        <text class="db-t" x="540.0" y="72.0" text-anchor="middle">orders</text>
+        <text class="db-s" x="540.0" y="91.0" text-anchor="middle">order_id (primary key)</text>
+        <text class="db-s" x="540.0" y="110.0" text-anchor="middle">user_id (foreign key)</text>
+        <text class="db-s" x="340" y="97" text-anchor="middle">references</text>
+      </svg><figcaption>A primary key in one table referenced by a foreign key in another</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="why-they-exist">Why they exist</h2>
+      <ul>
+      <li>Every row can be found and changed without ambiguity.
+      </li>
+      <li>Links between tables can be checked by the database (<strong>referential integrity</strong>).
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="types-of-keys">Types of keys</h2>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Key</th><th>What it is</th><th>Example</th></tr></thead>
+      <tbody>
+      <tr><td><strong>Primary key</strong></td><td>Uniquely identifies each record. One per table, never NULL.</td><td><code>StudentID</code></td></tr>
+      <tr><td><strong>Composite key</strong></td><td>A key made of two or more columns, used when one column is not enough.</td><td><code>StudentID</code> with <code>CourseID</code></td></tr>
+      <tr><td><strong>Candidate key</strong></td><td>Any minimal set of columns that could be the primary key. Cannot be NULL.</td><td><code>UserID</code>, <code>Email</code>, <code>Username</code></td></tr>
+      <tr><td><strong>Alternate key</strong></td><td>A candidate key that was not chosen as the primary key.</td><td><code>Email</code>, <code>Username</code></td></tr>
+      <tr><td><strong>Foreign key</strong></td><td>Links to a primary or unique key, usually in another table.</td><td><code>Orders.CustomerID</code></td></tr>
+      <tr><td><strong>Super key</strong></td><td>Any combination of columns that identifies a row, even with extra columns.</td><td><code>StudentID</code> with <code>Name</code></td></tr>
+      <tr><td><strong>Unique key</strong></td><td>Keeps values unique, but can contain NULL.</td><td><code>NationalID</code></td></tr>
+      <tr><td><strong>Surrogate key</strong></td><td>A system-generated ID with no business meaning.</td><td><code>AUTO_INCREMENT</code> ID</td></tr>
+      </tbody>
+      </table>
+      </div>
+      </section>
+      <section class="note-card">
+      <h2 id="in-sql">In SQL</h2>
+      <pre><code>CREATE TABLE Users (&#10;    UserID INT AUTO_INCREMENT PRIMARY KEY,      -- surrogate and primary key&#10;    Email VARCHAR(100) NOT NULL UNIQUE,         -- alternate key&#10;    Username VARCHAR(50) NOT NULL UNIQUE        -- alternate key&#10;);&#10;&#10;CREATE TABLE Enrollments (&#10;    StudentID INT,&#10;    CourseID INT,&#10;    PRIMARY KEY (StudentID, CourseID)           -- composite key&#10;);&#10;&#10;CREATE TABLE Orders (&#10;    OrderID INT PRIMARY KEY,&#10;    CustomerID INT,&#10;    FOREIGN KEY (CustomerID) REFERENCES Users(UserID)&#10;);</code></pre>
+      </section>
+      <section class="note-card">
+      <h2 id="uniqueness-and-null">Uniqueness and NULL</h2>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Key</th><th>Unique</th><th>NULL allowed</th></tr></thead>
+      <tbody>
+      <tr><td>Primary, candidate, alternate, surrogate</td><td>Yes</td><td>No</td></tr>
+      <tr><td>Unique</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Foreign</td><td>No</td><td>Yes</td></tr>
+      </tbody>
+      </table>
+      </div>
+      </section>
+      <section class="note-card">
+      <h2 id="design-points-to-know">Design points to know</h2>
+      <ul>
+      <li><strong>Surrogate or natural</strong>: prefer a surrogate primary key when business values can change.
+      </li>
+      <li><strong>Unique and NULL</strong>: MySQL, PostgreSQL and Oracle allow many NULL values in a single UNIQUE column; SQL Server allows only one.
+      </li>
+      <li><strong>Index foreign keys</strong>: joins and deletes on the parent table use them. MySQL creates this index for you.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="related">Related</h2>
+      <ul>
+      <li>LLD: <a href="../../../lld/html/foundations/Low-Level-Design.html">Low-Level Design</a>
+      </li></ul>
+      <aside class="tipbox remember"><div class="tipbox-label">Remember</div><p>Every candidate key is a super key, but a super key with extra columns is not a candidate key.</p></aside>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

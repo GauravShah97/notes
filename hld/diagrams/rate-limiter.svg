@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 140" role="img" aria-label="A token bucket refilled at a steady rate and spent by requests">
+  <style>
+    .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+    .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+    .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+    .db-dash { stroke-dasharray: 7 4; }
+    .db-head { fill: var(--text-muted, #64748b); }
+  </style>
+  <defs><marker id="rate-limiter-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+  <path class="db-line" d="M206 65 H240" marker-end="url(#rate-limiter-a)"/>
+  <path class="db-line" d="M438 65 H472" marker-end="url(#rate-limiter-a)"/>
+  <rect class="db-box" x="10" y="30" width="196" height="70" rx="10"/>
+  <text class="db-t" x="108.0" y="61.0" text-anchor="middle">Refill</text>
+  <text class="db-s" x="108.0" y="80.0" text-anchor="middle">10 per second</text>
+  <rect class="db-box" x="242" y="30" width="196" height="70" rx="10"/>
+  <text class="db-t" x="340.0" y="61.0" text-anchor="middle">Bucket</text>
+  <text class="db-s" x="340.0" y="80.0" text-anchor="middle">max 20 tokens</text>
+  <rect class="db-box" x="474" y="30" width="196" height="70" rx="10"/>
+  <text class="db-t" x="572.0" y="61.0" text-anchor="middle">Request</text>
+  <text class="db-s" x="572.0" y="80.0" text-anchor="middle">takes 1 token</text>
+  <text class="db-s" x="340" y="128" text-anchor="middle">no token: 429 Too Many Requests</text>
+</svg>

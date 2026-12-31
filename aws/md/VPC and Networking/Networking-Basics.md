@@ -74,3 +74,6 @@ Once these 2 routes are set up, the instances in the private subnet can access t
 - **On-premises and remote users**: Site-to-Site VPN, Direct Connect, Client VPN.
 
 Next Page: [Route Tables, NACL and Security Groups](Route-Tables-NACL-and-Security-Groups.md)
+
+# Related
+- HLD: [Networking Basics](../../../hld/html/foundations/Networking-Basics.md)
