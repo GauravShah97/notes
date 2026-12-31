@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monolith and Microservices | High Level Design</title>
+  <meta name="description" content="Monolith and Microservices, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../index.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / Foundations / Monolith and Microservices</div>
+        <div class="title-row"><h1>Monolith and Microservices</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card intro">
+      <p>A <strong>monolith</strong> is built and run as one unit. <strong>Microservices</strong> are several independent services, each responsible for one business function, that communicate through APIs.</p>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 200" role="img" aria-label="One large application next to several small services with their own databases">
+        <style>
+          .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+          .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+          .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+          .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+          .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+          .db-dash { stroke-dasharray: 7 4; }
+          .db-head { fill: var(--text-muted, #64748b); }
+        </style>
+        <defs><marker id="monolith-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+        <path class="db-line" d="M120 120 V138" marker-end="url(#monolith-a)"/>
+        <path class="db-line" d="M355 90 V138" marker-end="url(#monolith-a)"/>
+        <path class="db-line" d="M485 90 V138" marker-end="url(#monolith-a)"/>
+        <path class="db-line" d="M615 90 V138" marker-end="url(#monolith-a)"/>
+        <rect class="db-box" x="10" y="20" width="220" height="100" rx="10"/>
+        <text class="db-t" x="120.0" y="66.0" text-anchor="middle">Monolith</text>
+        <text class="db-s" x="120.0" y="85.0" text-anchor="middle">UI, orders, payments</text>
+        <rect class="db-plain" x="50" y="140" width="140" height="44" rx="10"/>
+        <text class="db-t" x="120.0" y="167.0" text-anchor="middle">One database</text>
+        <rect class="db-box" x="300" y="30" width="110" height="60" rx="10"/>
+        <text class="db-t" x="355.0" y="65.0" text-anchor="middle">Orders</text>
+        <rect class="db-box" x="430" y="30" width="110" height="60" rx="10"/>
+        <text class="db-t" x="485.0" y="65.0" text-anchor="middle">Payments</text>
+        <rect class="db-box" x="560" y="30" width="110" height="60" rx="10"/>
+        <text class="db-t" x="615.0" y="65.0" text-anchor="middle">Users</text>
+        <rect class="db-plain" x="300" y="140" width="110" height="44" rx="10"/>
+        <text class="db-t" x="355.0" y="167.0" text-anchor="middle">DB</text>
+        <rect class="db-plain" x="430" y="140" width="110" height="44" rx="10"/>
+        <text class="db-t" x="485.0" y="167.0" text-anchor="middle">DB</text>
+        <rect class="db-plain" x="560" y="140" width="110" height="44" rx="10"/>
+        <text class="db-t" x="615.0" y="167.0" text-anchor="middle">DB</text>
+      </svg><figcaption>One large application next to several small services with their own databases</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="why-microservices-exist">Why microservices exist</h2>
+      <ul>
+      <li>A large codebase becomes hard to change, and every small update redeploys everything.
+      </li>
+      <li>Teams want to build, release and scale their parts independently.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="comparison">Comparison</h2>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Aspect</th><th>Monolith</th><th>Microservices</th></tr></thead>
+      <tbody>
+      <tr><td><strong>Development and deployment</strong></td><td>Simple: everything is in one place</td><td>Many pieces to design, deploy and run</td></tr>
+      <tr><td><strong>Performance</strong></td><td>No network calls between parts</td><td>Network calls add latency and can fail</td></tr>
+      <tr><td><strong>Debugging</strong></td><td>Straightforward</td><td>Needs central logging, tracing and monitoring</td></tr>
+      <tr><td><strong>Scaling</strong></td><td>The whole application</td><td>Each service on its own</td></tr>
+      <tr><td><strong>Faults</strong></td><td>One failure can stop everything</td><td>Failures can be isolated</td></tr>
+      <tr><td><strong>Technology</strong></td><td>One stack</td><td>Each service can choose</td></tr>
+      <tr><td><strong>Cost</strong></td><td>Less infrastructure</td><td>Containers, orchestration (such as Kubernetes) and DevOps effort</td></tr>
+      </tbody>
+      </table>
+      </div>
+      </section>
+      <section class="note-card">
+      <h2 id="when-to-use-a-monolith">When to use a monolith</h2>
+      <ul>
+      <li>The team or product is small.
+      </li>
+      <li>The domain is not yet well understood.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="when-to-use-microservices">When to use microservices</h2>
+      <ul>
+      <li>Parts of the system need very different scaling.
+      </li>
+      <li>Several teams must release without waiting for each other.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="in-aws">In AWS</h2>
+      <ul>
+      <li><strong>Monolith</strong>: EC2 or Elastic Beanstalk.
+      </li>
+      <li><strong>Microservices in containers</strong>: ECS or EKS, with Fargate if you do not want to manage servers.
+      </li>
+      <li><strong>Microservices as functions</strong>: Lambda, for short, event-driven work.
+      </li>
+      <li><strong>In AWS notes</strong>: <a href="../../../aws/html/other-compute-options/Serverless-Offerings.html">Serverless Offerings</a>.
+      </li></ul>
+      <aside class="tipbox remember"><div class="tipbox-label">Remember</div><p>Start with a well-organized monolith. Split it when a real problem needs it. See <a href="../microservices/Migrating-to-Microservices.html">Migrating to Microservices</a>.</p></aside>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

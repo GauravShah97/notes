@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 190" role="img" aria-label="The order in which the parts of a query are processed">
+  <style>
+    .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+    .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+    .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+    .db-dash { stroke-dasharray: 7 4; }
+    .db-head { fill: var(--text-muted, #64748b); }
+  </style>
+  <defs><marker id="queries-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+  <path class="db-line" d="M150 45 H188" marker-end="url(#queries-a)"/>
+  <path class="db-line" d="M320 45 H358" marker-end="url(#queries-a)"/>
+  <path class="db-line" d="M490 45 H528" marker-end="url(#queries-a)"/>
+  <path class="db-line" d="M600 70 V118" marker-end="url(#queries-a)"/>
+  <path class="db-line" d="M530 145 H492" marker-end="url(#queries-a)"/>
+  <path class="db-line" d="M360 145 H322" marker-end="url(#queries-a)"/>
+  <rect class="db-box" x="10" y="20" width="140" height="50" rx="10"/>
+  <text class="db-t" x="80.0" y="50.0" text-anchor="middle">FROM, JOIN</text>
+  <rect class="db-box" x="190" y="20" width="130" height="50" rx="10"/>
+  <text class="db-t" x="255.0" y="50.0" text-anchor="middle">WHERE</text>
+  <rect class="db-box" x="360" y="20" width="130" height="50" rx="10"/>
+  <text class="db-t" x="425.0" y="50.0" text-anchor="middle">GROUP BY</text>
+  <rect class="db-box" x="530" y="20" width="140" height="50" rx="10"/>
+  <text class="db-t" x="600.0" y="50.0" text-anchor="middle">HAVING</text>
+  <rect class="db-box" x="530" y="120" width="140" height="50" rx="10"/>
+  <text class="db-t" x="600.0" y="141.0" text-anchor="middle">SELECT</text>
+  <text class="db-s" x="600.0" y="160.0" text-anchor="middle">and windows</text>
+  <rect class="db-box" x="360" y="120" width="130" height="50" rx="10"/>
+  <text class="db-t" x="425.0" y="150.0" text-anchor="middle">ORDER BY</text>
+  <rect class="db-box" x="190" y="120" width="130" height="50" rx="10"/>
+  <text class="db-t" x="255.0" y="150.0" text-anchor="middle">LIMIT</text>
+</svg>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" data-course-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indexes | Relational Databases (SQL)</title>
+  <meta name="description" content="Indexes, from the course notes.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../nav.js" defer></script>
+  <script src="../../../assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" data-nav-toggle type="button" aria-label="Show or hide the page list" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../../../index.html" title="All notes">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Study Notes</span>
+      </a>
+    </div>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" data-sidebar aria-label="Course pages"></nav>
+
+    <main class="page">
+
+      <div class="page-head">
+        <div class="crumbs"><a href="../index.html">Index</a> / Performance / Indexes</div>
+        <div class="title-row"><h1>Indexes</h1></div>
+      </div>
+
+      <div class="prose">
+
+      <section class="note-card intro">
+      <p>An index is a separate, sorted structure that lets the database find rows without reading the whole table.</p>
+      <figure class="diagram"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 200" role="img" aria-label="An index leading straight to the matching rows of a table">
+        <style>
+          .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+          .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+          .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+          .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+          .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+          .db-dash { stroke-dasharray: 7 4; }
+          .db-head { fill: var(--text-muted, #64748b); }
+        </style>
+        <defs><marker id="indexes-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+        <path class="db-line" d="M170 100 H248" marker-end="url(#indexes-a)"/>
+        <path class="db-line" d="M430 100 H518" marker-end="url(#indexes-a)"/>
+        <rect class="db-box" x="10" y="70" width="160" height="60" rx="10"/>
+        <text class="db-t" x="90.0" y="96.0" text-anchor="middle">Query</text>
+        <text class="db-s" x="90.0" y="115.0" text-anchor="middle">customer_id = 42</text>
+        <rect class="db-box" x="250" y="40" width="180" height="120" rx="10"/>
+        <text class="db-t" x="340.0" y="78.0" text-anchor="middle">Index (sorted)</text>
+        <text class="db-s" x="340.0" y="97.0" text-anchor="middle">41 to row 7</text>
+        <text class="db-s" x="340.0" y="116.0" text-anchor="middle">42 to row 2</text>
+        <text class="db-s" x="340.0" y="135.0" text-anchor="middle">43 to row 9</text>
+        <rect class="db-plain" x="520" y="70" width="150" height="60" rx="10"/>
+        <text class="db-t" x="595.0" y="96.0" text-anchor="middle">Table</text>
+        <text class="db-s" x="595.0" y="115.0" text-anchor="middle">only row 2 is read</text>
+      </svg><figcaption>An index leading straight to the matching rows of a table</figcaption></figure>
+      </section>
+      <section class="note-card">
+      <h2 id="why-it-exists">Why it exists</h2>
+      <ul>
+      <li>Without an index, every row is checked (a <strong>full table scan</strong>).
+      </li>
+      <li>With one, the database jumps to the matching rows.
+      </li>
+      <li>The price is extra storage, and every <code>INSERT</code>, <code>UPDATE</code> and <code>DELETE</code> must also update the index.
+      </li></ul>
+      <pre><code>CREATE INDEX idx_orders_customer ON orders(customer_id);</code></pre>
+      </section>
+      <section class="note-card">
+      <h2 id="b-tree">B-tree</h2>
+      <p>Most indexes are <strong>B-trees</strong> (balanced trees). Values are kept in order, so a B-tree helps with:</p>
+      <ul>
+      <li>Equality: <code>customer_id = 5</code>.
+      </li>
+      <li>Ranges: <code>created_at &gt; '2026-01-01'</code>.
+      </li>
+      <li>Sorting: <code>ORDER BY created_at</code>.
+      </li>
+      <li>Prefixes: <code>name LIKE 'Ash%'</code>.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="clustered-and-secondary-indexes">Clustered and secondary indexes</h2>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th></th><th>Clustered index</th><th>Secondary (non-clustered) index</th></tr></thead>
+      <tbody>
+      <tr><td>Holds</td><td>The table rows themselves, in key order</td><td>The indexed values and a reference to the row</td></tr>
+      <tr><td>How many</td><td>One per table</td><td>Many</td></tr>
+      <tr><td>In MySQL (InnoDB)</td><td>The primary key</td><td>Stores the primary key value, then looks up the row</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <aside class="tipbox note"><div class="tipbox-label">Note</div><p>A long primary key makes every InnoDB secondary index bigger. A random one, such as a UUID, also makes inserts slower.</p></aside>
+      </section>
+      <section class="note-card">
+      <h2 id="composite-index">Composite index</h2>
+      <p>An index on several columns is sorted by the first, then the second, and so on.</p>
+      <pre><code>CREATE INDEX idx_orders_customer_date ON orders(customer_id, created_at);</code></pre>
+      <div class="table-wrap">
+      <table>
+      <thead><tr><th>Query filters on</th><th>Uses the index well?</th></tr></thead>
+      <tbody>
+      <tr><td><code>customer_id</code></td><td>Yes</td></tr>
+      <tr><td><code>customer_id</code> and <code>created_at</code></td><td>Yes</td></tr>
+      <tr><td><code>created_at</code> only</td><td>Usually no (MySQL can sometimes use a skip scan)</td></tr>
+      </tbody>
+      </table>
+      </div>
+      <p>This is the <strong>leftmost prefix</strong> rule. Put columns compared with <code>=</code> before columns compared by range.</p>
+      </section>
+      <section class="note-card">
+      <h2 id="covering-index">Covering index</h2>
+      <p>An index that contains every column a query needs, so the table itself is not read. <code>EXPLAIN</code> in MySQL shows <code>Using index</code>.</p>
+      <pre><code>SELECT created_at FROM orders WHERE customer_id = 5;</code></pre>
+      </section>
+      <section class="note-card">
+      <h2 id="practical-applications">Practical applications</h2>
+      <ul>
+      <li>Looking up a user by email at login.
+      </li>
+      <li>Listing a customer's recent orders.
+      </li>
+      <li>Enforcing unique values.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="other-types">Other types</h2>
+      <ul>
+      <li><strong>Unique index</strong>: also stops duplicate values.
+      </li>
+      <li><strong>Full-text index</strong>: searches words inside text.
+      </li>
+      <li><strong>Hash index</strong>: equality only, no ranges or sorting.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="when-an-index-is-not-used">When an index is not used</h2>
+      <ul>
+      <li>A function is applied to the column: <code>YEAR(order_date) = 2024</code>. Use a date range instead.
+      </li>
+      <li>The pattern starts with a wildcard: <code>LIKE '%shoe'</code>.
+      </li>
+      <li>The types do not match, such as a text column compared with a number.
+      </li>
+      <li>The column has few different values, so scanning is cheaper.
+      </li></ul>
+      </section>
+      <section class="note-card">
+      <h2 id="related">Related</h2>
+      <ul>
+      <li>HLD: <a href="../../../hld/html/data/Database-Scaling.html">Database Scaling</a>
+      </li>
+      <li>HLD: <a href="../../../hld/html/data/Database-Replication.html">Database Replication</a>
+      </li></ul>
+      <aside class="tipbox remember"><div class="tipbox-label">Remember</div><p>Index for your real queries, then check with <code>EXPLAIN</code>.</p></aside>
+      </section>
+
+        <nav class="page-nav" data-pager aria-label="Previous and next page">
+          <a class="btn secondary pager-index" href="../index.html">Index</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="page footer">
+    Personal study notes.
+  </footer>
+
+</body>
+</html>

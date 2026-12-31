@@ -55,4 +55,7 @@ message User {
 - **Use**: you control both ends and performance matters.
 - **Avoid**: the API (Application Programming Interface) is public and must be easy to try from a browser.
 
+# Related
+- HLD: [Networking Basics](../../../hld/html/foundations/Networking-Basics.md)
+
 > Careful: Never reuse or change a field number in a `.proto` file. Old clients will read the data wrongly.

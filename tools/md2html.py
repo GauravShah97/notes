@@ -10,6 +10,8 @@ E = lambda s: html.escape(s, quote=False)
 
 def href_path(p):
     """Link to a page in another section: ../Folder%20Name/File -> ../folder-name/File"""
+    if p.startswith("../../"):   # a page in another subject
+        return p
     if p.startswith("../"):
         import html as _h
         _, folder, fn = p.split("/", 2)
@@ -302,7 +304,7 @@ def convert(lines, title):
         if raw.startswith("|"):
             close(); rows = []
             while i < len(lines) and lines[i].startswith("|"):
-                cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+                cells = [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", lines[i].strip().strip("|"))]
                 if not all(re.fullmatch(r"-+", c) for c in cells): rows.append(cells)
                 i += 1
             t = '<div class="table-wrap">\n<table>\n<thead><tr>' + "".join(f"<th>{inline(c)}</th>" for c in rows[0]) + "</tr></thead>\n<tbody>\n"
@@ -554,7 +556,7 @@ CSS_LANDING_DARK = """
 with open(f"{ASSETS}/style.css", "a") as f:
     f.write(CSS_LANDING + _dark(CSS_LANDING_DARK))
 
-cards = []
+cards = {}
 for folder, cfg in SUBJECTS:
     MD, OUT = f"{BASE}/{folder}/md", f"{BASE}/{folder}/html"
     SECTIONS, PARTS = cfg["SECTIONS"], cfg["PARTS"]
@@ -657,10 +659,8 @@ window.COURSE_NAV = {{
 </body>
 </html>
 ''')
-    cards.append(f"""    <h2 class="section-label" id="{folder}-notes">{cfg["LABEL"]}</h2>
-
-    <div class="course-grid">
-      <a class="course-card" href="{folder}/html/index.html">
+    # subjects with the same LABEL share one heading on the landing page
+    cards.setdefault(cfg["LABEL"], (folder, []))[1].append(f"""      <a class="course-card" href="{folder}/html/index.html">
         <div class="course-icon" aria-hidden="true">{cfg["ICON"]}</div>
         <h2>{cfg["TITLE"]}</h2>
         <p>{cfg["BLURB"]}</p>
@@ -671,10 +671,12 @@ window.COURSE_NAV = {{
         </div>
         <span class="open-link">Open notes <span class="arrow" aria-hidden="true">→</span></span>
       </a>
-    </div>
 """)
 
 # ---------- Landing page: index.html, one card per subject ----------
+def section(label, folder, items):
+    return (f'    <h2 class="section-label" id="{folder}-notes">{label}</h2>\n\n'
+            '    <div class="course-grid">\n' + "".join(items) + '    </div>\n')
 open(f"{BASE}/index.html", "w", encoding="utf-8").write(f"""<!doctype html>
 <html lang="en">
 <head>
@@ -704,7 +706,7 @@ open(f"{BASE}/index.html", "w", encoding="utf-8").write(f"""<!doctype html>
       <h1>Notes</h1>
     </section>
 
-{"".join(chr(10) + c for c in cards)}
+{"".join(chr(10) + section(label, *v) for label, v in cards.items())}
   </main>
 
   <footer class="wrap footer">

@@ -64,4 +64,9 @@ Content-Type: application/json
 - **Versioning**: for example `/v1/users`.
 - **Idempotency key**: the client sends a unique key with a POST, so a retry does not create a second payment.
 
+# Related
+- LLD: [Low-Level Design](../../../lld/html/foundations/Low-Level-Design.md)
+- HLD: [Rate Limiters](../../../hld/html/reliability/Rate-Limiters.md)
+- HLD: [Idempotent APIs](../../../hld/html/reliability/Idempotent-APIs.md)
+
 > Remember: JSON (JavaScript Object Notation) is the usual format, but REST does not require it.

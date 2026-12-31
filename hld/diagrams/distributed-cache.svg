@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 220" role="img" aria-label="Application servers using a cache client to reach three cache nodes">
+  <style>
+    .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+    .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+    .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+    .db-dash { stroke-dasharray: 7 4; }
+    .db-head { fill: var(--text-muted, #64748b); }
+  </style>
+  <defs><marker id="distributed-cache-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+  <path class="db-line" d="M150 35 L258 95" marker-end="url(#distributed-cache-a)"/>
+  <path class="db-line" d="M150 105 H258" marker-end="url(#distributed-cache-a)"/>
+  <path class="db-line" d="M150 175 L258 115" marker-end="url(#distributed-cache-a)"/>
+  <path class="db-line" d="M400 95 L508 35" marker-end="url(#distributed-cache-a)"/>
+  <path class="db-line" d="M400 105 H508" marker-end="url(#distributed-cache-a)"/>
+  <path class="db-line" d="M400 115 L508 175" marker-end="url(#distributed-cache-a)"/>
+  <rect class="db-box" x="10" y="10" width="140" height="50" rx="10"/>
+  <text class="db-t" x="80.0" y="40.0" text-anchor="middle">App server 1</text>
+  <rect class="db-box" x="10" y="80" width="140" height="50" rx="10"/>
+  <text class="db-t" x="80.0" y="110.0" text-anchor="middle">App server 2</text>
+  <rect class="db-box" x="10" y="150" width="140" height="50" rx="10"/>
+  <text class="db-t" x="80.0" y="180.0" text-anchor="middle">App server 3</text>
+  <rect class="db-box" x="260" y="80" width="140" height="50" rx="10"/>
+  <text class="db-t" x="330.0" y="110.0" text-anchor="middle">Cache client</text>
+  <rect class="db-box" x="510" y="10" width="160" height="50" rx="10"/>
+  <text class="db-t" x="590.0" y="40.0" text-anchor="middle">Cache node 1</text>
+  <rect class="db-box" x="510" y="80" width="160" height="50" rx="10"/>
+  <text class="db-t" x="590.0" y="110.0" text-anchor="middle">Cache node 2</text>
+  <rect class="db-box" x="510" y="150" width="160" height="50" rx="10"/>
+  <text class="db-t" x="590.0" y="180.0" text-anchor="middle">Cache node 3</text>
+</svg>

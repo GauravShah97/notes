@@ -44,4 +44,7 @@ socket.onclose   = () => console.log("Closed, reconnect with backoff");
 - Collaborative editors and whiteboards.
 - Trading screens.
 
+# Related
+- HLD: [Networking Basics](../../../hld/html/foundations/Networking-Basics.md)
+
 > Remember: If only the server needs to push, [Server-Sent Events](Server-Sent-Events.md) is usually simpler.

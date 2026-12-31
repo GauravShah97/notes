@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 160" role="img" aria-label="A shopping cart using one of several payment strategies">
+  <style>
+    .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+    .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+    .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+    .db-dash { stroke-dasharray: 7 4; }
+    .db-head { fill: var(--text-muted, #64748b); }
+  </style>
+  <defs><marker id="strategy-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+  <path class="db-line" d="M230 68 L448 38" marker-end="url(#strategy-a)"/>
+  <path class="db-line" d="M230 92 L448 118" marker-end="url(#strategy-a)"/>
+  <rect class="db-box" x="20" y="50" width="210" height="60" rx="10"/>
+  <text class="db-t" x="125.0" y="76.0" text-anchor="middle">ShoppingCart</text>
+  <text class="db-s" x="125.0" y="95.0" text-anchor="middle">PaymentStrategy</text>
+  <rect class="db-box" x="450" y="10" width="210" height="56" rx="10"/>
+  <text class="db-t" x="555.0" y="43.0" text-anchor="middle">CreditCard</text>
+  <rect class="db-box" x="450" y="90" width="210" height="56" rx="10"/>
+  <text class="db-t" x="555.0" y="123.0" text-anchor="middle">PayPal</text>
+</svg>

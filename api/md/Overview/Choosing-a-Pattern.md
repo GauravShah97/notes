@@ -35,4 +35,8 @@ An online shop might use:
 - **Security**: encrypt with TLS (Transport Layer Security), authenticate the caller and check what the caller is allowed to do.
 - **Observability**: pass a correlation ID through every call, so one request can be traced across services.
 
+# Related
+- LLD: [Low-Level Design](../../../lld/html/foundations/Low-Level-Design.md)
+- HLD: [Networking Basics](../../../hld/html/foundations/Networking-Basics.md)
+
 > Remember: Any message or request can be lost, delayed or repeated. Design for all three.

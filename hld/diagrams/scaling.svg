@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 190" role="img" aria-label="A client going through a CDN and load balancer to servers, cache and database">
+  <style>
+    .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+    .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+    .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+    .db-dash { stroke-dasharray: 7 4; }
+    .db-head { fill: var(--text-muted, #64748b); }
+  </style>
+  <defs><marker id="scaling-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+  <path class="db-line" d="M110 75 L148 40" marker-end="url(#scaling-a)"/>
+  <path class="db-line" d="M110 95 L148 112" marker-end="url(#scaling-a)"/>
+  <path class="db-line" d="M260 115 H298" marker-end="url(#scaling-a)"/>
+  <path class="db-line" d="M420 100 L478 60" marker-end="url(#scaling-a)"/>
+  <path class="db-line" d="M420 125 H478" marker-end="url(#scaling-a)"/>
+  <rect class="db-box" x="10" y="60" width="100" height="50" rx="10"/>
+  <text class="db-t" x="60.0" y="90.0" text-anchor="middle">Client</text>
+  <rect class="db-plain" x="150" y="10" width="110" height="44" rx="10"/>
+  <text class="db-t" x="205.0" y="37.0" text-anchor="middle">CDN</text>
+  <rect class="db-box" x="150" y="90" width="110" height="50" rx="10"/>
+  <text class="db-t" x="205.0" y="111.0" text-anchor="middle">Load</text>
+  <text class="db-s" x="205.0" y="130.0" text-anchor="middle">balancer</text>
+  <rect class="db-box" x="300" y="90" width="120" height="50" rx="10"/>
+  <text class="db-t" x="360.0" y="120.0" text-anchor="middle">App servers</text>
+  <rect class="db-box" x="480" y="30" width="180" height="50" rx="10"/>
+  <text class="db-t" x="570.0" y="60.0" text-anchor="middle">Cache</text>
+  <rect class="db-plain" x="480" y="100" width="180" height="50" rx="10"/>
+  <text class="db-t" x="570.0" y="121.0" text-anchor="middle">Database</text>
+  <text class="db-s" x="570.0" y="140.0" text-anchor="middle">primary, replicas</text>
+</svg>

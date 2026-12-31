@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 190" role="img" aria-label="Customer and order tables linked by a key">
+  <style>
+    .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+    .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+    .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+    .db-dash { stroke-dasharray: 7 4; }
+    .db-head { fill: var(--text-muted, #64748b); }
+  </style>
+  <defs><marker id="relational-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+  <path class="db-line" d="M400 90 H262" marker-end="url(#relational-a)"/>
+  <rect class="db-box" x="20" y="30" width="240" height="120" rx="10"/>
+  <text class="db-t" x="140.0" y="68.0" text-anchor="middle">customers</text>
+  <text class="db-s" x="140.0" y="87.0" text-anchor="middle">id | name</text>
+  <text class="db-s" x="140.0" y="106.0" text-anchor="middle">42 | Asha</text>
+  <text class="db-s" x="140.0" y="125.0" text-anchor="middle">43 | Ravi</text>
+  <rect class="db-box" x="400" y="30" width="260" height="120" rx="10"/>
+  <text class="db-t" x="530.0" y="68.0" text-anchor="middle">orders</text>
+  <text class="db-s" x="530.0" y="87.0" text-anchor="middle">id | customer_id | total</text>
+  <text class="db-s" x="530.0" y="106.0" text-anchor="middle">877 | 42 | 120</text>
+  <text class="db-s" x="530.0" y="125.0" text-anchor="middle">901 | 42 | 450</text>
+  <text class="db-s" x="330" y="82" text-anchor="middle">foreign key</text>
+  <text class="db-s" x="330" y="112" text-anchor="middle">to primary key</text>
+</svg>

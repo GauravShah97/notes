@@ -53,4 +53,7 @@ A producer sends a message to a broker, and a consumer processes it later. The t
 - Image and video processing.
 - Log, analytics and event pipelines.
 
+# Related
+- HLD: [Message Queues](../../../hld/html/reliability/Message-Queues.md)
+
 > Careful, queue vs stream: A queue removes a message once it is processed. A stream keeps it, so it can be replayed.

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 170" role="img" aria-label="A loop of measuring, changing and measuring again">
+  <style>
+    .db-box { fill: var(--accent-soft, #e0e7ff); stroke: var(--accent, #4f46e5); stroke-width: 1.5; }
+    .db-plain { fill: var(--surface, #ffffff); stroke: var(--border, #e2e8f0); stroke-width: 1.5; }
+    .db-t { font: 600 14px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-s { font: 12.5px var(--font-sans, system-ui, sans-serif); fill: var(--text, #1e293b); }
+    .db-line { fill: none; stroke: var(--text-muted, #64748b); stroke-width: 1.8; }
+    .db-dash { stroke-dasharray: 7 4; }
+    .db-head { fill: var(--text-muted, #64748b); }
+  </style>
+  <defs><marker id="optimization-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="db-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+  <path class="db-line" d="M190 60 H253" marker-end="url(#optimization-a)"/>
+  <path class="db-line" d="M425 60 H488" marker-end="url(#optimization-a)"/>
+  <path class="db-line db-dash" d="M575 90 V135 H105 V92" marker-end="url(#optimization-a)"/>
+  <rect class="db-box" x="20" y="30" width="170" height="60" rx="10"/>
+  <text class="db-t" x="105.0" y="56.0" text-anchor="middle">Measure</text>
+  <text class="db-s" x="105.0" y="75.0" text-anchor="middle">slow query, EXPLAIN</text>
+  <rect class="db-box" x="255" y="30" width="170" height="60" rx="10"/>
+  <text class="db-t" x="340.0" y="56.0" text-anchor="middle">Change one thing</text>
+  <text class="db-s" x="340.0" y="75.0" text-anchor="middle">query or index</text>
+  <rect class="db-box" x="490" y="30" width="170" height="60" rx="10"/>
+  <text class="db-t" x="575.0" y="56.0" text-anchor="middle">Measure again</text>
+  <text class="db-s" x="575.0" y="75.0" text-anchor="middle">compare</text>
+  <text class="db-s" x="340" y="155" text-anchor="middle">repeat until fast enough</text>
+</svg>

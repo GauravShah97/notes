@@ -120,3 +120,7 @@ Every HTTP (Hypertext Transfer Protocol) response carries a three digit status c
 - **Retries**: 408, 429, 502, 503 and 504 are often safe to retry with backoff, if the operation is idempotent.
 - **Hiding resources**: you may return 404 instead of 403 so outsiders cannot tell the resource exists.
 - **Error body**: send a consistent structure, such as Problem Details (RFC 9457, RFC means Request for Comments).
+
+# Related
+- HLD: [Rate Limiters](../../../hld/html/reliability/Rate-Limiters.md)
+- HLD: [Idempotent APIs](../../../hld/html/reliability/Idempotent-APIs.md)
